@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFD9E6">
+<title>Hôm nay ăn gì ta?</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#FFF3F8;--ke:#FFDCE8;--hong:#FFA9C4;--hongdam:#F285A8;--bo:#FFEFB0;--tim:#DDD2FF;--muc:#59324F;--nhat:#8A5F7E;--nhom:#BDEBD3}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:600 16px/1.5 Quicksand,system-ui,sans-serif;color:var(--muc);background:var(--nen);-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.quay{font-family:Mali,Quicksand,system-ui,sans-serif;font-weight:700;line-height:1.3}
+h1{font-size:23px}h2{font-size:20px;margin-bottom:10px}h3{font-size:20px}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #8C6BE0;outline-offset:2px}
+.trang{max-width:460px;margin:auto}
+/* Khăn trải bàn ca-rô: phần quay món */
+.ban{padding:14px 14px 22px;border-radius:0 0 34px 34px;background-color:#FFEAF2;
+ background-image:linear-gradient(90deg,#ffc4d866 50%,#0000 0),linear-gradient(#ffc4d866 50%,#0000 0);background-size:36px 36px}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.con{background:#fff;border-radius:22px;padding:6px 13px;font-size:14px;line-height:1.25;text-align:center;min-height:44px}
+.chon{background:#fff;border-radius:24px;padding:12px}
+.hang{display:grid;gap:7px}
+.muc{grid-template-columns:repeat(4,1fr)}
+.nhom{grid-template-columns:repeat(5,1fr);margin-top:10px}
+.muc button{border-radius:16px;background:#FFF0F5;font-weight:700}
+.muc .goiy{box-shadow:inset 0 0 0 2px var(--tim);background:#F3EEFF}
+.muc [aria-pressed=true]{background:var(--hong);box-shadow:none}
+.nhom button{border-radius:18px;background:#FFF8FB;font-size:13px;font-weight:700;line-height:1.2;padding:7px 0;white-space:nowrap}
+.nhom span{display:block;font-size:25px;line-height:1.25}
+.nhom [aria-pressed=true]{background:var(--mau)}
+.nhom :disabled{opacity:.32;filter:grayscale(1)}
+.chu{font-size:13px;color:var(--nhat);margin-top:8px;text-align:center}
+.to{display:block;width:178px;margin:8px auto -12px}
+.to .ruot{fill:var(--nhom);transition:fill .25s}
+.lac .to{animation:lac .5s ease-in-out}
+@keyframes lac{20%{transform:rotate(-11deg)}45%{transform:rotate(10deg) translateY(-7px)}70%{transform:rotate(-6deg)}}
+.quay{position:relative;display:block;width:100%;min-height:60px;border-radius:30px;background:var(--hong);font-size:23px;box-shadow:0 5px 0 var(--hongdam)}
+.quay:active{transform:translateY(4px);box-shadow:0 1px 0 var(--hongdam)}
+.quay:disabled{opacity:.55}
+main{padding:20px 14px 8px;display:grid;gap:26px}
+/* Phiếu món */
+.phieu{background:#fff;border-radius:26px;overflow:hidden;border:3px solid var(--nhom)}
+.phieu header{background:var(--nhom);padding:12px 16px 14px}
+.phieu .than{padding:12px 16px 16px}
+.so{font-size:15px;margin-top:2px}
+.so b{font-size:25px;font-family:Mali,sans-serif}
+.day{font-size:14px;color:var(--nhat);margin-bottom:8px}
+ul{list-style:none;padding:0}
+.nl li{display:grid;grid-template-columns:1fr 58px 72px;gap:6px;padding:7px 0;border-bottom:2px dotted var(--ke);align-items:baseline}
+.nl li:last-child{border:0}
+.nl small{display:block;font-size:12.5px;color:var(--nhat);line-height:1.3}
+.nl i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hai{display:grid;grid-template-columns:1fr 1.25fr;gap:9px;margin-top:12px}
+.nut{border-radius:22px;background:var(--tim);font-weight:700;padding:9px 14px;min-height:48px}
+.nut.chinh{background:var(--bo)}
+.ds>li{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:2px dotted var(--ke)}
+.ds details,.ds .ten{flex:1;min-width:0;padding:9px 0}
+.ds summary{cursor:pointer}
+.ds .k{padding:9px 0;white-space:nowrap}
+.xoa{width:44px;color:var(--nhat);font-size:22px;line-height:1}
+.tong{font-weight:700;margin:10px 0;font-size:17px}
+.goi{background:#E2F6EA;border-radius:16px;padding:9px 13px;margin-bottom:10px;font-size:15px}
+.trong{color:var(--nhat);font-size:15px}
+.them{display:flex;gap:8px;margin-top:10px;align-items:center}
+.full{width:100%;margin-top:10px}
+input,select{width:100%;min-width:0;min-height:48px;border:2px solid var(--ke);border-radius:16px;background:#fff;padding:8px 12px;font-size:16px}
+.them input{flex:1}.them .ngan{flex:0 0 84px}.them .nut{white-space:nowrap}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+label,legend{font-size:14px;display:block}
+fieldset{border:0;padding:0;margin-top:10px}
+.ba3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.ba3 button{background:#fff;border-radius:16px;font-size:14px;line-height:1.25;border:2px solid var(--ke)}
+.ba3 [aria-pressed=true]{background:var(--tim);border-color:var(--tim)}
+.ba3 :disabled{opacity:.4}
+.loi{font-size:14px;color:#8A3D63;margin-top:6px}
+.kq{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#fff;border-radius:20px;padding:11px 4px;margin-bottom:10px}
+.kq b{display:block;font:700 21px/1.3 Mali,sans-serif}.kq span{font-size:13px;color:var(--nhat)}
+.ghi{font-size:14px;color:var(--nhat);margin-top:8px}
+footer{padding:20px 18px 30px;text-align:center;font-size:13px;color:var(--nhat)}
+@media(max-width:350px){.nhom button{font-size:11.5px}.trang h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.lac .to{animation:none}}
+</style>
+</head>
+<body>
+<div class="trang">
+ <section class="ban" id="ban">
+  <div class="dau"><h1>Hôm nay ăn gì ta?</h1><button class="con" id="con"></button></div>
+  <div class="chon">
+   <div class="hang muc" id="muc" role="group" aria-label="Mức calo cho 1 món"></div>
+   <div class="hang nhom" id="nhom" role="group" aria-label="Nhóm món"></div>
+   <p class="chu" id="nhac" role="status"></p>
+  </div>
+  <svg class="to" viewBox="0 0 180 124" aria-hidden="true">
+   <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M66 26q-7-8 0-15"/><path d="M90 22q-7-8 0-15"/><path d="M114 26q-7-8 0-15"/></g>
+   <ellipse class="ruot" cx="90" cy="47" rx="69" ry="17"/><circle cx="62" cy="43" r="9" fill="#fff"/><circle cx="62" cy="43" r="4.5" fill="#FFD76E"/>
+   <path d="M102 47q9-13 18 0z" fill="#FF9FB9"/><circle cx="88" cy="50" r="4" fill="#8FD3A8"/><circle cx="132" cy="47" r="3.5" fill="#8FD3A8"/>
+   <path d="M17 47q73 25 146 0c0 42-28 66-73 66S17 89 17 47z" fill="#fff" stroke="#59324F" stroke-width="3.5" stroke-linejoin="round"/>
+   <g fill="#59324F"><circle cx="69" cy="80" r="4.5"/><circle cx="111" cy="80" r="4.5"/></g><g fill="#fff"><circle cx="70.5" cy="78.4" r="1.5"/><circle cx="112.5" cy="78.4" r="1.5"/></g>
+   <path d="M83 85q3.500 5 7 0q3.500 5 7 0" fill="none" stroke="#59324F" stroke-width="3" stroke-linecap="round"/>
+   <g fill="#FFB9CE"><ellipse cx="56" cy="89" rx="8" ry="5"/><ellipse cx="124" cy="89" rx="8" ry="5"/></g>
+  </svg>
+  <button class="quay" id="quay">Quay</button>
+ </section>
+ <main>
+  <section class="phieu" id="phieu" hidden aria-live="polite"></section>
+  <section><h2>Bữa này</h2><div id="bua"></div>
+   <form class="them" id="fcom"><input class="ngan" id="gcom" inputmode="numeric" value="100" aria-label="Số gram cơm trắng"><span>g</span><button class="nut">Thêm cơm trắng 🍚</button></form>
+   <p class="loi" id="lcom" hidden>Nhập số gram cơm từ 10 đến 1000</p>
+   <button class="nut chinh full" id="an">Đã ăn bữa này</button></section>
+  <section><h2>Hôm nay đã ăn</h2><div id="hom"></div>
+   <form class="them" id="fngoai"><input id="tngoai" placeholder="Món ăn ngoài" aria-label="Tên món ăn ngoài" maxlength="60"><input class="ngan" id="kngoai" placeholder="kcal" inputmode="numeric" aria-label="Số kcal"><button class="nut">Thêm</button></form>
+   <p class="loi" id="lngoai" hidden>Nhập tên món và số kcal từ 1 đến 5000</p></section>
+  <section id="cothe"><h2>Mục tiêu calo của mình</h2><div id="kq"></div>
+   <form id="finfo" novalidate>
+    <fieldset><legend>Giới tính</legend><div class="ba3" data-k="gioi"><button type="button" data-v="nu">Nữ</button><button type="button" data-v="nam">Nam</button></div></fieldset>
+    <div class="ba" style="margin-top:10px"><label>Tuổi<input id="tuoi" inputmode="numeric"></label><label>Cân nặng (kg)<input id="kg" inputmode="decimal"></label><label>Cao (cm)<input id="cm" inputmode="decimal"></label></div>
+    <label style="margin-top:10px">Mức vận động<select id="vanDong"><option value="it">Ít vận động</option><option value="nhe">Nhẹ</option><option value="vua">Vừa</option><option value="nhieu">Nhiều</option></select></label>
+    <fieldset><legend>Mức thâm hụt</legend><div class="ba3" data-k="thamHut"><button type="button" data-v="0">Duy trì</button><button type="button" data-v="nhe">Nhẹ 10%</button><button type="button" data-v="vua">Vừa 15%</button></div></fieldset>
+    <p class="loi" id="linfo" role="alert"></p>
+    <button class="nut full">Tính mục tiêu</button>
+   </form>
+   <p class="ghi">Đang mang thai, cho con bú hoặc có bệnh nền thì hỏi bác sĩ trước khi giảm cân nha.</p>
+   <button class="nut full" id="xoahet" style="background:#fff">Xóa hết dữ liệu</button></section>
+ </main>
+ <footer>Calo chỉ là ước tính. Nguồn: Viện Dinh dưỡng (viendinhduong.vn), USDA FoodData Central</footer>
+</div>
+<script>
+// Số liệu thực phẩm (trên 100g phần ăn được), cách chế biến và danh sách món.
+/* TỰ SINH: bắt đầu, đừng sửa tay, chạy trich-so-lieu.js */
+const THUC_PHAM = {
+  thanheo: {"ten":"Thịt thăn heo","loai":"thit","kcal":118,"dam":23,"beo":2.9,"bot":0.04,"trangThai":"sống","ghiChu":"bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7085"},
+  nacvai: {"ten":"Thịt nạc vai heo","loai":"thit","kcal":149,"dam":20.83,"beo":7.29,"bot":0,"trangThai":"sống","ghiChu":"bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7083"},
+  bachi: {"ten":"Thịt ba chỉ heo","loai":"thit","kcal":260,"dam":16.5,"beo":21.5,"bot":0,"trangThai":"sống","ghiChu":"bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7018"},
+  suon: {"ten":"Sườn heo","loai":"thit","kcal":187,"dam":17.9,"beo":12.8,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7053"},
+  bo: {"ten":"Thịt bò nạc","loai":"thit","kcal":118,"dam":21,"beo":3.8,"bot":0,"trangThai":"sống","ghiChu":"bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7003"},
+  bapbo: {"ten":"Bắp bò","loai":"thit","kcal":122,"dam":21.75,"beo":3.85,"bot":0,"trangThai":"sống","ghiChu":"bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7094"},
+  ucga: {"ten":"Ức gà","loai":"thit","kcal":134,"dam":22.86,"beo":4.68,"bot":0,"trangThai":"sống","ghiChu":"bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7089"},
+  duiga: {"ten":"Đùi gà","loai":"thit","kcal":137,"dam":18,"beo":6.8,"bot":0.89,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7088"},
+  gata: {"ten":"Thịt gà ta","loai":"thit","kcal":199,"dam":20.3,"beo":13.1,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7013"},
+  canhga: {"ten":"Cánh gà","loai":"thit","kcal":188,"dam":19.09,"beo":12.43,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7087"},
+  vit: {"ten":"Thịt vịt","loai":"thit","kcal":267,"dam":17.8,"beo":21.8,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"7028"},
+  mega: {"ten":"Mề gà","loai":"thit","kcal":99,"dam":21.3,"beo":1.3,"bot":0.6,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"7048"},
+  ganheo: {"ten":"Gan heo","loai":"thit","kcal":116,"dam":18.8,"beo":3.6,"bot":2,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"7041"},
+  giolua: {"ten":"Giò lụa","loai":"thit","kcal":205,"dam":16.9,"beo":15,"bot":1.8,"trangThai":"chín","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"7069"},
+  trung: {"ten":"Trứng gà","loai":"thit","kcal":132,"dam":12.79,"beo":8.17,"bot":1.89,"trangThai":"sống","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"9012"},
+  trungcut: {"ten":"Trứng cút","loai":"thit","kcal":157,"dam":12.78,"beo":10.47,"bot":2.89,"trangThai":"sống","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"9007"},
+  cahoi: {"ten":"Cá hồi","loai":"ca","kcal":136,"dam":22,"beo":5.3,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8011"},
+  rophi: {"ten":"Cá rô phi","loai":"ca","kcal":100,"dam":19.7,"beo":2.3,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8024"},
+  caloc: {"ten":"Cá lóc","loai":"ca","kcal":97,"dam":18.2,"beo":2.7,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8022"},
+  dieuhong: {"ten":"Cá điêu hồng","loai":"ca","kcal":111,"dam":17.1,"beo":3.3,"bot":3.11,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8062"},
+  cathu: {"ten":"Cá thu","loai":"ca","kcal":166,"dam":18.2,"beo":10.3,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8026"},
+  basa: {"ten":"Cá basa","loai":"ca","kcal":119,"dam":15.2,"beo":5.94,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8092"},
+  canuc: {"ten":"Cá nục","loai":"ca","kcal":111,"dam":20.2,"beo":3.3,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8020"},
+  cangu: {"ten":"Cá ngừ","loai":"ca","kcal":87,"dam":21,"beo":0.3,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8019"},
+  tom: {"ten":"Tôm biển","loai":"ca","kcal":82,"dam":17.6,"beo":0.9,"bot":0.9,"trangThai":"sống","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"8051"},
+  muc: {"ten":"Mực","loai":"ca","kcal":73,"dam":16.3,"beo":0.9,"bot":0,"trangThai":"sống","ghiChu":"đã làm sạch","nguon":"Viện Dinh dưỡng","ma":"8040"},
+  ngao: {"ten":"Nghêu","loai":"ca","kcal":42,"dam":5.37,"beo":0.44,"bot":4.03,"trangThai":"sống","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"8066"},
+  hen: {"ten":"Hến","loai":"ca","kcal":45,"dam":4.5,"beo":0.7,"bot":5.1,"trangThai":"sống","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"8037"},
+  cuadong: {"ten":"Cua đồng","loai":"ca","kcal":87,"dam":12.3,"beo":3.3,"bot":2,"trangThai":"sống","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"8034"},
+  cachep: {"ten":"Cá chép","loai":"ca","kcal":96,"dam":16,"beo":3.6,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8003"},
+  tramco: {"ten":"Cá trắm cỏ","loai":"ca","kcal":91,"dam":17,"beo":2.6,"bot":0,"trangThai":"sống","ghiChu":"đã bỏ xương","nguon":"Viện Dinh dưỡng","ma":"8029"},
+  tomkho: {"ten":"Tôm khô","loai":"ca","kcal":347,"dam":75.6,"beo":3.8,"bot":2.5,"trangThai":"khô","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"8053"},
+  dauhu: {"ten":"Đậu hũ","loai":"dau_hat","kcal":97,"dam":10.9,"beo":5.4,"bot":1.1,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"3025"},
+  lac: {"ten":"Đậu phộng","loai":"dau_hat","kcal":583,"dam":27.5,"beo":44.5,"bot":18,"trangThai":"khô","ghiChu":"đã bỏ vỏ","nguon":"Viện Dinh dưỡng","ma":"3017"},
+  me: {"ten":"Mè rang","loai":"dau_hat","kcal":607,"dam":20.94,"beo":48.33,"bot":21.98,"trangThai":"khô","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"3020011"},
+  raumuong: {"ten":"Rau muống","loai":"rau","kcal":28,"dam":3.2,"beo":0.24,"bot":3.26,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4083"},
+  bapcai: {"ten":"Bắp cải","loai":"rau","kcal":36,"dam":1.8,"beo":0.09,"bot":6.91,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4010"},
+  bongcaixanh: {"ten":"Bông cải xanh","loai":"rau","kcal":39,"dam":2.95,"beo":0.3,"bot":6.08,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4100"},
+  bongcaitrang: {"ten":"Bông cải trắng","loai":"rau","kcal":34,"dam":2.5,"beo":0.15,"bot":5.65,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4099"},
+  susu: {"ten":"Su su","loai":"rau","kcal":23,"dam":0.8,"beo":0.1,"bot":4.6,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4098"},
+  carot: {"ten":"Cà rốt","loai":"rau","kcal":44,"dam":1.5,"beo":0.17,"bot":9.03,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4007"},
+  caingot: {"ten":"Cải ngọt","loai":"rau","kcal":17,"dam":1.4,"beo":0.1,"bot":2.62,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4108"},
+  caithia: {"ten":"Cải thìa","loai":"rau","kcal":24,"dam":1.4,"beo":0.14,"bot":4.26,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4015"},
+  namhuong: {"ten":"Nấm hương","loai":"rau","kcal":51,"dam":5.5,"beo":0.5,"bot":6.1,"trangThai":"sống","ghiChu":"nấm tươi","nguon":"Viện Dinh dưỡng","ma":"4127"},
+  cachua: {"ten":"Cà chua","loai":"rau","kcal":24,"dam":0.6,"beo":0.23,"bot":4.77,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"4005"},
+  gia: {"ten":"Giá đỗ","loai":"rau","kcal":52,"dam":5.5,"beo":0.13,"bot":7.17,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"4036"},
+  muop: {"ten":"Mướp","loai":"rau","kcal":18,"dam":0.9,"beo":0.14,"bot":3.36,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4054"},
+  namrom: {"ten":"Nấm rơm","loai":"rau","kcal":61,"dam":3.6,"beo":3.2,"bot":4.5,"trangThai":"sống","ghiChu":"nấm tươi","nguon":"Viện Dinh dưỡng","ma":"4129"},
+  bido: {"ten":"Bí đỏ","loai":"rau","kcal":29,"dam":0.3,"beo":0.07,"bot":6.83,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4003"},
+  catim: {"ten":"Cà tím","loai":"rau","kcal":28,"dam":1,"beo":0,"bot":6,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"4009"},
+  dualeo: {"ten":"Dưa leo","loai":"rau","kcal":18,"dam":0.8,"beo":0.09,"bot":3.61,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"4027"},
+  nammo: {"ten":"Nấm mỡ","loai":"rau","kcal":37,"dam":4,"beo":0.3,"bot":4.5,"trangThai":"sống","ghiChu":"nấm tươi","nguon":"Viện Dinh dưỡng","ma":"4128"},
+  xalach: {"ten":"Xà lách","loai":"rau","kcal":18,"dam":1.5,"beo":0.27,"bot":2.43,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4090"},
+  hanhtay: {"ten":"Hành tây","loai":"rau","kcal":45,"dam":1.8,"beo":0.11,"bot":9.29,"trangThai":"sống","ghiChu":"đã bóc vỏ","nguon":"Viện Dinh dưỡng","ma":"4039"},
+  suhao: {"ten":"Su hào","loai":"rau","kcal":44,"dam":2.8,"beo":0.07,"bot":7.93,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4096"},
+  mangtay: {"ten":"Măng tây","loai":"rau","kcal":24,"dam":2.2,"beo":0.14,"bot":3.36,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4052"},
+  khoqua: {"ten":"Khổ qua","loai":"rau","kcal":20,"dam":0.9,"beo":0,"bot":4.1,"trangThai":"sống","ghiChu":"đã bỏ ruột","nguon":"Viện Dinh dưỡng","ma":"4055"},
+  kimcham: {"ten":"Nấm kim châm","loai":"rau","kcal":44,"dam":2.66,"beo":0.29,"bot":7.81,"trangThai":"sống","ghiChu":"nấm tươi","nguon":"Viện Dinh dưỡng","ma":"4133"},
+  bidao: {"ten":"Bí đao","loai":"rau","kcal":16,"dam":0.6,"beo":0,"bot":3.4,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4002"},
+  raungot: {"ten":"Rau ngót","loai":"rau","kcal":45,"dam":5.3,"beo":0,"bot":5.9,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4086"},
+  mongtoi: {"ten":"Mồng tơi","loai":"rau","kcal":24,"dam":2,"beo":0,"bot":3.9,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4080"},
+  caixanh: {"ten":"Cải xanh","loai":"rau","kcal":23,"dam":1.7,"beo":0.14,"bot":3.76,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4016"},
+  caithao: {"ten":"Cải thảo","loai":"rau","kcal":14,"dam":0.9,"beo":0,"bot":2.57,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4109"},
+  bau: {"ten":"Bầu","loai":"rau","kcal":18,"dam":0.6,"beo":0.02,"bot":3.88,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"4001"},
+  mangchua: {"ten":"Măng chua","loai":"rau","kcal":28,"dam":1.4,"beo":0,"bot":5.5,"trangThai":"sống","ghiChu":"đã muối chua","nguon":"Viện Dinh dưỡng","ma":"4050"},
+  duacai: {"ten":"Dưa cải chua","loai":"rau","kcal":25,"dam":1.8,"beo":0,"bot":4.5,"trangThai":"sống","ghiChu":"đã muối chua","nguon":"Viện Dinh dưỡng","ma":"4116"},
+  docmung: {"ten":"Bạc hà (dọc mùng)","loai":"rau","kcal":13,"dam":0.4,"beo":0,"bot":2.8,"trangThai":"sống","ghiChu":"đã tước vỏ","nguon":"Viện Dinh dưỡng","ma":"4026"},
+  mocnhi: {"ten":"Mộc nhĩ","loai":"rau","kcal":332,"dam":10.6,"beo":0.2,"bot":72,"trangThai":"khô","ghiChu":"chưa ngâm","nguon":"Viện Dinh dưỡng","ma":"4125"},
+  thom: {"ten":"Thơm (dứa)","loai":"rau","kcal":40,"dam":0.5,"beo":0.07,"bot":9.23,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"5015"},
+  otxanh: {"ten":"Ớt chuông xanh","loai":"rau","kcal":31,"dam":1.3,"beo":0.13,"bot":6.07,"trangThai":"sống","ghiChu":"đã bỏ hạt","nguon":"Viện Dinh dưỡng","ma":"4063"},
+  otdo: {"ten":"Ớt chuông đỏ","loai":"rau","kcal":31,"dam":0.99,"beo":0.3,"bot":6.04,"trangThai":"sống","ghiChu":"đã bỏ hạt","nguon":"Viện Dinh dưỡng","ma":"4061"},
+  rongbien: {"ten":"Rong biển wakame","loai":"rau","kcal":45,"dam":3.03,"beo":0.64,"bot":9.14,"trangThai":"sống","ghiChu":"rong tươi hoặc đã ngâm nở","nguon":"USDA SR Legacy","ma":"170496"},
+  hanhtim: {"ten":"Hành tím","loai":"gia_vi","kcal":29,"dam":1.3,"beo":0.28,"bot":5.22,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"4037"},
+  hanhla: {"ten":"Hành lá","loai":"gia_vi","kcal":26,"dam":1.3,"beo":0,"bot":5.2,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"4038"},
+  toi: {"ten":"Tỏi","loai":"gia_vi","kcal":126,"dam":6,"beo":0.35,"bot":24.65,"trangThai":"sống","ghiChu":"đã bóc vỏ","nguon":"Viện Dinh dưỡng","ma":"4103"},
+  gung: {"ten":"Gừng","loai":"gia_vi","kcal":41,"dam":0.4,"beo":0.51,"bot":8.59,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"13003"},
+  rauthom: {"ten":"Rau thơm","loai":"gia_vi","kcal":30,"dam":2,"beo":0,"bot":5.4,"trangThai":"sống","ghiChu":"đã nhặt","nguon":"Viện Dinh dưỡng","ma":"4094"},
+  nuocmam: {"ten":"Nước mắm","loai":"gia_vi","kcal":28,"dam":7.1,"beo":0,"bot":0,"trangThai":"lỏng","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"13015"},
+  xidau: {"ten":"Xì dầu","loai":"gia_vi","kcal":55,"dam":6.3,"beo":0.04,"bot":7.46,"trangThai":"lỏng","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"13022"},
+  duong: {"ten":"Đường","loai":"gia_vi","kcal":397,"dam":0,"beo":0,"bot":99.3,"trangThai":"khô","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"12014"},
+  chanh: {"ten":"Nước cốt chanh","loai":"gia_vi","kcal":29,"dam":0.9,"beo":0.14,"bot":5.96,"trangThai":"sống","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"5003"},
+  dauan: {"ten":"Dầu ăn","loai":"dau","kcal":900,"dam":0,"beo":100,"bot":0,"trangThai":"lỏng","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"6010"},
+  nuocbo: {"ten":"Nước dùng bò","loai":"nuoc_dung","kcal":13,"dam":1.97,"beo":0.09,"bot":1.2,"trangThai":"chín","ghiChu":"","nguon":"USDA SR Legacy","ma":"172883"},
+  nuocga: {"ten":"Nước dùng gà","loai":"nuoc_dung","kcal":36,"dam":2.52,"beo":1.2,"bot":3.53,"trangThai":"chín","ghiChu":"","nguon":"USDA SR Legacy","ma":"172884"},
+  nuocca: {"ten":"Nước dùng cá","loai":"nuoc_dung","kcal":16,"dam":2.26,"beo":0.81,"bot":0,"trangThai":"chín","ghiChu":"","nguon":"USDA SR Legacy","ma":"172885"},
+  com: {"ten":"Cơm trắng","loai":"tinh_bot","kcal":130,"dam":2.69,"beo":0.28,"bot":28.17,"trangThai":"chín","ghiChu":"","nguon":"USDA SR Legacy","ma":"169757"},
+  gao: {"ten":"Gạo tẻ","loai":"tinh_bot","kcal":346,"dam":7.9,"beo":1,"bot":76.3,"trangThai":"khô","ghiChu":"chưa nấu","nguon":"Viện Dinh dưỡng","ma":"1004"},
+  bun: {"ten":"Bún tươi","loai":"tinh_bot","kcal":116,"dam":1.7,"beo":0.9,"bot":25.3,"trangThai":"chín","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"1020"},
+  banhpho: {"ten":"Bánh phở tươi","loai":"tinh_bot","kcal":146,"dam":3.2,"beo":0.9,"bot":31.2,"trangThai":"chín","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"1013"},
+  misoi: {"ten":"Mì sợi","loai":"tinh_bot","kcal":350,"dam":11,"beo":0.9,"bot":74.5,"trangThai":"khô","ghiChu":"chưa luộc","nguon":"Viện Dinh dưỡng","ma":"1022"},
+  mien: {"ten":"Miến dong","loai":"tinh_bot","kcal":338,"dam":0.6,"beo":0.1,"bot":83.7,"trangThai":"khô","ghiChu":"chưa ngâm","nguon":"Viện Dinh dưỡng","ma":"2015"},
+  banhda: {"ten":"Bánh đa","loai":"tinh_bot","kcal":347,"dam":5.28,"beo":0,"bot":81.41,"trangThai":"khô","ghiChu":"chưa luộc","nguon":"Viện Dinh dưỡng","ma":"1041"},
+  miquang: {"ten":"Sợi mì Quảng","loai":"tinh_bot","kcal":351.8,"dam":5.32,"beo":0.27,"bot":82.23,"trangThai":"khô","ghiChu":"chưa luộc","nguon":"Viện Dinh dưỡng","ma":"1045"},
+  banhmi: {"ten":"Bánh mì","loai":"tinh_bot","kcal":250,"dam":7.9,"beo":0.8,"bot":52.8,"trangThai":"chín","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"1012"},
+  botgao: {"ten":"Bột gạo","loai":"tinh_bot","kcal":360,"dam":6.6,"beo":0.4,"bot":82.6,"trangThai":"khô","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"1017"},
+  botnang: {"ten":"Bột năng","loai":"tinh_bot","kcal":343,"dam":0.7,"beo":0,"bot":85.1,"trangThai":"khô","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"13046"},
+  banhtrang: {"ten":"Bánh tráng cuốn","loai":"tinh_bot","kcal":335,"dam":4,"beo":0.2,"bot":79.4,"trangThai":"khô","ghiChu":"","nguon":"Viện Dinh dưỡng","ma":"1010"},
+  khoailang: {"ten":"Khoai lang","loai":"tinh_bot","kcal":124,"dam":0.8,"beo":0.2,"bot":29.8,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"2008"},
+  khoaitay: {"ten":"Khoai tây","loai":"tinh_bot","kcal":96,"dam":2,"beo":0.07,"bot":21.93,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"2014"},
+  khoaimon: {"ten":"Khoai môn","loai":"tinh_bot","kcal":113,"dam":1.5,"beo":0.2,"bot":26.4,"trangThai":"sống","ghiChu":"đã gọt vỏ","nguon":"Viện Dinh dưỡng","ma":"2010"},
+};
+/* TỰ SINH: kết thúc */
+
+// dau = gram dầu thêm vào trên 100g nguyên liệu. ĐÂY LÀ ƯỚC LƯỢNG, sửa ở đây là cả app đổi theo.
+const CACH = {
+  hap:  { ten: 'Hấp',      dau: 0, huongDan: 'Ướp nhẹ với gia vị, hấp cách thủy tới khi chín rồi dọn ra.' },
+  luoc: { ten: 'Luộc',     dau: 0, huongDan: 'Luộc nước sôi tới khi chín, vớt ra để ráo. Phần gia vị dùng để chấm.' },
+  canh: { ten: 'Nấu canh', dau: 1, huongDan: 'Phi thơm với dầu, thêm nước hoặc nước dùng, đun sôi rồi cho nguyên liệu vào, nêm vừa ăn.' },
+  tron: { ten: 'Trộn',     dau: 2, huongDan: 'Pha gia vị với dầu làm nước trộn, cho nguyên liệu vào trộn đều trước khi ăn.' },
+  xao:  { ten: 'Xào',      dau: 4, huongDan: 'Làm nóng dầu, phi thơm, cho thứ lâu chín vào trước, xào lửa lớn.' },
+  chien:{ ten: 'Chiên',    dau: 8, huongDan: 'Làm nóng dầu, chiên lửa vừa tới khi vàng hai mặt.' },
+};
+
+const NHOM = {
+  rau:  { ten: 'Rau',      hinh: '🥬' },
+  thit: { ten: 'Thịt',     hinh: '🍗' },
+  ca:   { ten: 'Cá',       hinh: '🐟' },
+  canh: { ten: 'Canh',     hinh: '🍲' },
+  bot:  { ten: 'Tinh bột', hinh: '🍜' },
+};
+
+// Mỗi món: [tên, nhóm, cách chế biến, 'khóa gram, khóa gram, ...'] cho 1 người.
+// Không ghi dầu ở đây (tự tính theo CACH) và không ghi calo (tự tính theo THUC_PHAM).
+const TAT_CA_MON = [
+  // Rau
+  ['Rau muống luộc chấm nước mắm tỏi', 'rau', 'luoc', 'raumuong 300, nuocmam 15, toi 5, chanh 10, duong 5'],
+  ['Bắp cải luộc chấm nước mắm gừng', 'rau', 'luoc', 'bapcai 300, nuocmam 15, gung 5, duong 2'],
+  ['Bông cải xanh luộc rắc mè', 'rau', 'luoc', 'bongcaixanh 250, me 5, xidau 10'],
+  ['Su su cà rốt luộc chấm mè', 'rau', 'luoc', 'susu 200, carot 100, me 6, nuocmam 5'],
+  ['Cải ngọt luộc rắc đậu phộng', 'rau', 'luoc', 'caingot 300, lac 12, nuocmam 10, toi 3'],
+  ['Bí đỏ xào tỏi', 'rau', 'xao', 'bido 180, toi 6, nuocmam 5, hanhla 5'],
+  ['Rau muống xào tỏi', 'rau', 'xao', 'raumuong 250, toi 8, nuocmam 8'],
+  ['Cải thìa xào nấm hương', 'rau', 'xao', 'caithia 200, namhuong 60, toi 5, xidau 8'],
+  ['Bắp cải xào cà chua', 'rau', 'xao', 'bapcai 180, cachua 70, toi 5, nuocmam 8'],
+  ['Bông cải trắng xào cà rốt', 'rau', 'xao', 'bongcaitrang 150, carot 60, toi 5, nuocmam 8'],
+  ['Giá xào cà rốt hành lá', 'rau', 'xao', 'gia 150, carot 40, hanhla 10, nuocmam 8'],
+  ['Mướp xào nấm rơm', 'rau', 'xao', 'muop 200, namrom 60, hanhtim 5, nuocmam 8'],
+  ['Cà tím xào đậu hũ cà chua', 'rau', 'xao', 'catim 120, dauhu 80, cachua 50, toi 5, nuocmam 8'],
+  ['Đậu hũ luộc chấm xì dầu gừng', 'rau', 'luoc', 'dauhu 150, dualeo 100, xidau 12, gung 5, hanhla 5'],
+  ['Đậu hũ xào nấm mỡ', 'rau', 'xao', 'dauhu 100, nammo 80, toi 5, xidau 10, hanhla 5'],
+  ['Dưa leo trộn mè', 'rau', 'tron', 'dualeo 250, me 5, duong 5, chanh 10, toi 3, nuocmam 8'],
+  ['Xà lách cà chua hành tây trộn chua ngọt', 'rau', 'tron', 'xalach 100, cachua 100, dualeo 60, hanhtay 40, duong 5, chanh 10, nuocmam 5'],
+  ['Nộm su hào cà rốt đậu phộng', 'rau', 'tron', 'suhao 120, carot 40, lac 10, duong 5, chanh 10, nuocmam 8, rauthom 5'],
+  ['Măng tây xào nấm mỡ', 'rau', 'xao', 'mangtay 180, nammo 70, toi 5, xidau 8'],
+  ['Khổ qua xào đậu hũ', 'rau', 'xao', 'khoqua 150, dauhu 70, hanhla 5, nuocmam 8'],
+
+  // Thịt
+  ['Thịt thăn heo luộc kèm dưa leo', 'thit', 'luoc', 'thanheo 140, dualeo 60, nuocmam 10, toi 3, chanh 5'],
+  ['Ức gà hấp gừng hành', 'thit', 'hap', 'ucga 150, gung 8, hanhla 10, nuocmam 8'],
+  ['Đùi gà hấp nấm hương', 'thit', 'hap', 'duiga 130, namhuong 50, xidau 8, gung 5'],
+  ['Bò xào hành tây', 'thit', 'xao', 'bo 120, hanhtay 80, toi 5, xidau 8'],
+  ['Bò xào bông cải xanh', 'thit', 'xao', 'bo 100, bongcaixanh 120, toi 5, xidau 8'],
+  ['Nạc vai heo xào giá', 'thit', 'xao', 'nacvai 90, gia 80, hanhla 10, nuocmam 8'],
+  ['Gà xào gừng', 'thit', 'xao', 'duiga 120, hanhtay 40, gung 10, nuocmam 8, hanhla 5'],
+  ['Trứng gà luộc kèm xà lách cà chua', 'thit', 'luoc', 'trung 110, xalach 60, cachua 60, nuocmam 8'],
+  ['Trứng chiên hành lá', 'thit', 'chien', 'trung 110, hanhla 10, nuocmam 5'],
+  ['Trứng chiên khổ qua', 'thit', 'chien', 'trung 90, khoqua 50, hanhla 5, nuocmam 5'],
+  ['Trứng hấp thịt băm mộc nhĩ', 'thit', 'hap', 'trung 100, thanheo 40, mocnhi 3, hanhla 5, nuocmam 5'],
+  ['Sườn heo hấp xì dầu', 'thit', 'hap', 'suon 120, xidau 10, toi 5, hanhtim 5'],
+  ['Ba chỉ luộc kèm dưa leo', 'thit', 'luoc', 'bachi 110, dualeo 80, nuocmam 10, toi 3, chanh 5'],
+  ['Vịt luộc chấm nước mắm gừng', 'thit', 'luoc', 'vit 120, gung 10, nuocmam 10, duong 3'],
+  ['Cánh gà chiên nước mắm', 'thit', 'chien', 'canhga 140, nuocmam 12, toi 8, duong 5'],
+  ['Bắp bò luộc chấm mắm gừng', 'thit', 'luoc', 'bapbo 150, gung 10, rauthom 10, nuocmam 10'],
+  ['Mề gà xào hành tây ớt chuông', 'thit', 'xao', 'mega 120, hanhtay 40, otxanh 40, toi 5, nuocmam 8'],
+  ['Gan heo xào hành tây', 'thit', 'xao', 'ganheo 110, hanhtay 60, toi 5, nuocmam 8'],
+  ['Bò xào ớt chuông', 'thit', 'xao', 'bo 110, otxanh 60, otdo 40, toi 5, xidau 8'],
+  ['Gà ta luộc', 'thit', 'luoc', 'gata 150, gung 5, chanh 5, rauthom 5, nuocmam 8'],
+
+  // Cá
+  ['Cá hồi hấp gừng', 'ca', 'hap', 'cahoi 150, gung 10, hanhla 10, xidau 8'],
+  ['Cá rô phi hấp xì dầu', 'ca', 'hap', 'rophi 170, gung 8, hanhla 10, xidau 12'],
+  ['Cá lóc hấp bầu', 'ca', 'hap', 'caloc 160, bau 120, gung 8, hanhla 8, nuocmam 8'],
+  ['Cá điêu hồng hấp nấm', 'ca', 'hap', 'dieuhong 150, namhuong 40, mocnhi 3, gung 8, xidau 8'],
+  ['Cá chép hấp gừng hành', 'ca', 'hap', 'cachep 180, gung 10, hanhla 10, nuocmam 10'],
+  ['Cá nục hấp cà chua', 'ca', 'hap', 'canuc 160, cachua 80, hanhtim 5, nuocmam 10'],
+  ['Cá thu chiên mắm tỏi', 'ca', 'chien', 'cathu 130, toi 5, nuocmam 10, duong 3'],
+  ['Cá basa chiên chấm mắm gừng', 'ca', 'chien', 'basa 130, gung 5, nuocmam 10, chanh 5'],
+  ['Cá trắm chiên mắm hành', 'ca', 'chien', 'tramco 150, hanhla 10, nuocmam 10'],
+  ['Cá ngừ xào hành tây cà chua', 'ca', 'xao', 'cangu 140, hanhtay 40, cachua 60, toi 5, nuocmam 8'],
+  ['Tôm hấp gừng', 'ca', 'hap', 'tom 200, gung 8, chanh 8, xidau 8'],
+  ['Tôm xào bông cải xanh', 'ca', 'xao', 'tom 130, bongcaixanh 100, toi 5, nuocmam 8'],
+  ['Mực hấp gừng', 'ca', 'hap', 'muc 220, gung 10, hanhla 10, nuocmam 8'],
+  ['Mực xào thơm hành tây', 'ca', 'xao', 'muc 150, thom 50, hanhtay 40, toi 5, nuocmam 8'],
+  ['Hến xào hành tây', 'ca', 'xao', 'hen 180, hanhtay 60, toi 5, nuocmam 5, rauthom 8'],
+
+  // Canh
+  ['Canh rong biển đậu hũ', 'canh', 'canh', 'rongbien 60, dauhu 100, kimcham 40, nuocmam 8, hanhla 5'],
+  ['Canh chua cá lóc', 'canh', 'canh', 'caloc 80, cachua 60, thom 50, gia 40, docmung 40, duong 3, nuocmam 10, rauthom 5'],
+  ['Canh bí đao nấu tôm', 'canh', 'canh', 'bidao 200, tom 70, hanhla 5, nuocmam 8'],
+  ['Canh rau ngót thịt băm', 'canh', 'canh', 'raungot 120, thanheo 50, nuocmam 8, hanhtim 5'],
+  ['Canh cua mồng tơi mướp', 'canh', 'canh', 'cuadong 70, mongtoi 130, muop 60, nuocmam 8'],
+  ['Canh cải xanh thịt nạc vai', 'canh', 'canh', 'caixanh 150, nacvai 50, gung 5, nuocmam 8'],
+  ['Canh cải thảo đậu hũ nấm hương', 'canh', 'canh', 'caithao 120, dauhu 80, namhuong 40, hanhla 5, nuocmam 8'],
+  ['Canh bí đỏ thịt băm', 'canh', 'canh', 'bido 200, thanheo 50, hanhla 5, nuocmam 8'],
+  ['Canh cà chua trứng', 'canh', 'canh', 'cachua 130, trung 60, hanhla 8, nuocmam 8'],
+  ['Canh sườn su hào cà rốt', 'canh', 'canh', 'suon 60, suhao 80, carot 50, hanhla 5, nuocmam 8'],
+  ['Canh mướp nấm rơm tôm khô', 'canh', 'canh', 'muop 150, namrom 80, tomkho 8, hanhla 5, nuocmam 8'],
+  ['Canh khổ qua nhồi thịt', 'canh', 'canh', 'khoqua 150, nacvai 70, mocnhi 3, hanhla 5, nuocmam 8'],
+  ['Canh nghêu nấu chua', 'canh', 'canh', 'ngao 150, cachua 80, thom 40, rauthom 5, nuocmam 8'],
+  ['Canh gà nấu măng chua', 'canh', 'canh', 'duiga 90, mangchua 100, hanhla 5, nuocmam 8'],
+  ['Canh cá basa nấu dưa cải', 'canh', 'canh', 'basa 80, duacai 100, cachua 50, hanhla 5, nuocmam 5'],
+
+  // Tinh bột
+  ['Phở bò', 'bot', 'canh', 'banhpho 170, bo 70, nuocbo 400, gia 30, hanhla 10, rauthom 5, nuocmam 8'],
+  ['Phở gà', 'bot', 'canh', 'banhpho 140, ucga 60, nuocga 300, hanhla 10, rauthom 5, nuocmam 8'],
+  ['Bún bò', 'bot', 'canh', 'bun 170, bapbo 70, nuocbo 400, gia 30, hanhla 10, rauthom 10, nuocmam 10'],
+  ['Bún thịt bò xào', 'bot', 'xao', 'bun 150, bo 70, xalach 40, gia 30, lac 6, nuocmam 12, duong 4, chanh 5, toi 5'],
+  ['Bún riêu cua', 'bot', 'canh', 'bun 160, cuadong 60, dauhu 40, cachua 70, nuocbo 300, rauthom 10, nuocmam 8'],
+  ['Bún cá', 'bot', 'canh', 'bun 150, rophi 70, cachua 50, docmung 30, nuocca 350, hanhla 8, nuocmam 8'],
+  ['Miến gà', 'bot', 'canh', 'mien 45, ucga 50, mocnhi 3, nuocga 250, hanhla 10, rauthom 5, nuocmam 8'],
+  ['Miến xào tôm', 'bot', 'xao', 'mien 45, tom 60, gia 40, carot 30, hanhla 5, nuocmam 8'],
+  ['Mì xào bò cải thìa', 'bot', 'xao', 'misoi 60, bo 70, caithia 80, carot 30, toi 5, xidau 10'],
+  ['Mì nước tôm cải xanh', 'bot', 'canh', 'misoi 45, tom 60, caixanh 60, nuocga 220, hanhla 5, nuocmam 5'],
+  ['Mì Quảng tôm thịt', 'bot', 'canh', 'miquang 65, tom 40, nacvai 50, trungcut 20, lac 8, xalach 30, nuocga 150, rauthom 5, nuocmam 10'],
+  ['Bánh cuốn nhân thịt', 'bot', 'hap', 'botgao 40, botnang 10, nacvai 40, mocnhi 3, giolua 30, gia 30, hanhtim 8, nuocmam 15, duong 5'],
+  ['Bánh bột lọc tôm thịt', 'bot', 'hap', 'botnang 45, tom 40, bachi 15, mocnhi 2, hanhtim 5, nuocmam 12, duong 4'],
+  ['Gỏi cuốn tôm thịt', 'bot', 'luoc', 'banhtrang 25, bun 50, tom 50, thanheo 40, xalach 40, rauthom 10, nuocmam 12, duong 4'],
+  ['Bánh đa cua', 'bot', 'canh', 'banhda 55, cuadong 60, raumuong 60, nuocbo 300, hanhla 8, nuocmam 8'],
+  ['Khoai lang luộc', 'bot', 'luoc', 'khoailang 200'],
+  ['Khoai môn hấp chấm mè', 'bot', 'hap', 'khoaimon 180, me 6'],
+  ['Khoai tây trộn trứng', 'bot', 'tron', 'khoaitay 130, trung 50, xalach 40, dualeo 40, chanh 5'],
+  ['Cháo gà', 'bot', 'canh', 'gao 40, ucga 60, hanhla 8, gung 5, nuocmam 8'],
+  ['Cháo cá lóc nấm rơm', 'bot', 'canh', 'gao 40, caloc 60, namrom 30, hanhla 8, nuocmam 8'],
+  ['Cơm rang trứng cà rốt', 'bot', 'xao', 'com 170, trung 55, carot 30, hanhla 10, nuocmam 5'],
+  ['Bánh mì thịt luộc dưa leo', 'bot', 'luoc', 'banhmi 80, thanheo 60, dualeo 40, carot 20, rauthom 5, xidau 5'],
+].map(([ten, nhom, cach, nl], id) => ({
+  id, ten, nhom, cach,
+  nl: nl.split(', ').map(x => { const [k, g] = x.split(' '); return [k, Number(g)]; }),
+}));
+
+// Nguyên liệu khó mua: món nào cần tới thì tạm ẩn. Xóa khóa khỏi đây là món hiện lại.
+const KHO_TIM = ['hen', 'cuadong', 'mangtay', 'rongbien', 'mangchua', 'docmung', 'miquang', 'banhda', 'mega', 'dieuhong', 'tramco', 'cachep'];
+const MON = TAT_CA_MON.filter(m => !m.nl.some(([k]) => KHO_TIM.includes(k)));
+
+if (typeof module !== 'undefined') module.exports = { THUC_PHAM, CACH, NHOM, MON };
+</script>
+<script>
+// Toàn bộ phần tính toán. Không đụng tới giao diện nên test được bằng Node.
+const D = typeof module !== 'undefined' ? require('./data.js') : { THUC_PHAM, CACH, NHOM, MON };
+
+const MUC_CALO = [100, 150, 200, 250, 300, 400, 500, 600];
+const HE_SO = [0.75, 1.3];
+const VAN_DONG = { it: 1.2, nhe: 1.375, vua: 1.55, nhieu: 1.725 };
+const THAM_HUT = { 0: 0, nhe: 0.10, vua: 0.15 };
+const GIAM_TOI_DA = 500;
+
+const kcalCua = (khoa, gram) => Math.round(gram * D.THUC_PHAM[khoa].kcal / 100);
+const khongTinhGram = loai => loai === 'gia_vi' || loai === 'dau' || loai === 'nuoc_dung';
+
+// Nguyên liệu gốc của món + dòng dầu tính theo cách chế biến
+function nguyenLieuGoc(mon) {
+  const nang = mon.nl.reduce((t, [k, g]) => t + (khongTinhGram(D.THUC_PHAM[k].loai) ? 0 : g), 0);
+  const dau = D.CACH[mon.cach].dau * nang / 100;
+  return dau > 0 ? [...mon.nl, ['dauan', dau]] : mon.nl;
+}
+
+const kcalGoc = mon => nguyenLieuGoc(mon).reduce((t, [k, g]) => t + g * D.THUC_PHAM[k].kcal / 100, 0);
+
+function lamTron(khoa, gram) {
+  const t = D.THUC_PHAM[khoa];
+  const buoc = t.loai === 'dau' || t.loai === 'gia_vi' || t.trangThai === 'khô' ? 1 : 5;
+  return Math.max(buoc, Math.round(gram / buoc) * buoc);
+}
+
+const lechChoPhep = muc => Math.max(muc * 0.05, 10);
+
+// Chỉnh món về đúng mức calo. Trả về null nếu món không hợp với mức đó.
+function tinhMon(mon, muc) {
+  const heSo = muc / kcalGoc(mon);
+  if (heSo < HE_SO[0] || heSo > HE_SO[1]) return null;
+  const dong = nguyenLieuGoc(mon).map(([khoa, g]) => {
+    const gram = lamTron(khoa, g * heSo);
+    return { khoa, gram, kcal: kcalCua(khoa, gram) };
+  });
+  const kcal = dong.reduce((t, d) => t + d.kcal, 0);
+  if (Math.abs(kcal - muc) > lechChoPhep(muc)) return null;
+  const gram = dong.reduce((t, d) => t + (khongTinhGram(D.THUC_PHAM[d.khoa].loai) ? 0 : d.gram), 0);
+  return { id: mon.id, ten: mon.ten, nhom: mon.nhom, cach: mon.cach, muc, heSo, dong, kcal, gram };
+}
+
+const monHopLe = (nhom, muc) => D.MON.filter(m => m.nhom === nhom).map(m => tinhMon(m, muc)).filter(Boolean);
+
+// Random 1 món, bỏ qua món vừa rồi. Trả về null nếu không còn món nào khác.
+function quay(nhom, muc, idVuaRoi) {
+  const ds = monHopLe(nhom, muc).filter(m => m.id !== idVuaRoi);
+  return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
+}
+
+// Đọc số người dùng gõ, nhận cả dấu phẩy kiểu Việt Nam
+function docSo(x) {
+  const s = String(x == null ? '' : x).trim().replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+}
+
+function kiemTraThongTin({ tuoi, kg, cm }) {
+  const t = docSo(tuoi), k = docSo(kg), c = docSo(cm), loi = {};
+  if (!Number.isInteger(t) || t < 1 || t > 100) loi.tuoi = 'Nhập tuổi từ 1 đến 100';
+  if (!(k >= 25 && k <= 300)) loi.kg = 'Nhập cân nặng từ 25 đến 300 kg';
+  if (c > 0 && c < 3) loi.cm = `Nhập theo cm nha, ví dụ ${Math.round(c * 100)}`;
+  else if (!(c >= 100 && c <= 250)) loi.cm = 'Nhập chiều cao từ 100 đến 250 cm';
+  return { hopLe: !Object.keys(loi).length, loi, tuoi: t, kg: k, cm: c };
+}
+
+// info: { gioi: 'nu'|'nam', tuoi, kg, cm, vanDong, thamHut }
+function mucTieuNgay(info) {
+  if (info.tuoi < 18) return { duoi18: true };
+  const bmr = 10 * info.kg + 6.25 * info.cm - 5 * info.tuoi + (info.gioi === 'nam' ? 5 : -161);
+  const duyTri = bmr * VAN_DONG[info.vanDong];
+  const bmi = info.kg / (info.cm / 100) ** 2;
+  const khoaThamHut = bmi < 18.5;
+  const tiLe = khoaThamHut ? 0 : (THAM_HUT[info.thamHut] || 0);
+  const muonAn = duyTri - Math.min(duyTri * tiLe, GIAM_TOI_DA);
+  const san = Math.max(bmr, info.gioi === 'nam' ? 1500 : 1200);
+  return {
+    bmr: Math.round(bmr), duyTri: Math.round(duyTri), bmi, khoaThamHut,
+    chamSan: tiLe > 0 && muonAn < san,
+    mucTieu: Math.round(Math.min(duyTri, Math.max(san, muonAn))),
+  };
+}
+
+const tongKcal = ds => ds.reduce((t, m) => t + m.kcal, 0);
+const conLai = (mucTieu, daAn) => mucTieu - tongKcal(daAn);
+const mucGoiY = con => MUC_CALO.filter(m => m <= con).pop() || null;
+
+// Ngày theo giờ trên máy. Không dùng toISOString vì ở Việt Nam sẽ lệch ngày trước 7h sáng.
+const ngayCua = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+
+// Sang ngày mới thì danh sách đã ăn bắt đầu lại, các phần khác giữ nguyên
+const sangNgay = (luu, ngay) => (luu.ngay === ngay ? luu : { ...luu, ngay, daAn: [] });
+
+if (typeof module !== 'undefined') {
+  module.exports = { MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay };
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const MAU = { rau: '#BDEBD3', thit: '#FFC7D6', ca: '#BFE3FF', canh: '#FFE9A3', bot: '#DDD2FF' };
+const KHOA = 'quay-mon', so = n => n.toLocaleString('vi-VN');
+const sach = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const moi = () => ({ ngay: ngayCua(new Date()), info: null, bua: [], daAn: [] });
+let luu = moi(), muc = 200, nhom = 'rau', mon = null, vuaRoi = null, nhapInfo = { gioi: 'nu', thamHut: '0' };
+try { luu = { ...luu, ...JSON.parse(localStorage.getItem(KHOA)) }; } catch (e) {}
+if (luu.info) nhapInfo = { gioi: luu.info.gioi, thamHut: luu.info.thamHut };
+const ghi = () => { try { localStorage.setItem(KHOA, JSON.stringify(luu)); } catch (e) {} };
+const dungNgay = () => { luu = sangNgay(luu, ngayCua(new Date())); };
+const dongNL = ds => '<ul class="nl">' + ds.map(d => { const t = THUC_PHAM[d.khoa];
+  return `<li><span>${t.ten}<small>${[t.trangThai, t.ghiChu].filter(Boolean).join(', ')}</small></span><i>${d.gram}g</i><i>${d.kcal} kcal</i></li>`; }).join('') + '</ul>';
+
+function veChon() {
+  const mt = luu.info && mucTieuNgay(luu.info), con = mt && mt.mucTieu ? conLai(mt.mucTieu, luu.daAn) : null;
+  const goi = con === null ? null : mucGoiY(con);
+  $('muc').innerHTML = MUC_CALO.map(m => `<button data-m="${m}" aria-pressed="${m === muc}" class="${m === goi ? 'goiy' : ''}">${m}</button>`).join('');
+  const dem = Object.fromEntries(Object.keys(NHOM).map(n => [n, monHopLe(n, muc).length]));
+  if (nhom && !dem[nhom]) nhom = null;
+  $('nhom').innerHTML = Object.entries(NHOM).map(([k, n]) => `<button data-n="${k}" style="--mau:${MAU[k]}" aria-pressed="${k === nhom}" ${dem[k] ? '' : 'disabled'}><span>${n.hinh}</span>${n.ten}</button>`).join('');
+  $('nhac').textContent = nhom ? `Món ${NHOM[nhom].ten.toLowerCase()} khoảng ${muc} kcal` : `Chọn nhóm món cho mức ${muc} kcal nha`;
+  $('quay').disabled = !nhom;
+  $('ban').style.setProperty('--nhom', MAU[nhom] || '#FFE3EC');
+  $('con').textContent = con === null ? 'Tính mục tiêu' : con >= 0 ? `Còn ${so(con)} kcal` : `Vượt ${so(-con)} kcal`;
+}
+function vePhieu() {
+  $('phieu').hidden = !mon; if (!mon) return;
+  $('phieu').style.setProperty('--nhom', MAU[mon.nhom]);
+  $('phieu').innerHTML = `<header><h3>${mon.ten}</h3><p class="so"><b>${mon.kcal}</b> kcal, ${mon.gram}g đồ ăn</p></header>
+  <div class="than"><p class="day"><b>${CACH[mon.cach].ten}.</b> ${CACH[mon.cach].huongDan}</p>${dongNL(mon.dong)}
+  <div class="hai"><button class="nut" id="lai">Quay lại</button><button class="nut chinh" id="lay">Chọn món này</button></div></div>`;
+  $('lai').onclick = quayMon;
+  $('lay').onclick = () => { dungNgay(); luu.bua.push({ ten: mon.ten, kcal: mon.kcal, gram: mon.gram, dong: mon.dong }); mon = null; ve(); $('bua').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+}
+const hang = (m, i, ds) => `<li>${m.dong ? `<details><summary>${sach(m.ten)}</summary>${dongNL(m.dong)}</details>` : `<span class="ten">${sach(m.ten)}</span>`}<span class="k">${so(m.kcal)} kcal</span><button class="xoa" data-ds="${ds}" data-i="${i}" aria-label="Xóa ${sach(m.ten)}">×</button></li>`;
+function veDs() {
+  const g = luu.bua.reduce((t, m) => t + m.gram, 0);
+  $('bua').innerHTML = luu.bua.length ? `<ul class="ds">${luu.bua.map((m, i) => hang(m, i, 'bua')).join('')}</ul><p class="tong">Tổng ${so(tongKcal(luu.bua))} kcal, ${so(g)}g đồ ăn</p>${g < 400 ? '<p class="goi">Thêm rau hoặc canh cho no nha 🥬</p>' : ''}` : '<p class="trong">Quay rồi bấm “Chọn món này” để thêm vào đây.</p>';
+  $('an').hidden = !luu.bua.length;
+  $('hom').innerHTML = luu.daAn.length ? `<ul class="ds">${luu.daAn.map((m, i) => hang(m, i, 'daAn')).join('')}</ul><p class="tong">Tổng ${so(tongKcal(luu.daAn))} kcal</p>` : '<p class="trong">Chưa có món nào. Món ăn ngoài thì ghi ở dưới.</p>';
+}
+function veMucTieu() {
+  const r = luu.info && mucTieuNgay(luu.info);
+  if (!r) $('kq').innerHTML = '<p class="trong">Phần này tùy chọn, không nhập vẫn quay món được.</p>';
+  else if (r.duoi18) $('kq').innerHTML = '<p class="goi">Dưới 18 tuổi cơ thể còn đang lớn nên app không tính mục tiêu calo. Cứ quay món ăn bình thường nha.</p>';
+  else { const con = conLai(r.mucTieu, luu.daAn);
+    $('kq').innerHTML = `<div class="kq"><p><b>${so(r.mucTieu)}</b><span>mục tiêu</span></p><p><b>${so(tongKcal(luu.daAn))}</b><span>đã ăn</span></p><p><b>${so(Math.max(0, con))}</b><span>còn lại (kcal)</span></p></div>`
+    + (con < 0 ? `<p class="goi">Hôm nay vượt ${so(-con)} kcal, không sao nha</p>` : '')
+    + (r.khoaThamHut ? '<p class="goi">Cân nặng của bạn đang hơi thấp so với chiều cao, nên app chỉ tính mức duy trì thôi nha.</p>' : '')
+    + (r.chamSan ? `<p class="goi">Đã chạm mức sàn an toàn, nên mục tiêu giữ ở ${so(r.mucTieu)} kcal.</p>` : ''); }
+  veNut();
+}
+function veNut() {
+  const t = kiemTraThongTin({ tuoi: $('tuoi').value, kg: $('kg').value, cm: $('cm').value });
+  const khoa = t.hopLe && (t.tuoi < 18 || t.kg / (t.cm / 100) ** 2 < 18.5);
+  if (khoa) nhapInfo.thamHut = '0';
+  document.querySelectorAll('[data-k] button').forEach(b => { const k = b.parentNode.dataset.k; b.setAttribute('aria-pressed', nhapInfo[k] === b.dataset.v); if (k === 'thamHut') b.disabled = khoa && b.dataset.v !== '0'; });
+}
+function ve() { ghi(); veChon(); vePhieu(); veDs(); veMucTieu(); }
+function quayMon() {
+  const m = quay(nhom || mon.nhom, muc, vuaRoi);
+  if (!m) { $('nhac').textContent = 'Mức này chỉ có 1 món thôi, thử mức khác nha'; $('ban').scrollIntoView({ behavior: 'smooth' }); return; }
+  mon = m; vuaRoi = m.id; vePhieu();
+  $('ban').classList.remove('lac'); void $('ban').offsetWidth; $('ban').classList.add('lac');
+  setTimeout(() => $('phieu').scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
+}
+$('quay').onclick = quayMon;
+$('muc').onclick = e => { const b = e.target.closest('button'); if (b) { muc = +b.dataset.m; veChon(); } };
+$('nhom').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { nhom = b.dataset.n; veChon(); } };
+$('con').onclick = () => $('cothe').scrollIntoView({ behavior: 'smooth' });
+$('an').onclick = () => { dungNgay(); luu.daAn.push(...luu.bua); luu.bua = []; ve(); };
+document.addEventListener('click', e => { const b = e.target.closest('.xoa'); if (b) { luu[b.dataset.ds].splice(+b.dataset.i, 1); ve(); } });
+$('fcom').onsubmit = e => { e.preventDefault(); const g = docSo($('gcom').value), ok = g >= 10 && g <= 1000; $('lcom').hidden = ok; if (!ok) return;
+  const k = kcalCua('com', g); luu.bua.push({ ten: 'Cơm trắng', kcal: k, gram: g, dong: [{ khoa: 'com', gram: g, kcal: k }] }); ve(); };
+$('fngoai').onsubmit = e => { e.preventDefault(); const ten = $('tngoai').value.trim(), k = Math.round(docSo($('kngoai').value)), ok = ten && k >= 1 && k <= 5000; $('lngoai').hidden = !!ok; if (!ok) return;
+  dungNgay(); luu.daAn.push({ ten, kcal: k }); e.target.reset(); ve(); };
+$('finfo').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { nhapInfo[b.parentNode.dataset.k] = b.dataset.v; veNut(); } };
+$('finfo').oninput = veNut;
+$('finfo').onsubmit = e => { e.preventDefault(); const t = kiemTraThongTin({ tuoi: $('tuoi').value, kg: $('kg').value, cm: $('cm').value });
+  $('linfo').textContent = Object.values(t.loi).join('. '); if (!t.hopLe) return; veNut();
+  luu.info = { ...nhapInfo, tuoi: t.tuoi, kg: t.kg, cm: t.cm, vanDong: $('vanDong').value }; dungNgay(); ve(); $('cothe').scrollIntoView({ behavior: 'smooth' }); };
+let cho = 0;
+$('xoahet').onclick = () => { if (!cho) { $('xoahet').textContent = 'Bấm lần nữa để xóa thật'; cho = setTimeout(() => { cho = 0; $('xoahet').textContent = 'Xóa hết dữ liệu'; }, 4000); return; }
+  clearTimeout(cho); cho = 0; $('xoahet').textContent = 'Xóa hết dữ liệu'; luu = moi(); mon = null; $('finfo').reset(); nhapInfo = { gioi: 'nu', thamHut: '0' }; ve(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { dungNgay(); ve(); } });
+if (luu.info) ['tuoi', 'kg', 'cm', 'vanDong'].forEach(k => { $(k).value = luu.info[k]; });
+dungNgay(); ve();
+</script>
+</body>
+</html>

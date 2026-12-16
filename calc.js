@@ -85,8 +85,9 @@ function comboHopLe(coCom, muc, toiDa = Infinity) {
   return ra;
 }
 
-function quayCombo(coCom, muc, khoaVuaRoi) {
-  const ds = comboHopLe(coCom, muc).filter(x => x.khoa !== khoaVuaRoi);
+// giu: id các món muốn giữ lại, chỉ quay món còn lại
+function quayCombo(coCom, muc, khoaVuaRoi, giu = []) {
+  const ds = comboHopLe(coCom, muc).filter(x => x.khoa !== khoaVuaRoi && giu.every(id => x.mon.some(m => m.id === id)));
   return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
 }
 

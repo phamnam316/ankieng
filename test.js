@@ -48,6 +48,15 @@ test('Quay lại không trùng món vừa rồi', () => {
 test('3 món mức 200 (rau, thịt, canh): 570 đến 630 kcal', () => {
   for (let i = 0; i < 500; i++) { const t = C.tongKcal(['rau', 'thit', 'canh'].map(n => C.quay(n, 200))); assert(t >= 570 && t <= 630, t); }
 });
+test('Quay lại combo thì giữ đúng món đã chọn giữ', () => {
+  let doi = 0;
+  for (const com of [false, true]) for (let i = 0; i < 10; i++) {
+    const a = C.quayCombo(com, 500, null), giu = [a.mon[0].id], b = C.quayCombo(com, 500, a.khoa, giu);
+    if (b) { doi++; assert(b.khoa !== a.khoa); assert(b.mon.some(m => m.id === giu[0])); }
+    assert.strictEqual(C.quayCombo(com, 500, a.khoa, a.mon.map(m => m.id)), null);
+  }
+  assert(doi > 10, 'giữ 1 món mà không đổi được món kia');
+});
 for (const com of [false, true]) test(`Combo ${com ? 'có' : 'không'} cơm: đủ 3 món, 400 đến 700g, lệch tối đa 5%`, () => {
   const dem = C.MUC_COMBO.map(muc => {
     const ds = C.comboHopLe(com, muc);

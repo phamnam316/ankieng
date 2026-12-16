@@ -1,0 +1,583 @@
+10002|Sữa dê tươi|69
+10004|Sữa chua|61
+10006|Sữa bột toàn phần|494
+10007|Sữa bột tách béo|357
+1001|Gạo, trắng, nếp cái, sống|348
+1003|Gạo, trắng, tẻ, giã tay, sống|347
+10047|Sữa đặc có đường, Việt Nam|328
+1006|Kê, hạt, sống|345
+1007|Ngô, cả bắp, tươi|200
+1007014|Ngô tươi, tẻ, nướng|274
+1008|Ngô, vàng, hạt, khô|362
+1009|Bánh bao, nhân thịt|276
+1011|Bánh đúc|52
+1014|Bánh quẩy|200
+1015|Bỏng ngô|386
+1016|Bột gạo, gạo nếp thường|365
+1018|Bột mì, trắng|347
+1019|Bột ngô, ngô vàng|367
+1021|Cốm, tươi|307
+1027014|Ngô tươi, nếp, nướng|274
+1038|Bánh bao chay|221
+1041|Bánh đa (đỏ, trắng)|347
+1041002|Bánh đa (đỏ, trắng), luộc|97
+1043002|Mỳ ăn liền, lúa mì, luộc|102
+11001|Chuối nước đường|63
+11002|Dưa chuột hộp|19
+11003|Dứa hộp|57
+11004|Lạc chao dầu|680
+11005|Mắc coọc nước đường|58
+11006|Mận nước đường|62
+11007|Mứt bí ngô|201
+11008|Mứt cam có vỏ|227
+11009|Mứt chuối|224
+11010|Mứt dứa|210
+11011|Mứt đu đủ|186
+11012|Nhãn nước đường|66
+11013|Nước dứa hộp|41
+11014|Vải nước đường|65
+11016|Cá trích hộp|233
+11017|Thịt bò hộp|251
+11018|Thịt gà hộp|273
+11019|Thịt lợn hộp|344
+11020|Thịt lợn, thịt bò xay hộp|244
+11021|Thịt vịt hầm|224
+11023|Cá nục hộp|233
+12001|Bánh bích cốt|349
+12002|Bánh bích quy|378
+12003|Bánh chả|399
+12004|Bánh con cá|369
+12005|Bánh đậu xanh|420
+12006|Bánh kem xốp|506
+12007|Bánh khảo chay|377
+12008|Bánh quế|436
+12009|Bánh sô cô la|449
+12010|Bánh thỏi sô cô la|543
+12011|Bánh trứng nhện|369
+12012|Bột ca cao|423
+12013|Đường cát|383
+12015|Kẹo bơ cứng|448
+12016|Kẹo cà phê|378
+12017|Kẹo cam chanh|378
+12018|Kẹo dừa mềm|425
+12019|Kẹo dứa mềm|425
+12021|Kẹo Pastille (kẹo ngậm bạc hà)|356
+12022|Kẹo sô cô la|393
+12023|Kẹo sữa|390
+12024|Kẹo vừng viên|424
+12025|Mạch nha|331
+12027|Mứt lạc|433
+12044|Bánh chocopie|435.3
+12053|Bánh sữa|427
+12063|Thạch POKE hương trái cây|253
+12072|Đậu phộng da cá|540
+12085|Bánh gấu|475.7
+12087|Bánh quy tròn nhân kem Ritz|507
+12088|Bánh trứng Custas|434
+12089|Bánh gối|318
+12090|Bánh rán nhân đỗ|318
+12091|Bánh tiêu|318
+13001|Cary bột|318
+13002|Gừng khô (bột)|346
+13004|Hạt tiêu|365
+13006|Nghệ khô, bột|380
+13007|Nghệ tươi|51
+13008|ớt khô bột|322
+13009|Riềng|26
+13012|Mắm tôm loãng|44
+13013|Mắm tép chua|68
+13014|Nước mắm cá (loại đặc biệt)|60
+13016|Nước mắm loại II|21
+13017|Nước mắm cá|35
+13018|Nước mắm cô|131
+13019|Tương ngô|75
+13025|Bột canh|62.2
+13026|Bột nêm|188
+13028|Gia vị|62.2
+13029|Mỳ chính|282
+13039|Ớt tươi|18
+13045|Bột chiên giòn|351.6
+13059|Lá chanh|91
+13067|Bột chiên xù|383
+13072|Hạt ý dĩ|358
+13074|Nước ướp thịt kho|269.9
+13075|Gói thuốc bắc (dùng để hầm thịt)|281
+14001|Bia (cồn: 4,5 g)|43
+14002|Cô nhắc (cồn 32 g)|224
+14003|Cốc tain (cồn 13 g)|155
+14004|Coca cola|42
+14007|Nước ép cà chua|21
+14009|Nước quít tươi|25
+14010|Rượu cam, chanh (cồn 24,2 g)|241
+14011|Rượu nếp (80g/ 24 ml) (cồn 5 g)|202
+14012|Rượu trắng (cồn 39 g)|273
+14013|Rượu vang đỏ (cồn 9,5 g)|69
+14014|Rượu vang trắng (cồn 9,5 g)|66
+14015|Rượu vang trắng ngọt (cồn 10.2 g)|96
+14016|Rượu Whisky (cồn 35,2 g)|246
+14026|Cà phê sữa hòa tan|392
+14040|Nước mía|79.6
+14047|Nước ép dưa hấu|34
+14054|Nước ép đào đóng hộp|57
+15001|Bánh bao chiên có nhân|177
+15002|Bánh bèo|118
+15003|Bánh bột lọc|137
+15004|Bánh chay|156
+15005|Bánh chín tầng mây|169
+15006|Bánh chưng|181
+15007|Bánh chuối|297
+15008|Bánh cốm|250
+15009|Bánh cuốn|129
+15010|Bánh cuốn nóng nhân thịt|102
+15011|Bánh dẻo nhân thập cẩm|349
+15012|Bánh dẻo nhân trứng|338
+15013|Bánh đúc nguội|88
+15014|Bánh đúc nóng|108
+15015|Bánh gai|251
+15016|Bánh gio|173
+15017|Bánh giò|234
+15018|Bánh khoai|141
+15019|Bánh khoái|159
+15020|Bánh khoai sọ chiên|197
+15021|Bánh khúc|249
+15022|Bánh mè|482
+15023|Bánh mì xíu mại|189
+15024|Bánh mỳ patê|266
+15025|Bánh nếp|216
+15026|Bánh nướng nhân thập cẩm|386
+15027|Bánh nướng nhân trứng đỗ xanh|371
+15028|Bánh phu thê (su sê, xu xuê)|185
+15029|Bánh rán bọc đường|318
+15030|Bánh tẻ|104
+15031|Bánh tôm|204
+15032|Bánh trôi|202
+15033|Bún bò Nam bộ|81
+15034|Bún chả|136
+15035|Bún cua|53
+15036|Bún đậu|151
+15037|Bún dọc mùng|408
+15038|Bún nem|120
+15039|Bún ốc|62
+15041|Chả quế|339
+15042|Cháo lòng|69
+15043|Cháo sườn|40
+15044|Cháo trai|49
+15047|Chè cốm|80
+15052|Chè khoai sọ|83
+15053|Chè ngô cốm|72
+15054|Chè sắn|86
+15056|Cơm rang|198
+15057|Gà tần|131
+15058|Miến lươn|73
+15059|Miến ngan|65
+15060|Mỳ vằn thắn|81
+15061|Mỳ xào|139
+15062|Nem lụi|183
+15063|Nem rán|145
+15064|Nộm tai lợn|119
+15065|Phở bò chín|73
+15066|Phở bò tái|67
+15067|Phở gà|73
+15068|Thịt xiên nướng|322
+15069|Xôi đỗ xanh|230
+15070|Xôi gấc|231
+15071|Xôi lạc|246
+15072|Xôi ngô|198
+15073|Xôi xéo|254
+15075|Cháo dinh dưỡng thịt bò|47
+15076|Cháo dinh dưỡng tôm|47
+15077|Bánh dày|156
+15078|Xôi đỗ đen|230
+2001|Củ ấu, tươi|119
+2002|Củ cái, tươi|134
+2003|Củ dong, tươi|129
+2003002|Củ dong luộc|131
+2004|Củ sắn, tươi|158
+2004014|Củ sắn nướng|216
+2005|Củ sắn dây, tươi|156
+2005002|Củ sắn dây, luộc|152
+2006|Củ súng, bóc vỏ, khô|359
+2007|Củ từ, tươi|97
+2007002|Củ từ luộc|99
+2008014|Khoai lang, nướng|170
+2009|Khoai lang nghệ, tươi|119
+2011|Khoai nước, tươi|106
+2012|Khoai riềng, tươi|114
+2012002|Khoai riềng luộc|116
+2013|Khoai sọ, tươi|119
+2013002|Khoai sọ, luộc|121
+2016|Bột dong lọc|343
+2017|Bột khoai lang|341
+2018|Bột khoai riềng (bột đao)|343
+2019|Bột khoai tây (lọc)|346
+2020|Bột sắn|341
+2021|Bột sắn dây|343
+2022|Khoai lang, khô|348
+2023|Khoai tây, khô|343
+2024|Khoai tây lát, chiên|550
+2025|Sắn, củ, khô|352
+2026|Trân châu sắn|344
+2026002|Trân châu sắn luộc|344
+3002|Cùi dừa non, tươi|54
+3003|Đậu cô ve, hạt, khô|335
+3004|Đậu đen, hạt, khô|341
+3005|Đậu đũa, hạt, khô|338
+3006|Đậu Hà lan, hạt, khô|342
+3007|Đậu tương, đậu nành, hạt khô|418
+3008|Đậu trắng (đậu tây), hạt, khô|341
+3009|Đậu trứng cuốc, hạt, khô|340
+3011|Hạt dẻ to, khô|652
+3012|Hạt dẻ to, tươi|223
+3013|Hạt dẻ, khô|363
+3014|Hạt đen, khô|486
+3016|Hạt mít, tươi|166
+3018|Quả cọ, tươi|192
+3019|Quả đại hái, tươi|440
+3020|Vừng (đen, trắng), hạt, khô|582
+3021|Bột đậu tương, đã loại béo|331
+3022|Bột đậu tương, rang chín|428
+3023|Bột đậu xanh|363
+3024|Bột lạc|583
+3025002|Đậu phụ luộc|98
+3026|Đậu phụ chúc, sống|415
+3027|Đậu phụ, nướng|116
+3029|Hạt dưa hấu, rang|558
+3030|Hạt điều khô, chiên dầu|585
+3031|Sữa bột đậu nành|413
+3033|Tào phớ|46
+3036002|Đậu ngự luộc|136
+3037002|Đậu ván luộc|16
+3038|Đậu phụ non Tứ Xuyên|97
+3039002|Hạt sen tươi luộc|172
+4001002|Bầu, luộc|19
+4002002|Bí đao (bí xanh), luộc|17
+4003002|Bí ngô, luộc|35
+4004|Quả cà bát, tươi|28
+4004002|Cà bát, luộc|36
+4006|Quả cà pháo, tươi|27
+4007002|Cà rốt (củ đỏ, vàng), luộc|47
+4008|Củ cà rốt, khô|330
+4009002|Cà tím, luộc|37
+4010002|Cải bắp, luộc|41
+4011|Cải bắp đỏ, tươi|61
+4011002|Cải bắp đỏ, luộc|67
+4012|Cải bắp trắng, khô|301
+4015002|Cải thìa (cải trắng), luộc|28
+4016002|Cải xanh, luộc|26
+4017|Cần ta, tươi|16
+4019|Chuối xanh, tươi|78
+4019002|Chuối xanh, luộc|64
+4020|Củ cải đỏ, tươi|52
+4020002|Củ cải đỏ, luộc|63
+4021002|Củ cải trắng, luộc|33
+4022|Củ cải trắng, khô|290
+4024|Củ niễng, tươi|37
+4025|Dọc củ cải, non, tươi|21
+4028|Dưa gang, tươi|14
+4029002|Đậu cô ve, luộc|85
+4030002|Đậu đũa, luộc|68
+4031|Đậu Hà Lan, quả, tươi|75
+4032|Đậu rồng, quả non, tươi|40
+4034|Quả gấc, tươi|129
+4035|Giá đậu tương, tươi|82
+4036002|Giá đậu xanh, luộc|58
+4040|Hạt sen, tươi|164
+4041|Hạt sen, khô|342
+4042|Hẹ lá, tươi|21
+4044|Hoa lý, tươi|35
+4045|Quả khế, tươi|26
+4046|Lá lốt, tươi|49
+4047|Lá me, tươi|46
+4048|Lá mơ lông, tươi|48
+4049|Lá sắn, tươi|96
+4050|Măng chua, măng tre|28
+4051|Măng tre, khô|301
+4054002|Mướp, luộc|26
+4055002|Mướp đắng, luộc|21
+4056|Mướp Nhật bản, tươi|16
+4059|Ngó sen, tươi|65
+4060|Nụ mướp, tươi|36
+4062|Ớt vàng to, tươi|34
+4064|Quả dọc, tươi|19
+4065|Quả me chua, tươi|35
+4066002|Rau bí, luộc|27
+4067|Rau câu, khô|281
+4069|Rau diếp, tươi|15
+4072002|Rau giền cơm, luộc|29
+4073|Rau giền đỏ, tươi|47
+4073002|Rau giền đỏ, luộc|48
+4074|Rau giền trắng, tươi|48
+4074002|Rau giền trắng, luộc|49
+4076002|Rau khoai lang, luộc|28
+4077|Rau kinh giới, tươi|36
+4078|Rau má rừng, tươi|31
+4079|Rau má, má mơ, tươi|38
+4080002|Rau mồng tơi, luộc|24
+4083002|Rau muống, luộc|27
+4084|Rau muống, khô|293
+4085|Rau ngổ, tươi|24
+4087|Rau ngót, khô|299
+4089|Rau rút, tươi|35
+4091|Rau sam, tươi|20
+4092|Rau sắng chùa hương, tươi|62
+4093|Rau tàu bay, tươi|24
+4095|Quả sấu xanh, tươi|19
+4096002|Su hào, luộc|48
+4097|Củ su hào, khô|311
+4098002|Su su, luộc|24
+4099002|Súp lơ trắng, luộc|29
+4100002|Súp lơ xanh, luộc|34
+4101|Thìa là, tươi|47
+4102|Tía tô, tươi|40
+4104|Tỏi tây, cả lá, tươi|35
+4105|Trám đen, quả chín, tươi|134
+4106|Trám xanh, trám trắng, tươi|56
+4107|Lá xương sông, tươi|28
+4108002|Cải ngọt, luộc|19
+4109002|Cải thảo, luộc|15
+4110002|Ngọn su su, luộc|14
+4111|Quả đậu ván, tươi|39
+4112|Cà chua, muối|10
+4114|Cà pháo, muối sổi|23
+4117|Dưa cải sen|17
+4118|Dưa chuột, muối|17
+4119|Dưa giá đậu xanh|47
+4122|Nhút (dưa muối từ mít non, lá đậu xanh non...)|25
+4123|Men bia, khô|367
+4124|Men bia, tươi|103
+4126|Nấm hương, khô|342
+4130|Nấm thường, tươi|48
+4132|Hành khô|326
+4134|Cải ngồng|17
+4134002|Cải ngồng, luộc|18
+4135|Rau cải chíp|17
+4135002|Rau cải chíp luộc|17
+5005|Chuối, khô|301
+5008|Dâu gia, tươi|27
+5010|Dưa bở, tươi|21
+5012|Dưa hồng, tươi|19
+5013|Dưa lê, tươi|20
+5014|Dứa ta, tươi|32
+5019|Hồng bì, tươi|44
+5021|Hồng ngâm, tươi|48
+5026|Mắc coọc, tươi|24
+5029|Mít khô|286
+5030|Mít mật , tươi|67
+5031|Mơ, tươi|50
+5032|Mơ, khô|290
+5033|Muỗm, quéo, tươi|69
+5036|Nhãn, khô|292
+5038|Nho ta (nho chua), tươi|24
+5039|Nhót, tươi|22
+5041|Quả bơ vỏ tím, tươi|76
+5045|Quả trứng gà, tươi|106
+5046|Quất chín, tươi|42
+5049|Sấu chín, tươi|49
+5053|Vải, khô|264
+5058|Táo mèo|92
+6002|Dầu thảo mộc (Lạc, vừng, cám...)|897
+6003|Mỡ lợn, muối|827
+6004|Mỡ lợn, nước|896
+6005|Bơ thực vật|729
+6006|Dầu bông|900
+6007|Dầu cám gạo|900
+6008|Dầu cọ|900
+6009|Dầu dừa|900
+6011|Dầu lạc|900
+6013|Dầu ngô|900
+6023|Dầu hỗn hợp|897
+7001|Thịt bê, mỡ, tươi|144
+7002|Thịt bê, nạc, tươi|85
+7004|Thịt bò, loại II, tươi|167
+7005|Thịt bò, lưng, nạc, tươi|121
+7005018|Thịt bò, lưng, nạc, chần|157
+7006|Thịt bò, lưng, nạc và mỡ, tươi|174
+7006018|Thịt bò, lưng, nạc và mỡ, chần|189
+7007|Thịt bồ câu, cả con non (ra ràng), tươi|340
+7010|Thịt cừu, nạc, tươi|219
+7011|Thịt dê, nạc, tươi|122
+7011003|Thịt dê, nạc, hấp|213
+7012|Thịt gà rừng, tươi|141
+7014|Thịt gà tây, tươi|218
+7015|Thịt hươu, tươi|94
+7016|Thịt lợn, mỡ, tươi|394
+7017|Thịt lợn, nạc, tươi|139
+7018002|Thịt lợn nửa nạc, nửa mỡ, luộc|220
+7019|Thịt ngỗng, tươi|409
+7019002|Thịt ngỗng, luộc|568
+7020|Thịt ngựa, tươi|176
+7021|Thịt thỏ nhà, tươi|158
+7022|Thịt thỏ rừng, tươi|103
+7023|Thịt trâu, tươi|97
+7024|Thịt trâu, bắp, tươi|115
+7024002|Thịt trâu bắp, luộc|171
+7024018|Thịt trâu bắp, chần|153
+7025|Thịt trâu, cổ, tươi|112
+7026|Thịt trâu, đùi, tươi|112
+7027|Thịt trâu, đùi, tươi|121
+7027002|Thịt trâu thăn, luộc|180
+7027018|Thịt trâu thăn, chần|161
+7028002|Thịt vịt, luộc|371
+7029|Bầu dục bò, tươi|67
+7029002|Bầu dục bò, luộc|91
+7030|Bầu dục lợn, tươi|81
+7030002|Bầu dục lợn, luộc|110
+7031|Bì lợn, tươi|118
+7032002|Thịt chân giò lợn, luộc|230
+7033|Dạ dày bò, tươi|97
+7034|Dạ dày lợn, tươi|85
+7034002|Dạ dày lợn, luộc|106
+7035|Đầu bò, tươi|185
+7036|Đầu lợn, tươi|335
+7037|Đuôi bò, tươi|137
+7038|Đuôi lợn, tươi|467
+7039|Gan bò, tươi|110
+7040|Gan gà, tươi|111
+7040002|Gan gà, luộc|155
+7041002|Gan lợn, luộc|150
+7042|Gan vịt, tươi|122
+7042002|Gan vịt, luộc|156
+7043|Gân chân bò, tươi|124
+7043006|Thịt bò, gân, kho/om|175
+7044|Lưỡi bò, tươi|164
+7044002|Lưỡi bò, luộc|234
+7045|Lưỡi lợn, tươi|178
+7045002|Lưỡi lợn, luộc|254
+7046|Lòng lợn (ruột già), tươi|167
+7047|Lòng lợn (ruột non), tươi|44
+7047002|Lòng lợn (ruột non), luộc|55
+7048002|Mề gà, luộc|127
+7049|Óc bò, tươi|124
+7049002|Óc bò, luộc|134
+7050|Óc lợn, tươi|123
+7050002|Óc lợn, luộc|134
+7051|Phổi bò, tươi|103
+7052|Phổi lợn, tươi|92
+7054|Tai lợn, tươi|126
+7055|Tim bò, tươi|89
+7055002|Tim bò, luộc|131
+7056|Tim gà, tươi|114
+7056002|Tim gà, luộc|160
+7057002|Tim lợn, luộc|138
+7058|Tiết bò, tươi|75
+7058002|Tiết bò, luộc|75
+7060|Tiết lợn, tươi|25
+7061|Tủy xương bò, tươi|814
+7062|Tủy xương lợn, tươi|749
+7065|Chả quế lợn|416
+7067|Dồi lợn, chín|114
+7070|Giò thủ lợn, chín|553
+7072|Nem chạo|116
+7073|Nem chua|125
+7076|Thịt trâu khô|226
+7077|Xúc xích|535
+7078|Bột cóc|342
+7079|Châu chấu, sống|130
+7081|Nhộng, tươi|111
+7082|Lòng gà (cả bộ), tươi|119
+7084|Thịt lợn, nạc mông, tươi|141
+7084002|Thịt lợn nạc mông, luộc|120
+7086|Thịt lợn nửa nạc, nửa mỡ, nướng|401
+7090|Thịt ngan, tươi|288
+7090002|Thịt ngan, luộc|400
+7091|Chả lá lốt, rán|306
+7095003|Thịt bò, vai, hấp|191
+7105002|Thịt gà, ta, đùi, luộc|261
+7106002|Thịt gà, ta, lườn, đùi, luộc|186
+7107002|Thịt gà, ta, cánh, đùi, luộc|261
+7108002|Thịt gà, ta, chân, đùi, luộc|214
+7111002|Thịt gà, công nghiệp, cổ, luộc|188
+7112|Thịt lợn, mông, sống|131
+7113003|Thịt vịt, lườn, hấp|163
+7114002|Thịt vịt, đùi, luộc|267
+7115003|Thịt vịt, cánh, hấp|261
+7118002|Mọc, từ thịt lợn, nấu canh|286
+7123002|Tiết ngan, luộc|50
+7144|Tiết gà|25
+7145|Tiết dê|25
+8001|Cá bống, tươi|70
+8002|Cá chày, tươi|113
+8004|Cá dưa, tươi|115
+8005|Cá dầu, tươi|96
+8006|Cá diếc, tươi|87
+8007|Cá đao, tươi|94
+8008|Cá đé, tươi|83
+8009|Cá đối, tươi|108
+8010|Cá đồng tiền, tươi|98
+8012|Cá khô (chim, thu, nụ, đé), sống|208
+8013|Cá lác, tươi|71
+8013002|Cá lác, luộc|86
+8013008|Cá lác, chiên giòn|94
+8014|Cá mè, tươi|144
+8015|Cá mòi (cá sardin), tươi|124
+8016|Cá mỡ, tươi|151
+8017|Cá mối, tươi|116
+8018|Cá nạc, tươi|80
+8020002|Cá nục, luộc|133
+8020014|Cá nục, nướng|138
+8021|Cá phèn, tươi|104
+8024008|Cá rô phi, chiên giòn|131
+8025|Cá thờn bơn, tươi|73
+8027|Cá thu đao, tươi|156
+8028|Cá trạch, tươi|110
+8029|Cá trắm cỏ, tươi|91
+8030|Cá trê, tươi|173
+8031|Cá trích, tươi|166
+8032|Cá trôi, tươi|127
+8036|Hải sâm, tươi|90
+8037|Hến, tươi|45
+8040003|Mực tươi, hấp|115
+8040014|Mực tươi, nướng|115
+8041|Ốc bươu, tươi|84
+8041002|Ốc bươu, luộc|336
+8042|Ốc đá, tươi|63
+8043|Ốc nhồi, tươi|84
+8043003|Ốc nhồi, hấp|337
+8044|Ốc vặn, raw|72
+8044002|Ốc vặn, luộc|289
+8044003|Ốc vặn, hấp|289
+8044014|Ốc vặn, nướng|289
+8045|Rạm, muối, đồ|83
+8046|Rạm, tươi|77
+8047|Rươi, tươi|89
+8048|Sò, tươi|51
+8049|Tép gạo, tươi|58
+8050|Tép khô, sống|269
+8051014|Tôm biển, nướng|124
+8052|Tôm đồng, tươi|90
+8052002|Tôm đồng, luộc|90
+8052014|Tôm đồng, nướng|136
+8054|Trai, nước ngọt, tươi|38
+8056|Bánh phồng tôm, sống|381
+8057|Bột cá, sống|323
+8058|Ruốc cá quả|312
+8059|Ruốc tôm|305
+8060|Cá chim|143
+8061|Cá chim trắng|247
+8063|Cá basa, phi lê|67
+8064008|Chả cá basa, rán|186
+8065|Con trùng trục|108
+8069|Thịt cua|103
+8070002|Sò huyết, luộc|316
+8074014|Ốc móng tay, nướng|123
+8075002|Ốc hương, luộc|94
+8075003|Ốc hương, hấp|94
+8075014|Ốc hương, nướng|94
+8076003|Ốc len, hấp|94
+8076014|Ốc len, nướng|94
+8079002|Sò dương, luộc|261
+8079003|Sò dương, hấp|261
+8079014|Sò dương, nướng|261
+8080003|Sò điệp, hấp|69
+8080014|Sò điệp, nướng|69
+8081003|Sò lông, hấp|316
+8081014|Sò lông, nướng|316
+8093|Tôm tít (bề bề)|82
+8094|Tu hài|42
+9001|Trứng gà ta|150
+9005|Lòng đỏ trứng vịt|364
+9006|Lòng trắng trứng vịt|47
+9008|Trứng cá|171
+9009|Trứng cá muối|274
+9010|Trứng vịt lộn|182
+9011|Bột trứng|563

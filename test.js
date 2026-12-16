@@ -101,8 +101,8 @@ test('Kết quả AI được dọn trước khi dùng', () => {
 test('Ghi món đã ăn: chỉ nhập lượng, app tự tính calo', () => {
   const { MON_NGOAI } = require('./data.js'), goc = new Map(fs.readFileSync(path.join(__dirname, 'sources/mon_an_ngoai.txt'), 'utf8').trim().split('\n').map(d => d.split('|')).map(d => [d[0], Number(d[1])]));
   assert(MON_NGOAI.length >= 150); MON_NGOAI.forEach(([ten, dv, kcal, , ma]) => assert(ten && dv && kcal > 0 && goc.get(ma) === kcal, ten));
-  assert.deepStrictEqual(C.tachLuong('2 ly nước mía'), { so: 2, g: false, ten: 'nước mía' }); assert.deepStrictEqual(C.tachLuong('1,5kg xoài'), { so: 1500, g: true, ten: 'xoài' });
-  assert.strictEqual(C.tachLuong('7 up').ten, 'up'); assert.strictEqual(C.tachLuong('gà nướng').so, null);
+  assert.deepStrictEqual(C.tachLuong('2 ly nước mía'), { so: 2, dv: 'ly', ten: 'nước mía' }); assert.deepStrictEqual(C.tachLuong('1,5kg xoài'), { so: 1500, dv: 'g', ten: 'xoài' }); assert.deepStrictEqual(C.tachLuong('sữa chua 200gr'), { so: 200, dv: 'g', ten: 'sữa chua' });
+  assert.strictEqual(C.tachLuong('gà nướng').so, null);
   const dau = q => C.timDaAn(q)[0], k = q => C.kcalDaAn(dau(q));
   assert.strictEqual(k('2 ly nước mía'), 458); assert.strictEqual(k('coca'), 139); assert.strictEqual(dau('phở bò').ten.startsWith('Phở bò'), true);
   const com = C.timDaAn('150g cơm trắng').find(x => x.dv[0].ten === 'g'); assert.strictEqual(C.kcalDaAn(com), 195);
@@ -110,6 +110,31 @@ test('Ghi món đã ăn: chỉ nhập lượng, app tự tính calo', () => {
   ['trà sữa', 'tra sua', 'cơm tấm', 'bánh mì thịt', 'gà rán', 'cafe', 'bún thịt nướng', 'thịt kho', 'sữa chua', 'kem', 'nem rán', 'phở', 'hủ tiếu', 'trứng'].forEach(q => assert(C.timDaAn(q).length, 'không thấy ' + q));
   assert.deepStrictEqual(C.timDaAn('xyzabc'), []); assert.deepStrictEqual(C.timDaAn('2'), []);
   assert.strictEqual(C.kcalDaAn({ luong: NaN, chon: 0, dv: [{ ten: 'g', kcal1: 1 }] }), 0);
+});
+test('Gõ cả bữa một lần và đặt tên món', () => {
+  const ten = q => C.tinhCau(q).mon.map(m => `${m.luong}${m.dv[m.chon].ten} ${m.ten}`), k = ds => ds.reduce((a, m) => a + C.kcalDaAn(m), 0);
+  assert.deepStrictEqual(ten('200gr sữa chua, 100gr táo'), ['200g Sữa chua có đường', '100g Táo']);
+  assert.deepStrictEqual(ten('200gr sữa chua,100gr táo'), ['200g Sữa chua có đường', '100g Táo']);
+  const a = C.tinhCau('200gr sữa chua, 100gr táo'); assert.strictEqual(k(a.mon), 180);
+  const g = C.tinhCau('gỏi cuốn trứng (1 phần 2 cuốn) = 70gr trứng, 100gr rau sống, 10gr bánh tráng, 20ml xì dầu, 20ml tương ớt');
+  assert.deepStrictEqual(g.mon.map(m => m.ten), ['Trứng gà', 'Xà lách', 'Bánh tráng', 'Xì dầu', 'Tương ớt']); assert.deepStrictEqual(g.la, []);
+  assert.strictEqual(k(g.mon), 92 + 18 + 34 + 11 + 8);
+  const r = [C.taoMonRieng('sữa chua táo', a.mon), C.taoMonRieng(g.dat, g.mon)];
+  assert.strictEqual(r[1].ten, 'gỏi cuốn trứng'); const q = (c, i = 0) => { const x = C.tinhCau(c, r).mon[i]; return [x.ten, C.kcalDaAn(x)]; };
+  assert.deepStrictEqual(q('sữa chua táo'), ['sữa chua táo', 180]); assert.deepStrictEqual(q('sua chua tao'), ['sữa chua táo', 180]); assert.deepStrictEqual(q('gỏi cuốn trứng'), ['gỏi cuốn trứng', 163]);
+  assert.deepStrictEqual(q('1 cuốn gỏi cuốn trứng'), ['gỏi cuốn trứng', 82]); assert.deepStrictEqual(q('2 phần gỏi cuốn trứng'), ['gỏi cuốn trứng', 326]); assert.deepStrictEqual(q('150g sữa chua táo'), ['sữa chua táo', 90]);
+  assert.deepStrictEqual(q('200g sữa chua'), ['Sữa chua có đường', 130]); assert.deepStrictEqual(q('gỏi cuốn trứng, 1 ly nước mía', 1), ['Nước mía', 229]);
+  assert.deepStrictEqual(ten('2 trái trứng, 150g cơm, 1 trái chuối, 1 muỗng dầu oliu'), ['100g Trứng gà', '150g Cơm trắng', '100g Chuối già', '1muỗng canh Dầu ô liu']);
+  assert.deepStrictEqual(C.tinhCau('100g abcxyz, 50g tôm').la, ['100g abcxyz']);
+  Object.values(THUC_PHAM).forEach(t => assert(C.timDaAn('100g ' + t.ten.replace(/[()]/g, '')).some(x => x.ten === t.ten && C.kcalDaAn(x) > 0), 'không ra calo: ' + t.ten));
+});
+test('Đủ toàn bộ bảng Viện Dinh dưỡng, tìm được bằng tên miền Nam lẫn miền Bắc', () => {
+  const { KHO_NL, KHO_MON, MON_NGOAI } = require('./data.js');
+  assert(Object.keys(THUC_PHAM).length + KHO_NL.length >= 825, 'thiếu nguyên liệu'); assert(KHO_MON.length + MON_NGOAI.length >= 740, 'thiếu món');
+  [...KHO_NL, ...KHO_MON].forEach(x => assert(x[0] && x[1] > 1 && x[x.length - 1] && C.timDaAn(x[0], 60).some(y => y.ten === x[0] && C.kcalDaAn(y) > 0), 'không ra calo: ' + x[0]));
+  const co = (q, s) => assert(C.timDaAn(q, 12).some(x => x.ten.toLowerCase().includes(s)), `"${q}" thiếu ${s}: ${C.timDaAn(q, 12).map(x => x.ten)}`);
+  co('chả cá', 'chả cá'); co('khoai mì', 'khoai mì'); co('sắn luộc', 'khoai mì luộc'); co('cha ca', 'chả cá'); co('khoai mi', 'khoai mì'); co('ngô nếp', 'bắp'); co('bắp luộc', 'bắp'); co('thịt lợn quay', 'heo quay'); co('củ sắn', 'củ sắn'); co('nghêu hấp', 'nghêu'); co('đậu đen', 'đậu đen'); co('huyết', 'huyết'); co('chả giò', 'chả giò'); co('bánh đúc', 'bánh đúc'); co('lá lốt', 'lá lốt');
+  const m = C.tinhCau('100g chả cá, 150g khoai mì, 1 phần phá lấu').mon; assert.strictEqual(m.length, 3); assert.deepStrictEqual(m.map(C.kcalDaAn), [186, 237, 306]);
 });
 test('Mục tiêu ngày', () => {
   const f = (gioi, tuoi, kg, cm, vanDong, thamHut) => C.mucTieuNgay({ gioi, tuoi, kg, cm, vanDong, thamHut });

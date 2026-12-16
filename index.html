@@ -40,6 +40,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 .ds .mo{flex:1;text-align:left;padding:8px 0;line-height:1.3;font-weight:500}.ds small{display:block;font-size:13px;color:var(--nhat);font-weight:400}
 .ds img{width:44px;height:44px;border-radius:14px;object-fit:cover;flex:none}.ds .k{white-space:nowrap;font-size:15px}.xoa{width:44px;margin-right:-12px;font-size:22px;line-height:1;color:var(--nhat);flex:none}
 .them{display:flex;gap:8px;align-items:center}.ngan{flex:0 0 84px;width:84px}.them .nut{flex:1;padding:8px 12px}
+.nhan{display:flex;gap:8px;align-items:flex-end}.nhan .o{flex:1}.gui{flex:none;width:50px;height:50px;border-radius:50%;background:var(--cam);display:grid;place-items:center}.gui svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rieng{margin-top:10px!important}.rieng:empty{display:none}.rieng button{background:#fff;line-height:1.25;border:1px solid var(--vien)}.rieng small{color:var(--nhat);font-weight:400;font-size:13px}
+.dat{background:#F6F1FA;border-radius:24px;padding:15px;margin:4px 0 12px}.dat .nhan{margin-top:8px}.dat .nut{flex:none}
+.ql summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--nhat)}
 /* Quay */
 .khung{position:relative;height:204px;border-radius:32px;background:var(--mau);overflow:hidden;padding:20px 22px}
 .khung .lon{display:block;font-size:68px;font-weight:500;line-height:1;letter-spacing:-3px}.khung p{max-width:150px;line-height:1.35;font-size:15px}
@@ -81,7 +85,7 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
 .chup{display:grid;place-items:center;text-align:center;gap:2px;min-height:124px;border-radius:26px;background:var(--xanh);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;padding:14px}.chup small{font-weight:400;font-size:14px}.chup svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chup:focus-within{outline:3px solid #7A5AE0}.chup input{position:absolute;opacity:0;width:1px;height:1px}
 .anh{display:flex;gap:8px;flex-wrap:wrap}.anh button{position:relative;width:74px;height:74px;padding:0}.anh img{width:74px;height:74px;border-radius:18px;object-fit:cover}.anh i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#2a2532cc;color:#fff;font:400 16px/21px sans-serif}
-.kqai li{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:2px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--vien)}.kqai .ten{font-weight:500;line-height:1.3}.kqai .ten small{display:block;font-size:13px;font-weight:400;color:var(--nhat)}.kqai .xoa{margin:0}.kqai .luong{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:6px}.kqai .luong .o{min-height:46px;padding:8px 12px;text-align:center;flex:0 0 76px}.kqai select.o{flex:0 0 auto;width:auto}.kqai .cong1{width:46px;height:46px;border-radius:50%;background:#F1EBFB;font-size:22px;line-height:1;flex:none}
+.kqai li{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:2px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--vien)}.kqai .ten{font-weight:500;line-height:1.3}.kqai .ten small{display:block;font-size:13px;font-weight:400;color:var(--nhat)}.kqai .xoa{margin:0}.kqai .luong{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:6px}.kqai .luong .o{min-height:46px;padding:8px 12px;text-align:center;flex:0 0 76px}.kqai select.o{flex:0 1 auto;width:auto;min-width:104px;text-align:left}.kqai .cong1{width:46px;height:46px;border-radius:50%;background:#F1EBFB;font-size:22px;line-height:1;flex:none}
 .goiymon{display:grid}.goiymon button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:50px;padding:7px 2px;border-bottom:1px solid var(--vien);line-height:1.3}.goiymon small{font-size:13px;color:var(--nhat);white-space:nowrap}.goiymon span small{display:block;white-space:normal}.goiymon:empty{display:none}a.chup{text-decoration:none}.than.gd{align-content:start}
 .bao{position:fixed;z-index:9;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:11px 20px;font-size:15px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}.bao.hien{opacity:1}
 .chan{text-align:center;font-size:13px;color:var(--nhat);margin-top:20px}
@@ -110,7 +114,8 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
  </svg>
  <div id="nhacngay"></div>
  <div class="doi"><button class="the" id="kmt" style="background:var(--xanh)"></button><button class="the" id="kan" style="background:var(--dao)"></button></div>
- <div class="the" style="background:var(--nang)"><h2>Vừa ăn gì đó?</h2><p class="chu" style="margin:3px 0 12px">Chụp hình hoặc gõ món và lượng đã ăn, app tự tính calo rồi ghi vào lịch.</p><button class="nut to1" data-mo="them">Ghi bữa ăn</button></div>
+ <div class="the" style="background:var(--nang)"><h2>Vừa ăn gì đó?</h2><p class="chu" style="margin:3px 0 12px">Gõ cả bữa một lần như nhắn tin, app tự tính calo.</p><form class="nhan" id="fnhanh"><input class="o" id="nhanh" placeholder="200gr sữa chua, 100gr táo" aria-label="Gõ món và lượng đã ăn" autocomplete="off" enterkeyhint="send"><button class="gui" aria-label="Tính calo"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></form>
+  <div class="truot rieng" id="riengnha"></div><button class="nut to1" data-mo="them" style="margin-top:10px">Chụp hình hoặc chọn ngày khác</button></div>
  <div class="the kinh"><h2>Bữa đang chọn</h2><div id="bua"></div>
   <form class="them" id="fcom" style="margin-top:10px"><input class="o ngan" id="gcom" inputmode="numeric" value="100" aria-label="Số gram cơm trắng"><span>g</span><button class="nut">Thêm cơm trắng</button></form>
   <p class="loi" id="lcom" hidden>Nhập số gram cơm từ 10 đến 1000</p>
@@ -156,12 +161,12 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
   <div id="batkey" hidden><button type="button" class="chup" id="mokey" style="width:100%"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Bật chụp hình tính calo</span><small>Dán key Gemini 1 lần trên máy này</small></button>
    <form class="gd" id="fkey" hidden style="margin-top:12px"><p class="ghi">Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, bấm Create API key rồi copy. Key chỉ lưu trên máy này.</p><label>Key Gemini<input class="o" id="okey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="loi" id="lkey" role="alert"></p><button class="nut cam to1" id="luukey">Lưu key</button></form></div>
   <div class="anh" id="dsanh"></div>
-  <label>Gõ món đã ăn<input class="o" id="mota2" maxlength="300" placeholder="2 ly nước mía, 150g cơm..." autocomplete="off"></label>
+  <div><label for="mota2">Gõ món đã ăn</label><div class="nhan"><textarea class="o" id="mota2" rows="2" maxlength="600" placeholder="70gr trứng, 100gr rau sống, 20ml tương ớt" autocomplete="off" enterkeyhint="send"></textarea><button type="button" class="gui" id="gui" aria-label="Tính calo"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div><div class="truot rieng" id="riengthem"></div></div>
   <div class="goiymon" id="goiymon"></div>
   <p class="loi" id="lai2" role="alert"></p>
-  <button class="nut cam to1" id="phantich" hidden>Phân tích calo</button>
-  <div id="dachon" hidden><b>Món đã ăn</b><ul class="kqai" id="dsai"></ul><p class="hd" style="padding:8px 0 12px"><b>Tổng</b><b id="tongai"></b></p><p class="loi" id="lluu" role="alert"></p><button class="nut cam to1" id="luuai">Lưu vào lịch</button></div>
-  <p class="ghi" id="ghiai"></p><button type="button" class="nut" id="linkkey" style="background:#F1EBFB" hidden>Copy link cài sẵn cho máy khác</button><button type="button" class="nut mo0" id="gokey" hidden>Gỡ key Gemini khỏi máy này</button></div>
+  <button class="nut cam to1" id="phantich" hidden>Phân tích hình</button>
+  <div id="dachon" hidden><b>Món đã ăn</b><ul class="kqai" id="dsai"></ul><p class="hd" style="padding:8px 0 12px"><b>Tổng</b><b id="tongai"></b></p><div class="dat" id="dat"><label for="tenmon"><b style="color:var(--ink)">Hay ăn món này?</b> Đặt tên, lần sau chỉ cần gõ tên là ra calo. Muốn tính theo cuốn thì ghi: gỏi cuốn trứng (1 phần 2 cuốn).</label><div class="nhan"><input class="o" id="tenmon" maxlength="90" placeholder="sữa chua táo" autocomplete="off" style="background:#fff"><button type="button" class="nut" id="luuten">Lưu</button></div></div><p class="loi" id="lluu" role="alert"></p><button class="nut cam to1" id="luuai">Lưu vào lịch</button></div>
+  <details class="ql" id="ql" hidden><summary>Sửa danh sách món của mình</summary><ul class="ds" id="dsrieng"></ul></details><p class="ghi" id="ghiai"></p><button type="button" class="nut" id="linkkey" style="background:#F1EBFB" hidden>Copy link cài sẵn cho máy khác</button><button type="button" class="nut mo0" id="gokey" hidden>Gỡ key Gemini khỏi máy này</button></div>
 </dialog>
 
 <dialog id="dmt" style="--m:var(--xanh)" aria-labelledby="tmt"><header><h3 id="tmt">Mục tiêu calo của mình</h3><button class="dong" data-dong aria-label="Đóng">×</button></header><div class="than"><form id="finfo" class="gd" novalidate>
@@ -182,7 +187,7 @@ const MAU = { rau: 'var(--la)', thit: 'var(--dao)', ca: 'var(--xanh)', canh: 'va
 const KHOA = 'quay-mon', so = n => n.toLocaleString('vi-VN');
 const sach = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const homNay = () => ngayCua(new Date());
-const moi = () => ({ ngay: homNay(), info: null, bua: [], daAn: [], lich: {} });
+const moi = () => ({ ngay: homNay(), info: null, bua: [], daAn: [], lich: {}, rieng: [] });
 let luu = moi(), tab = 'nay', kieuQuay = 'mon', muc = 200, nhom = 'rau', vuaRoi = null, cmuc = 500, coCom = false, comboCu = null, dangXem = null, nhapInfo = { gioi: 'nu', thamHut: '0' }, ngayXem = homNay(), thangXem = ngayXem.slice(0, 7);
 try { luu = { ...luu, ...JSON.parse(localStorage.getItem(KHOA)) }; } catch (e) {}
 if (luu.info) nhapInfo = { gioi: luu.info.gioi, thamHut: luu.info.thamHut };
@@ -262,6 +267,7 @@ $('to').oninput = () => { const g = docSo($('gvat').value), ok = gramDung(g); $(
 
 /* ---- Tìm món ---- */
 const NL_NHANH = ['Trứng gà', 'Ức gà', 'Thịt bò', 'Thịt heo', 'Tôm', 'Đậu hũ', 'Cà chua', 'Rau muống', 'Bún', 'Trái cây', 'Sữa chua', 'Kem', 'Chè'];
+let traCuu = [];
 const tachTu = () => $('tu').value.split(',').map(x => x.trim()).filter(Boolean);
 function veTim() {
   const tu = tachTu(), co = tu.map(x => x.toLowerCase()), av = timAnVat($('tu').value);
@@ -271,15 +277,20 @@ function veTim() {
   const cuon = $('nlnhanh').scrollLeft;
   $('nlnhanh').innerHTML = NL_NHANH.map(n => `<button data-nl="${n}" aria-pressed="${co.includes(n.toLowerCase())}">${n}</button>`).join('');
   $('nlnhanh').scrollLeft = cuon;
-  const tong = av.length + r.mon.length;
+  const coTen = new Set([...av.map(a => THUC_PHAM[a.khoa].ten), ...r.mon.map(m => m.ten)]);
+  traCuu = tu.length ? tu.flatMap(t => timDaAn(t, 40, luu.rieng)).filter((x, i, ds) => !coTen.has(x.ten) && ds.findIndex(y => y.ten === x.ten) === i).slice(0, 60) : [];
+  if (traCuu.length && !r.du && tu.length === 1) r.du = true;
+  const tong = av.length + r.mon.length + traCuu.length;
   $('sokq').textContent = !tong ? 'Chưa có món nào. Thử gõ nguyên liệu khác, ví dụ trứng, đậu hũ, cá thu.' : r.du || !r.mon.length ? `${tong} món` : `Không món nào có đủ, đây là ${tong} món gần nhất`;
   $('dskq').innerHTML = av.map(a => `<button data-av="${a.khoa}" data-g="${a.gram}" style="--m:${MAU.vat}"><span>${LOAI_AN_VAT[a.loai].hinh}</span><div>${THUC_PHAM[a.khoa].ten}<small>${THUC_PHAM[a.khoa].kcal} kcal/100g</small></div></button>`).join('')
-    + r.mon.map(m => { const l = mucCuaMon(m); return `<button data-id="${m.id}" style="--m:${MAU[m.nhom]}"><span>${NHOM[m.nhom].hinh}</span><div>${m.ten}<small>${l.length > 1 ? l[0] + ' đến ' + l[l.length - 1] : l[0]} kcal</small></div></button>`; }).join('');
+    + r.mon.map(m => { const l = mucCuaMon(m); return `<button data-id="${m.id}" style="--m:${MAU[m.nhom]}"><span>${NHOM[m.nhom].hinh}</span><div>${m.ten}<small>${l.length > 1 ? l[0] + ' đến ' + l[l.length - 1] : l[0]} kcal</small></div></button>`; }).join('')
+    + traCuu.map((x, i) => { const v = x.dv[0], g = v.ten === 'g'; return `<button data-tc="${i}" style="--m:#fff"><span>${g ? '🥣' : '🍽️'}</span><div>${sach(x.ten)}<small>${so(Math.round(v.kcal1 * (g ? 100 : 1)))} kcal/${g ? '100g' : v.ten}</small></div></button>`; }).join('');
 }
 $('tu').oninput = veTim;
 $('nlnhanh').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.nl, ds = tachTu(), i = ds.findIndex(x => x.toLowerCase() === n.toLowerCase());
   if (i < 0) ds.push(n); else ds.splice(i, 1); $('tu').value = ds.join(', '); veTim(); };
 $('dskq').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tc) { moThem(); ketQua.push({ ...traCuu[+b.dataset.tc] }); veAi(); return; }
   if (b.dataset.av) return moTo({ kieu: 'vat', khoa: b.dataset.av, gram: +b.dataset.g });
   const goc = MON[b.dataset.id], g = kcalGoc(goc); moTo({ kieu: 'tim', goc, muc: mucCuaMon(goc).reduce((x, y) => (Math.abs(y - g) < Math.abs(x - g) ? y : x)) }); };
 
@@ -379,26 +390,57 @@ Chỉ trả JSON: {"mon":[{"ten":"tên món tiếng Việt ngắn gọn","gram":
 }
 function veQuyen() {
   $('chup').hidden = !(coAnh || (dangCho && window.claude)); $('batkey').hidden = !!window.claude || coAnh; $('gokey').hidden = $('linkkey').hidden = ai !== 'gemini';
-  $('phantich').hidden = !(ai && (anh.length || $('mota2').value.trim()));
-  $('ghiai').textContent = ai === 'claude' ? 'Bấm Phân tích calo thì hình và chữ được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.'
-    : ai === 'gemini' ? 'Bấm Phân tích calo thì hình và chữ được gửi cho Google Gemini để ước lượng. Google có thể dùng dữ liệu này để cải thiện dịch vụ, nên đừng chụp dính mặt người hay giấy tờ. Nhật ký chỉ lưu trên máy này.' : 'Nhật ký chỉ lưu trên máy này.';
+  $('phantich').hidden = !(ai && anh.length);
+  $('ghiai').textContent = ai === 'claude' ? 'Hình, và món nào app chưa biết, được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.'
+    : ai === 'gemini' ? 'Hình, và món nào app chưa biết, được gửi cho Google Gemini để ước lượng. Google có thể dùng dữ liệu này để cải thiện dịch vụ, nên đừng chụp dính mặt người hay giấy tờ. Nhật ký chỉ lưu trên máy này.' : 'Nhật ký chỉ lưu trên máy này.';
 }
 function moThem(n) {
   dungNgay(); $('dngay').max = luu.ngay; $('dngay').value = n || luu.ngay; $('nthem').textContent = tenNgay($('dngay').value); $('lai2').textContent = '';
-  veAnh(); veGoiY(); veAi(); if (!$('dthem').open) { $('dthem').showModal(); $('dthem').querySelector('.than').scrollTop = 0; }
+  veRieng(); veAnh(); veGoiY(); veAi(); if (!$('dthem').open) { $('dthem').showModal(); $('dthem').querySelector('.than').scrollTop = 0; }
 }
-// Gợi ý theo món đang gõ (phần sau dấu phẩy cuối)
+// ----- Món của mình: đặt tên 1 lần, lần sau gõ tên hoặc bấm là ra -----
+const veRieng = () => {
+  const nut = luu.rieng.map((m, i) => `<button type="button" data-r="${i}">${sach(m.ten)} <small>${so(Math.round(m.dv[0].kcal1))} kcal</small></button>`).join('');
+  $('riengnha').innerHTML = $('riengthem').innerHTML = nut; $('ql').hidden = !luu.rieng.length;
+  $('dsrieng').innerHTML = luu.rieng.map((m, i) => `<li><span class="mo">${sach(m.ten)}<small>${sach(m.phu)}</small></span><span class="k">${so(Math.round(m.dv[0].kcal1))} kcal</span><button type="button" class="xoa" data-xr="${i}" aria-label="Xóa ${sach(m.ten)}">×</button></li>`).join('');
+};
+const themRieng = e => { const b = e.target.closest('[data-r]'); if (!b) return; const m = luu.rieng[+b.dataset.r]; if (!$('dthem').open) moThem(); ketQua.push({ ...m, chon: 0, luong: 1, rieng: true }); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+$('riengnha').onclick = $('riengthem').onclick = themRieng;
+$('dsrieng').onclick = e => { const b = e.target.closest('[data-xr]'); if (b) { luu.rieng.splice(+b.dataset.xr, 1); ghi(); veRieng(); } };
+function datTen(cau) {
+  if (!ketQua.length) return; const sai = ketQua.find(m => !luongDung(m.luong, m.dv[m.chon])); if (sai) { $('lluu').textContent = `Xem lại lượng của ${sai.ten} nha`; return; }
+  const m = taoMonRieng(cau, ketQua); if (m.ten.length < 2) { $('lluu').textContent = 'Gõ tên món trước nha, ví dụ sữa chua táo'; return; }
+  const trung = luu.rieng.findIndex(x => x.ten.toLowerCase() === m.ten.toLowerCase()); if (trung >= 0) luu.rieng.splice(trung, 1);
+  luu.rieng.unshift(m); ghi(); ketQua = [{ ...m, chon: 0, rieng: true }]; $('tenmon').value = ''; veRieng(); veAi(); bao(`Đã nhớ "${m.ten}"`);
+}
+$('luuten').onclick = () => datTen($('tenmon').value);
+$('tenmon').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); datTen($('tenmon').value); } };
+
+// ----- Gõ cả bữa một lần -----
 let goiY = [];
-const doanCuoi = () => $('mota2').value.split(/,(?!\d)/).pop().trim();
-function veGoiY() {
-  const q = doanCuoi(); goiY = q ? timDaAn(q, 6) : [];
-  $('goiymon').innerHTML = goiY.map((m, i) => `<button type="button" data-g="${i}"><span>${sach(m.ten)}${m.phu ? `<small>${m.phu}</small>` : ''}</span><small>${so(m.luong)}${m.dv[m.chon].ten === 'g' ? '' : ' '}${m.dv[m.chon].ten}, ${so(kcalDaAn(m))} kcal</small></button>`).join('')
-    || (q.length > 1 && tachLuong(q).ten ? `<p class="ghi">Chưa có món này trong danh sách. ${ai ? 'Bấm Phân tích calo để AI tính giúp.' : 'Thử gõ tên ngắn hơn hoặc món gần giống, ví dụ bún, bánh mì, cơm.'}</p>` : '');
+function veGoiY() { // gợi ý khi mới gõ 1 món
+  const q = $('mota2').value.trim(); goiY = q && !/[,;\n=:+]/.test(q.replace(/(\d),(\d)/g, '$1.$2')) ? timDaAn(q, 6, luu.rieng) : [];
+  $('goiymon').innerHTML = goiY.map((m, i) => `<button type="button" data-g="${i}"><span>${sach(m.ten)}${m.phu ? `<small>${sach(m.phu)}</small>` : ''}</span><small>${so(m.luong)}${m.dv[m.chon].ten === 'g' ? '' : ' '}${m.dv[m.chon].ten}, ${so(kcalDaAn(m))} kcal</small></button>`).join('');
   veQuyen();
 }
 $('mota2').oninput = veGoiY;
-$('goiymon').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; ketQua.push(goiY[+b.dataset.g]);
-  $('mota2').value = $('mota2').value.split(/,(?!\d)/).slice(0, -1).join(',').trim(); veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+$('mota2').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); guiCau(); } };
+$('gui').onclick = () => guiCau();
+$('goiymon').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; ketQua.push(goiY[+b.dataset.g]); $('mota2').value = ''; veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+const thanhMonAi = ds => ds.map(m => ({ ten: m.ten, ai: true, chon: 0, ...(m.gram ? { luong: m.gram, dv: [{ ten: 'g', kcal1: m.kcal / m.gram, gram1: 1 }] } : { luong: 1, dv: [{ ten: 'phần', kcal1: m.kcal, gram1: 0 }] }) }));
+const loiAi = x => (x && x.code === 'rate_limited' ? 'Đang dùng hơi nhiều, đợi một lát rồi thử lại nha.' : x && x.code === 'key_sai' ? 'Google không nhận key này nữa. Gỡ key ở cuối bảng rồi dán key mới nha.' : x && x.code === 'not_granted' ? 'Bạn chưa cho phép app hỏi Claude. Bấm lại rồi chọn cho phép.' : 'AI chưa trả lời được, thử lại nha.');
+async function guiCau() {
+  const cau = $('mota2').value.trim(); if (!cau) { $('lai2').textContent = 'Gõ món đã ăn trước nha, ví dụ 200gr sữa chua, 100gr táo'; return; }
+  const { dat, mon, la } = tinhCau(cau, luu.rieng); $('lai2').textContent = ''; ketQua.push(...mon); $('mota2').value = la.join(', '); veGoiY(); $('goiymon').innerHTML = ''; veAi();
+  if (la.length && ai) { // món app chưa biết thì hỏi AI
+    $('gui').disabled = true; $('lai2').textContent = `Đang hỏi AI: ${la.join(', ')}...`; huy = new AbortController(); const day = huy;
+    try { const ds = donKetQua(await hoiAi(la.join(', '), [], day.signal)); if (day.signal.aborted) return; $('lai2').textContent = ds.length ? '' : `AI cũng chưa tính được: ${la.join(', ')}`; if (ds.length) { ketQua.push(...thanhMonAi(ds)); $('mota2').value = ''; } veAi(); }
+    catch (x) { if (day.signal.aborted) return; $('lai2').textContent = loiAi(x); return; } finally { $('gui').disabled = false; }
+  } else if (la.length) { $('lai2').textContent = `App chưa biết: ${la.join(', ')}. Thử gõ tên khác gần giống${window.claude ? '' : ', hoặc bật AI ở ô phía trên để tính giúp'}.`; }
+  if (dat && ketQua.length && !$('mota2').value) datTen(dat);
+  else if (ketQua.length) $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+$('fnhanh').onsubmit = e => { e.preventDefault(); const c = $('nhanh').value.trim(); if (!c) return; $('nhanh').value = ''; $('nhanh').blur(); moThem(); $('mota2').value = c; guiCau(); };
 const ngayGhi = () => { const n = $('dngay').value; return /^\d{4}-\d\d-\d\d$/.test(n) && n <= luu.ngay ? n : luu.ngay; };
 $('dngay').onchange = () => { $('dngay').value = ngayGhi(); $('nthem').textContent = tenNgay(ngayGhi()); };
 const veAnh = () => { veQuyen(); $('dsanh').hidden = !anh.length; $('dsanh').innerHTML = anh.map((a, i) => `<button type="button" data-a="${i}" aria-label="Bỏ hình ${i + 1}"><img src="${a.nho}" alt=""><i>×</i></button>`).join(''); };
@@ -420,17 +462,17 @@ $('phantich').onclick = async () => {
     if (day.signal.aborted) return;
     const ds = donKetQua(kq);
     if (!ds.length) { $('lai2').textContent = 'AI không nhận ra món nào. Thử hình rõ hơn hoặc gõ tên món nha.'; return; }
-    ketQua.push(...ds.map(m => ({ ten: m.ten, ai: true, chon: 0, ...(m.gram ? { luong: m.gram, dv: [{ ten: 'g', kcal1: m.kcal / m.gram, gram1: 1 }] } : { luong: 1, dv: [{ ten: 'phần', kcal1: m.kcal, gram1: 0 }] }) })));
+    ketQua.push(...thanhMonAi(ds));
     if (anh[0]) anhNho = anh[0].nho; anh = []; $('mota2').value = ''; veAnh(); veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   } catch (x) { if (day.signal.aborted) return;
-    $('lai2').textContent = x && x.code === 'rate_limited' ? 'Đang dùng hơi nhiều, đợi một lát rồi thử lại nha.' : x && x.code === 'key_sai' ? 'Google không nhận key này nữa. Gỡ key ở cuối bảng rồi dán key mới nha.' : x && x.code === 'not_granted' ? 'Bạn chưa cho phép app hỏi Claude. Bấm lại rồi chọn cho phép, hoặc chọn món trong danh sách gợi ý.' : 'Chưa phân tích được. Thử lại, hoặc chọn món trong danh sách gợi ý.';
-  } finally { nut.disabled = false; nut.textContent = 'Phân tích calo'; }
+    $('lai2').textContent = loiAi(x);
+  } finally { nut.disabled = false; nut.textContent = 'Phân tích hình'; }
 };
 const tongAi = () => { $('tongai').textContent = so(ketQua.reduce((t, m) => t + kcalDaAn(m), 0)) + ' kcal'; };
-const buocCua = m => (m.dv[m.chon].ten === 'g' ? 10 : 0.5);
+const buocCua = m => (/^(g|ml)$/.test(m.dv[m.chon].ten) ? 10 : 0.5);
 function veAi() {
-  $('dachon').hidden = !ketQua.length; $('lluu').textContent = '';
-  $('dsai').innerHTML = ketQua.map((m, i) => `<li data-i="${i}"><span class="ten">${sach(m.ten)}${m.ai || m.phu ? `<small>${m.ai ? 'AI ước lượng, sửa lượng nếu chưa đúng' : m.phu}</small>` : ''}</span><b class="k1">${so(kcalDaAn(m))} kcal</b><button type="button" class="xoa" data-x aria-label="Bỏ ${sach(m.ten)}">×</button>
+  $('dachon').hidden = !ketQua.length; $('lluu').textContent = ''; $('dat').hidden = ketQua.length === 1 && ketQua[0].rieng;
+  $('dsai').innerHTML = ketQua.map((m, i) => `<li data-i="${i}"><span class="ten">${sach(m.ten)}${m.ai || m.phu ? `<small>${m.ai ? 'AI ước lượng, sửa lượng nếu chưa đúng' : sach(m.phu)}</small>` : ''}</span><b class="k1">${so(kcalDaAn(m))} kcal</b><button type="button" class="xoa" data-x aria-label="Bỏ ${sach(m.ten)}">×</button>
     <span class="luong"><button type="button" class="cong1" data-b="-1" aria-label="Bớt">−</button><input class="o" value="${String(m.luong).replace('.', ',')}" inputmode="decimal" aria-label="Lượng ${sach(m.ten)}"><button type="button" class="cong1" data-b="1" aria-label="Thêm">+</button>${m.dv.length > 1 ? `<select class="o" aria-label="Đơn vị">${m.dv.map((v, k) => `<option value="${k}" ${k === m.chon ? 'selected' : ''}>${v.ten}</option>`).join('')}</select>` : `<span>${m.dv[0].ten}</span>`}</span></li>`).join('');
   tongAi();
 }
@@ -438,14 +480,14 @@ const suaDong = li => { const m = ketQua[+li.dataset.i]; li.querySelector('.k1')
 $('dsai').addEventListener('input', e => { const li = e.target.closest('li'); if (!li || e.target.tagName !== 'INPUT') return; ketQua[+li.dataset.i].luong = docSo(e.target.value); suaDong(li); });
 $('dsai').addEventListener('change', e => { const li = e.target.closest('li'); if (!li || e.target.tagName !== 'SELECT') return; const m = ketQua[+li.dataset.i], cu = m.dv[m.chon], moi1 = m.dv[+e.target.value];
   // Đổi đơn vị thì giữ nguyên lượng đồ ăn
-  m.luong = moi1.ten === 'g' ? Math.round((m.luong || 1) * cu.gram1) : Math.round((m.luong || 1) * cu.gram1 / moi1.gram1 * 10) / 10 || 1; m.chon = +e.target.value; veAi(); });
+  m.luong = !cu.gram1 || !moi1.gram1 ? Math.round((m.luong || 1) * cu.kcal1 / moi1.kcal1 * 10) / 10 || 1 : /^(g|ml)$/.test(moi1.ten) ? Math.round((m.luong || 1) * cu.gram1 / moi1.gram1) : Math.round((m.luong || 1) * cu.gram1 / moi1.gram1 * 10) / 10 || 1; m.chon = +e.target.value; veAi(); });
 $('dsai').onclick = e => { const b = e.target.closest('button'), li = e.target.closest('li'); if (!b) return; const i = +li.dataset.i, m = ketQua[i];
   if ('x' in b.dataset) { ketQua.splice(i, 1); return veAi(); }
   const s = buocCua(m); m.luong = Math.max(s, Math.round(((m.luong || 0) + s * +b.dataset.b) * 100) / 100); li.querySelector('input').value = String(m.luong).replace('.', ','); suaDong(li); };
 function ghiNgay(ds) { const n = ngayGhi(); dungNgay(); datNgay(n, [...anNgay(luu, n), ...ds]); ngayXem = n; thangXem = n.slice(0, 7); anh = []; ketQua = []; anhNho = null; $('mota2').value = ''; $('dthem').close(); ve(); bao(n === luu.ngay ? 'Đã ghi vào hôm nay' : `Đã ghi vào ${tenNgay(n)}`); }
 $('luuai').onclick = () => { const sai = ketQua.find(m => !luongDung(m.luong, m.dv[m.chon])); if (sai) { $('lluu').textContent = `Xem lại lượng của ${sai.ten} nha`; return; }
-  ghiNgay(ketQua.map((m, i) => { const v = m.dv[m.chon]; return { ten: v.ten === 'g' || m.luong === 1 ? m.ten : `${m.ten} (${String(m.luong).replace('.', ',')} ${v.ten})`, kcal: kcalDaAn(m), gram: Math.round(m.luong * v.gram1), ...(m.ai ? { ai: true } : {}), ...(i === ketQua.findIndex(x => x.ai) && anhNho ? { anh: anhNho } : {}) }; })); };
-$('dthem').addEventListener('close', () => { if (huy) huy.abort(); });
+  ghiNgay(ketQua.map((m, i) => { const v = m.dv[m.chon]; return { ten: /^(g|ml)$/.test(v.ten) || (m.luong === 1 && m.chon === 0) ? m.ten : `${m.ten} (${String(m.luong).replace('.', ',')} ${v.ten})`, kcal: kcalDaAn(m), gram: Math.round(m.luong * v.gram1), ...(m.ai ? { ai: true } : {}), ...(i === ketQua.findIndex(x => x.ai) && anhNho ? { anh: anhNho } : {}) }; })); };
+$('dthem').addEventListener('close', () => { if (huy) huy.abort(); ketQua = []; anh = []; anhNho = null; $('mota2').value = ''; $('tenmon').value = ''; });
 
 /* ---- Mục tiêu ---- */
 function veNut() {
@@ -476,7 +518,7 @@ $('fcom').onsubmit = e => { e.preventDefault(); const g = docSo($('gcom').value)
 let cho = 0;
 $('xoahet').onclick = () => { if (!cho) { $('xoahet').textContent = 'Bấm lần nữa để xóa thật, gồm cả lịch'; cho = setTimeout(() => { cho = 0; $('xoahet').textContent = 'Xóa hết dữ liệu'; }, 4000); return; }
   clearTimeout(cho); cho = 0; $('xoahet').textContent = 'Xóa hết dữ liệu'; luu = moi(); goKey(); $('finfo').reset(); nhapInfo = { gioi: 'nu', thamHut: '0' }; ve(); bao('Đã xóa hết dữ liệu'); };
-function ve() { ghi(); veChon(); veNay(); veLich(); }
+function ve() { ghi(); veRieng(); veChon(); veNay(); veLich(); }
 function doiTab(t) { tab = t; ['nay', 'quay', 'tim', 'lich'].forEach(k => { $('t-' + k).hidden = k !== t; });
   document.querySelectorAll('[data-t]').forEach(b => (b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); veChon(); scrollTo(0, 0); }
 $('nav').onclick = e => { const b = e.target.closest('[data-t]'); if (b) doiTab(b.dataset.t); };

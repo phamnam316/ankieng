@@ -1,0 +1,624 @@
+V481|Nước giải khát vitamin C|155
+V486|Trà Neste|55
+V480|Nước ép táo Vfresh|104
+V479|Nước ép đào Vfresh|94
+V478|Nước cam|178
+V474|Sinh tố hồng xiêm|105
+V475|Sinh tố thanh long|76
+V472|Sinh tố dứa|59
+V473|Sinh tố đu đủ|78
+V463|Rượu vang đỏ|5
+V453|Lạc rang|916
+V454|Ngô nếp luộc|216
+V455|Hạt bí|239
+V456|Hạt dẻ|670
+V449|Khoai lang luộc|155
+V451|Đậu phộng da cá|101
+V450|Sắn luộc|336
+V452|Đỗ tương rang|402
+V444|Nem chua|49
+V445|Xúc xích bò|187
+V447|Thịt bò khô|239
+V448|Củ từ luộc|180
+V446|Mực khô nướng|352
+V440|Giò lợn chiếc dài|54
+V441|Giò lợn khoanh cắt miếng|130
+V442|Giò xào|685
+V443|Lạp xưởng|269
+V435|Thịt lợn hộp|309
+V437|Chả quế|108
+V439|Giò bò|428
+V438|Chả mực|373
+V434|Thịt bò hộp|229
+V436|Chả lợn|414
+V433|Pate gan|311
+V432|Cá trích hộp sốt cà chua|198
+V431|Cá nục sốt cà chua (cá hộp)|177
+V430|Cá ngừ hộp|127
+V396|Phô mai tam giác|58
+V395|Váng sữa Monte|90
+V394|Sữa tươi tiệt trùng không đường TH True Milk|110
+V393|Sữa tươi tiệt trùng có đường Vinamilk|137
+V392|Sữa Milo|110
+V391|Sữa đặc có đường|134
+V390|Sữa đậu nành|109
+V389|Sữa dê thanh trùng không đường|138
+V388|Sữa chua uống Yakult|53
+V387|Sữa chua không đường TH True Yogurt|61
+V386|Sữa chua có đường Ba Vì|103
+V385|Sữa bột toàn phần|171
+V384|Sữa bột tách béo|130
+V383|Sữa bò tươi thanh trùng không đường TH True Milk|138
+V382|Sữa bò tươi thanh trùng có đường Mộc Châu|178
+V381|Trứng vịt rán|218
+V380|Trứng vịt luộc|105
+V378|Trứng gà ta rán|81
+V377|Trứng gà ta luộc|57
+V376|Trứng gà ngải cứu|96
+V375|Trứng gà công nghiệp luộc|67
+V374|Trứng chim cút luộc|15
+V373|Tào phớ|137
+V372|Sữa chua mít|197
+V371|Chè thưng|265
+V370|Chè thạch nhãn|235
+V369|Chè sen|92
+V368|Chè kho|666
+V367|Chè hạt sen long nhãn|107
+V366|Chè đỗ xanh|227
+V365|Chè cốm|474
+V364|Chè bà cốt|210
+V362|Xôi ngô|376
+V360|Xôi trắng miệng bát|420
+V359|Xôi thịt|681
+V358|Xôi sắn|878
+V356|Xôi lạc|490
+V352|Xôi đỗ xanh|438
+V351|Xôi đỗ đen miệng bát|456
+V350|Xôi dừa|527
+V349|Xôi chả|650
+V347|Thạch trái cây|22
+V345|Kem socola|170
+V344|Kem đậu xanh|100
+V342|Bánh sữa|30
+V340|Kẹo dừa|20
+V339|Kẹo cà phê|11
+V337|Phồng tôm chiên|104
+V334|Bánh rán nhân đỗ|192
+V333|Bánh rán mặn|207
+V332|Bánh rán đường|252
+V329|Bánh trứng Custas|117
+V328|Bánh quy tròn nhân kem Ritz|140
+V326|Bánh quế|28
+V325|Bánh nướng trứng đậu xanh|648
+V323|Bánh ngũ cốc cao năng lượng|110
+V322|Bánh kem xốp|109
+V321|Bánh gấu|157
+V320|Bánh gạo|76
+V319|Bánh đa vừng trắng|124
+V318|Bánh đa vừng đen|156
+V317|Bánh đậu xanh|113
+V316|Bánh dẻo trứng đậu xanh|648
+V315|Bánh dẻo thập cẩm|566
+V311|Bánh mỳ ruốc|129
+V308|Bánh mỳ ngọt (Kinh Đô)|239
+V305|Bánh mỳ hot-dog nhân xúc xích|332
+V304|Bánh mỳ que Hải Phòng|55
+V303|Bánh mỳ vuông|95
+V302|Bánh xu xê|110
+V301|Bánh trôi|473
+V300|Bánh tẻ|251
+V299|Bánh nếp|576
+V297|Bánh gai|361
+V296|Bánh đúc|110
+V295|Bánh dày nhân đậu loại nhỏ|50
+V294|Bánh cuốn trứng + chả|354
+V293|Bánh cuốn thịt|440
+V292|Bánh cuốn chả|353
+V291|Bánh cốm|168
+V289|Bánh chay|349
+V288|Bánh bột lọc|298
+V286|Bánh bao chay|33
+V282|Lẩu ếch|1643
+V281|Lẩu cua, thịt bò|1584
+V280|Phở vịt quay|592
+V279|Phở xào tim cật|485
+V278|Phở gà bình dân|343
+V276|Phở cuốn|47
+V275|Phở bò xào|517
+V274|Phở bò tái lăn|620
+V273|Phở bò tái bình dân|276
+V268|Mỳ xào thập cẩm|339
+V265|Mỳ thịt lợn|445
+V264|Mỳ thịt bò|422
+V261|Mỳ Quảng|453
+V259|Miến lươn xào|442
+V257|Miến gà|300
+V250|Cháo trai|217
+V248|Cháo thịt băm|272
+V247|Cháo sườn|159
+V246|Cháo óc lợn|210
+V243|Cháo gà|225
+V242|Cháo đỗ xanh|153
+V241|Cháo đỗ đen|158
+V240|Cháo dinh dưỡng tôm|200
+V239|Cháo dinh dưỡng thịt bò|317
+V238|Cháo chim câu|388
+V237|Cháo bầu dục|205
+V234|Bún riêu cua, ốc đậu|422
+V233|Bún riêu cua|275
+V230|Bún lòng lợn|399
+V228|Bún đậu mắm tôm thịt chân giò|779
+V226|Bún dọc mùng thịt chân giò|394
+V225|Bún dọc mùng sườn|326
+V224|Bún dọc mùng mọc|287
+V221|Bún cá|439
+V220|Bún bò Nam Bộ|429
+V219|Bún bò giò heo (Huế)|524
+V218|Bánh đa trộn|409
+V217|Bánh đa nấu thịt|191
+V214|Bánh canh cá rô|167
+V213|Salad rau củ|181
+V212|Nộm tai heo thập cẩm|505
+V211|Nộm rau muống|230
+V210|Nộm hoa chuối thịt gà|604
+V209|Nem tai|300
+V208|Nem lụi|382
+V207|Lợn mẹt|2460
+V206|Kiệu muối|12
+V205|Hành củ muối|20
+V202|Dưa chuột|21
+V201|Củ đậu|56
+V200|Cà pháo muối|7
+V199|Cá ngừ sống|118
+V198|Cà chua|19
+V197|Bò xíu mại|423
+V196|Bò cuốn lá cải|222
+V195|Bánh đa cuốn thập cẩm|615
+V194|Tim bầu dục xào cần tỏi|339
+V193|Thịt gà xào sả|241
+V192|Thịt trâu xào rau muống|283
+V191|Thịt chim câu xào răm|688
+V190|Thịt bò xào su su|203
+V189|Thịt bò xào nấm|182
+V188|Thịt bò xào măng|158
+V187|Thịt bò xào lúc lắc|469
+V186|Thịt bò xào hoa thiên lý|270
+V185|Thịt bò xào hành tây, cà chua|281
+V184|Thịt bò xào đậu cove|162
+V183|Thịt bò xào dứa|275
+V182|Thịt bò xào cần tỏi|216
+V181|Sườn xào chua ngọt|289
+V180|Su hào xào|78
+V179|Rau muống xào|177
+V178|Rau khoai lang xào tỏi|114
+V177|Rau cải xoong xào tỏi|83
+V176|Rau cải ngồng xào tỏi|122
+V175|Rau cải ngọt xào|62
+V174|Rau cải chíp xào nấm|216
+V173|Rau cải bắp xào|72
+V172|Rau bí xào tỏi|95
+V171|Ớt đỏ xào|66
+V170|Ngọn su su xào|63
+V169|Mướp đắng xào trứng|140
+V168|Mực xào thập cẩm|154
+V167|Mực xào dứa|203
+V166|Mực xào dưa|175
+V165|Lươn xào sả ớt|358
+V164|Lòng xào dưa|240
+V163|Lòng gà xào mướp, giá|196
+V162|Khoai tây xào|246
+V161|Gan xào giá|370
+V160|Ếch xào măng|203
+V159|Đậu cove xào|107
+V158|Củ cải xào trứng|193
+V157|Củ cải xào|38
+V156|Bí xanh xào|55
+V155|Bí đỏ xào|66
+V154|Bê xào sả ớt|335
+V153|Vịt rang|2047
+V152|Tôm đồng rang|103
+V151|Tôm biển rang|247
+V150|Thịt lợn ba chỉ rang cháy cạnh|798
+V149|Nhộng rang lá chanh|223
+V148|Cua đồng rang|224
+V146|Trứng đúc thịt rán|282
+V145|Trạch tẩm bột chiên|886
+V144|Tôm sốt cà chua|105
+V143|Tôm lăn bột chiên|305
+V142|Tôm chiên|145
+V140|Thịt lợn rán|195
+V139|Thịt lợn chiên xù|204
+V138|Thịt lợn băm viên rán|319
+V137|Thịt ếch tẩm bột chiên|476
+V136|Thịt bò bít tết khoai tây chiên|210
+V135|Sườn lợn rán|452
+V134|Ngô chiên|806
+V132|Mực trứng chiên|462
+V131|Mực ống nhồi thịt chiên bơ|601
+V130|Lạc chiên muối|618
+V128|Khoai môn chiên|579
+V125|Đậu phụ sốt cà chua|320
+V124|Đậu phụ rán|139
+V123|Đậu phụ nhồi thịt sốt cà chua|248
+V122|Chả xương xông|111
+V121|Chả cá rán|235
+V119|Cá trôi rán sốt cà chua|449
+V118|Cá trắm rán|227
+V117|Cá thu rán sốt cà chua|511
+V116|Cá thu rán|338
+V115|Cá tẩm bột rán|246
+V114|Cá rô phi rán|622
+V113|Cá rô đồng rán|333
+V112|Cá nục rán|156
+V111|Vịt quay|1220
+V110|Tôm nướng|86
+V109|Thịt lợn xiên nướng|222
+V106|Sò huyết nướng mỡ hành|169
+V104|Chim câu nướng|363
+V103|Cá trê nướng|396
+V101|Bê nướng|277
+V100|Tôm biển hấp|189
+V099|Tim lợn luộc|125
+V098|Thịt vịt luộc|1500
+V097|Thịt lợn thăn luộc|49
+V096|Thịt lợn nạc vai luộc|92
+V095|Thịt lợn ba chỉ luộc|117
+V094|Thịt gà luộc|577
+V093|Thịt chân giò luộc|216
+V092|Thịt bò bắp luộc|59
+V091|Thịt bê hấp|514
+V090|Tai lợn luộc|126
+V089|Su hào, cà rốt luộc|112
+V088|Rau ngót luộc|28
+V087|Rau mùng tơi luộc|11
+V086|Rau muống luộc|78
+V085|Rau giền luộc|74
+V084|Rau bắp cải luộc|58
+V083|Ốc vặn luộc|91
+V082|Ốc nhồi hấp|191
+V081|Ngọn su su luộc|14
+V080|Mực hấp|95
+V079|Lưỡi lợn luộc|550
+V078|Lòng lợn luộc|250
+V077|Giá đỗ luộc|65
+V076|Ghẹ hấp|81
+V075|Gà xé phay|496
+V074|Gan lợn luộc|371
+V073|Đuôi lợn luộc|374
+V072|Đậu phụ luộc|190
+V071|Đậu cove luộc|58
+V070|Đậu đũa luộc|243
+V069|Dồi lợn luộc|274
+V068|Dê tái chanh|501
+V067|Dạ dày luộc|159
+V066|Củ cải luộc|63
+V065|Cua biển hấp|186
+V064|Bí xanh luộc|10
+V063|Bí đỏ luộc|19
+V062|Vịt om sấu|2814
+V061|Thịt mông sấn kho cùi dừa|309
+V060|Thịt mông sấn kho củ cải|861
+V059|Thịt lợn thăn rim|139
+V058|Thịt lợn sốt cà chua|98
+V057|Thịt lợn ba chỉ kho trứng cút|473
+V056|Thịt lợn ba chỉ kho tàu|260
+V055|Thịt chân giò nấu đông|419
+V054|Thịt bò sốt vang|905
+V053|Thịt bò kho|421
+V052|Ốc om chuối đậu|600
+V051|Lươn om chuối đậu|530
+V050|Gà Tần thuốc bắc|283
+V049|Đậu phụ kho thịt|452
+V048|Đậu phụ kho nấm|194
+V047|Cá Trắm kho|110
+V046|Cá Trạch kho|298
+V045|Cá thu kho|116
+V044|Cá quả (Cá lóc) kho|54
+V043|Cá Nục kho|565
+V042|Cá Ngừ kho dứa|159
+V041|Cá Diếc kho|247
+V040|Cá chày kho|147
+V039|Cá bống kho|110
+V038|Canh mực nấu rau rút|33
+V037|Canh trai nấu chua|88
+V036|Canh sườn khoai tây, cà rốt|316
+V035|Canh rau cua|60
+V034|Canh rau nhút nấu bò|84
+V033|Canh rau ngót nấu thịt|114
+V032|Canh mướp lạc|141
+V031|Canh khổ qua (mướp đắng) nhồi thịt|127
+V030|Canh khoai sọ nấu xương, rau rút|384
+V029|Canh đu đủ xanh, thịt nạc|155
+V028|Canh đậu trắng nấu xương lợn|410
+V027|Canh đậu, thịt, cà chua|228
+V026|Canh chân giò nấu măng|370
+V025|Canh cải xanh thịt nạc|48
+V024|Canh cà tím nấu bung|408
+V023|Canh cá rô đồng nấu rau cải|117
+V022|Canh cá mè nấu chuối|588
+V021|Canh cá lóc (Các quả) nấu chua|294
+V020|Canh bí đỏ thịt nạt|176
+V019|Canh bí đao nấu sườn lợn|168
+V018|Canh bầu nấu tôm|88
+V017|Cá chép nấu dưa|1525
+V016|Sushi xúc xích|45
+V014|Sushi phô mai|42
+V003|Cơn hến|291
+HAP-213023|Bì bò|684
+HAP-213024|Bánh mỳ bò sốt vang|501
+HAP-211040|Bánh rán vừng (5 chiếc)|159
+HAP-213005|Bánh mỳ que 1 cái|116
+HAP-213079|Bánh mỳ nướng muối ớt|421
+HAP-211058|Bánh mỳ cay 5 cái|241
+HAP-211020|Bánh mỳ cay|752
+HAP-223016|Trứng vịt lộn 2 quả|121
+HAP-223018|Thịt xiên nướng 6 cái|248
+HAP-223024|Thịt lợn quay|530
+HAP-223007|Phô mai chiên|784
+HAP-223021|Ngô cay|792
+HAP-221036|Hạt dẻ nướng|197
+HAP-223020|Giò lợn|171
+HAP-223028|Chè vừng đen|457
+HAP-213016|Bánh đa bò nhừ|407
+HAP-223017|Bánh xiên quẩy đường|513
+HAP-211011|Bún bò dấm|554
+HAP-221002|Bánh rán vừng 3 cái|333
+HAP-223015|Bánh rán ngọt không vừng 5 cái|555
+HAP-223014|Bánh rán ngọt có vừng (3c)|290
+HAP-223032|Bánh quẩy đùi gà|534
+HAP-223009|Bánh mỳ không|100
+HAP-221018|Bánh mỳ giò chả|196
+HAP-211007|Bún chả nem|811
+HAP-211008|Bún chả quạt|837
+HAP-223005|Bánh gối rán 2 cái|574
+HAP-221009|Bánh đa vừng|419
+HAP-223037|Bánh đa kê|352
+HAP-221003|Bánh dày ngọt 3 cái|277
+HAP-223022|Bánh dày giò|340
+HAP-211056|Bún ngan|457
+HAP-223023|Bánh chưng rán|648
+HAP-223011|Bánh cuốn chả 5 cái|548
+HAP-223035|Xôi khúc|513
+HAP-211021|Bún riêu cua sườn sụn|583
+HAP-221008|Xôi chè|605
+HAP-221031|Cháo thịt|234
+HAP-221035|Bún móng giò|443
+HAP-213061|Vịt rang me|851
+HAP-213026|Sủi dìn|273
+HAP-213052|Quẩy nóng|484
+HAP-213031|Nem thính|640
+HAP-213067|Nem lụi nướng|598
+HAP-213022|Nem chua rán 10 cái|646
+HAP-211017|Nem chua rán|273
+HAP-213018|Bún nem cua bể|930
+HAP-213054|Gà tần|297
+HAP-211063|Chim quay|435
+HAP-211097|Sò huyết nướng|414
+HAP-213043|Ốc hương xào sốt bơ|285
+HAP-211014|Ốc đĩa luộc mắm|185
+HAP-213046|Ngao hoa hấp sả|486
+HAP-211016|Hàu nướng mọi (10 con)|152
+HAP-213057|Trà hoa cúc|19
+HAP-211067|Trà cúc táo đỏ|20
+HAP-211002|Bánh đúc tàu|176
+HAP-211004|Bánh cuốn chay chả|673
+HAP-213049|Bánh bột lọc 6 cái|335
+HAP-213077|Bánh bèo 2 cái|899
+HAP-213056|Xôi thịt thập cẩm|856
+HAP-213051|Xôi đỗ đen|678
+HAN-122056|Quẩy rán|150
+HAN-123038|Nem chua rán 5 cái|158
+HAN-122029|Khoai lang mật nướng|746
+HAN-122045|Hạt dẻ luộc|159
+HAN-121075|Bánh bỏng kê|286
+HAN-121013|Nước ép chanh leo|67
+HAN-122024|Nước ép cam (size l)|177
+HAN-122036|Bánh trôi tàu|355
+HAN-123042|Bánh rán ngọt|251
+HAN-121054|Bánh rán mật (5 cái)|298
+HAN-122007|Bánh mỳ thập cẩm|541
+HAN-121030|Bánh mỳ que|478
+HAN-123019|Bánh mỳ bate trứng|416
+HAN-121042|Bánh gối 3 cái|574
+HAN-122026|Bánh đa|818
+HAN-122039|Bánh dày ngọt|375
+HAN-122038|Bánh dày|223
+HAN-121061|Bánh cuốn|572
+HAN-123035|Cháo trai không quẩy|254
+HAN-121016|Cháo trai có quẩy|272
+HAN-121053|Cháo đậu đen đường|322
+HAN-122068|Xôi trắng muối vừng|506
+HAN-121037|Xôi lạc vừng|693
+HAN-121074|Bún sườn mọc|510
+HAN-123001|Bún riêu cua bò giò|516
+HAN-121048|Bún riêu|335
+HAN-112023|Nem nướng (5 cái)|162
+HAN-112028|Chân gà nướng muối|162
+HAN-112025|Chân gà nướng mắm (5 cái)|176
+HAN-113012|Chả cá thăng long chảo|782
+HAN-113108|Cánh gà nướng|739
+HAN-113022|Kem trứng|219
+HAN-113082|Kem khoai môn|141
+HAN-113077|Kem cốm|139
+HAN-113083|Kem cacao|161
+HAN-111013|Chè xoài|152
+HAN-112060|Caramen|77
+HAN-111008|Caramen hoa quả|137
+HAN-111019|Burger Cheesy|833
+HAN-111018|Burger BBQ|755
+HAN-111028|Bánh tôm (5 cái)|588
+HAN-113009|Bánh cuốn nhân thịt|477
+HAN-111002|Bánh cuốn nóng|761
+HAN-113028|Bánh mỳ pate trứng chả|360
+HAN-111003|Bánh mỳ bít tết|997
+HAN-113018|Xôi chè bà cốt|477
+HAN-113014|Cháo sườn sụn|420
+HAN-113006|Cháo sườn lợn|458
+HAP-211105|Miến ngan nước|588
+HAP-213072|Mỳ vằn thắn|393
+HAP-213055|Mỳ trọn bò|670
+HAN-113110|Mỳ tim cật|518
+HAN-112022|Miến lươn (nước)|448
+HAN-112014|Hủ tiếu Nam vang nước|483
+HAP-213076|Phở Trâu|573
+HAP-213047|Phở tái bò|529
+HAP-211113|Phở sốt vang|661
+HAP-211060|Phở chiên phồng|774
+HAP-211018|Phở bò tái|432
+HAP-211087|Phở bò chín|449
+HAP-213080|Bún tôm|423
+HAP-211115|Bún rươi|371
+HAN-113048|Phở xào|457
+HAN-113106|Phở gà|456
+HAN-113038|Bún trộn nam bộ|493
+HAN-111006|Bún riêu gánh|674
+HAN-113103|Bún ốc nóng|437
+HAN-112056|Bún giả cày|817
+HAN-113056|Bún đậu mẹt|858
+HAN-113061|Bún dọc mùng|789
+HAN-13034|Bún cá chấm|451
+HAN-113094|Bánh đa cua trộn|533
+SFF-211093|Phá lấu|306
+SFF-213015|Lòng dồi sụn|309
+SFF-211012|Giá bể xào|309
+SFF-211098|Dồi sụn nướng|307
+SFF-211068|Chim cút quay lá mắc mật (4 con)|374
+SFF-213044|Ốc mỡ xào ngô|421
+SFF-211096|Ốc mít luộc mắm|158
+SFF-211013|Ốc đá xào|188
+SFF-213045|Ốc bông xào me|489
+SFF-211015|Ốc bông xào bơ trứng mặn|576
+SFF-213070|Ốc bé hấp|232
+SFF-213071|Ngao trắng hấp|226
+SFF-213033|Thạch găng|176
+SFF-213059|Tào phớ caramen|174
+SFF-213060|Sữa ngô|124
+SFF-211035|Sữa chua uống lá nếp|284
+SFF-213008|Sữa chua gạo tím|302
+SFF-213063|Kem sữa chua trân châu|284
+SFF-213062|Sữa chua kem|117
+SFF-211036|Sữa chua kem gạo tím|196
+SFF-213009|Sữa chua chân trâu|244
+SFF-211066|Nước trà hoa cúc|18
+SFF-213073|Chè dừa dầm|470
+SFF-211057|Chè Thái|123
+SFF-213006|Chè sầu riêng|283
+SFF-213053|Cuốn bỗng 8 cái|285
+SFF-213011|Bánh mỳ sốt trứng cút|401
+SFF-211073|Bánh mỳ thịt xiên mật ong|336
+SFF-211044|Bánh mỳ chảo sốt ngọt|714
+SFF-211085|Bánh mì - xôi chảo|996
+SFF-213012|Bánh mỳ chả cá sốt cay|178
+SFF-211006|Bánh cuốn trứng|538
+SFF-211005|Bánh cuốn nhân tôm thịt|476
+SFF-211042|Xôi xéo thập cẩm|790
+SFF-211041|Xôi xéo đùi gà sốt|613
+SFF-213017|Xôi pate thịt|850
+SFF-211083|Xôi pate|772
+SFF-211053|Cháo trai sườn|339
+SFF-213082|Cháo khoái|196
+SFF-211023|Cháo ếch|572
+SFF-213021|Cháo lươn cay|174
+SFF-213027|Miến ngan trộn|803
+SFF-211074|Miến gà trộn|452
+SFF-211101|Mỳ chờ thập cẩm|613
+SFF-211102|Mỳ chờ|645
+SFF-211112|Phở xào mềm|729
+SFF-211061|Phở trộn|490
+SFF-213029|Phở gà chặt|415
+SFF-211010|Bún ngâm|486
+SFF-211046|Bún gà|443
+SFF-213048|Bún cua thập cẩm|595
+SFF-211104|Bún cá cay Cảng|451
+SFF-213030|Bún cá cay|549
+SFF-211001|Bún bò nhừ|803
+SFF-213069|Bánh đa ngan|534
+SFF-122012|Trứng ngải cứu|270
+SFF-122009|Quả cóc dầm|217
+SFF-121080|Quẩy đường (5 cái)|268
+SFF-123024|Pho mai que chiên 2 cái|342
+SFF-121084|Mực viên chiên đường phố (5 cái)|147
+SFF-122070|Kẹo bông gòn|99
+SFF-122016|Củ dong luộc|288
+SFF-121078|Bánh bỏng ngô mật|195
+SFF-121079|Bánh bỏng gạo|399
+SFF-121028|Tào phớ thập cẩm|237
+SFF-122021|Nước mía chanh leo|256
+SFF-121002|Chè đỗ xanh trân châu|389
+SFF-123014|Chè đỗ đỏ|312
+SFF-121001|Chè đỗ đen|387
+SFF-123015|Chè bưởi|205
+SFF-121020|Bánh ngô|459
+SFF-122050|Bánh khoai|163
+SFF-122057|Bánh crepe xúc xích|347
+SFF-122058|Bánh crepe socola chuối|309
+SFF-122059|Bánh crepe dăm bông phô mai|350
+SFF-122031|Bánh gio mật mía|433
+SFF-121008|Cháo ruốc thịt lợn|224
+SFF-121057|Cháo lòng lợn|517
+SFF-121052|Cháo đậu đen, đậu phụ|307
+SFF-122003|Xôi trắng thịt trứng|690
+SFF-122002|Xôi lạc vừng ruốc|457
+SFF-121064|Cơm bụi|771
+SFF-113107|Trứng chén nướng|155
+SFF-112007|Set cánh, đùi gà tẩm bột chiên|686
+SFF-112026|Set cánh, đùi gà chiên mắm|694
+SFF-112043|Nem nướng cuốn|641
+SFF-111032|Cốm làng vòng|2992
+SFF-112052|Chả rươi|423
+SFF-111017|Chả cá lã vọng|666
+SFF-113069|Cánh gà tẩm bột chiên|336
+SFF-112040|Sữa chua đậu xanh rau má|291
+SFF-113031|Sữa chua thạch lá nếp|396
+SFF-112046|Sữa chua nếp cẩm, mít, caramen|566
+SFF-112044|Nha đam trộn mít caramen|401
+SFF-113055|Chè kem dừa|386
+SFF-112058|Caramen thập cẩm (không xôi)|299
+SFF-112045|Caramen matcha trộn|390
+SFF-112059|Caramen hoa quả tươi|252
+SFF-112036|Pizza thịt xông khói (cỡ L)|2027
+SFF-112035|Pizza gà nướng nấm (cỡ L)|1729
+SFF-113073|Hamburger lợn|283
+SFF-112006|Burger gà|491
+SFF-112008|Burger cá|306
+SFF-111024|Bánh tôm Hồ Tây|480
+SFF-113075|Bánh cuốn Thanh Trì|519
+SFF-113027|Bánh mỳ Pate thập cẩm|662
+SFF-111016|Bánh mỳ pa tê trứng|427
+SFF-112010|Bánh mỳ chảo lợn|726
+SFF-112011|Bánh mỳ chảo bò|687
+SFF-112024|Xôi xíu|1022
+SFF-113059|Xôi xéo thịt|676
+SFF-112049|Xôi thập cẩm|1227
+SFF-112001|Xôi cá rô đồng|573
+SFF-113051|Miến riêu cua (trộn)|493
+SFF-113004|Miến ngan mọc|569
+SFF-113011|Miến lươn trộn|309
+SFF-112032|Hủ tiếu thịt bằm|531
+SFF-112020|Hủ tiếu Nam Vang|537
+SFF-112031|Hủ tiếu đại dương|572
+SFF-112013|Bánh canh sườn heo|488
+SFF-113049|Phở lõi bò|462
+SFF-113057|Phở gà trộn|525
+SFF-113090|Phở bò tái chín|504
+SFF-113046|Phở bò tái gầu|582
+SFF-113001|Bún riêu bò|527
+SFF-112015|Bún ốc sườn|541
+SFF-112057|Bún ốc nguội|564
+SFF-113013|Bún riêu cua, giò, bò|661
+SFF-221011|Nước ép lựu|212
+SFF-221013|Nước ép lê|229
+SFF-223010|Trứng gà rán ngải cứu|115
+SFF-223002|Tôm viên chiên đường phố|265
+SFF-223025|Tiết luộc|66
+SFF-223019|Chả lợn mỡ|367
+SFF-111014|Bún ốc chấm|661
+SFF-113105|Bún ngan măng khô|630
+SFF-113005|Bún ngan măng tươi|601
+SFF-111029|Bún đậu mắm tôm, lòng lợn|915
+SFF-111005|Bún chả rươi|720
+SFF-113033|Bún nem cá|668
+SFF-112016|Bánh đa đỏ trộn|551
+SFF-113002|Bánh đa cua, bò, giò|480
+SFF-113093|Bánh đa cua, giò|479
+SFF-111030|Bánh đa cua, bò, mọc|750

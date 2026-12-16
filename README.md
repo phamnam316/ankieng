@@ -13,6 +13,11 @@ Web app chọn món và ghi nhật ký calo, dùng trên điện thoại. HTML, 
 | `calc.js` | Tính toán |
 | `sources/` | Số liệu gốc: Viện Dinh dưỡng (viendinhduong.vn), USDA SR Legacy |
 
+## Ghi món đã ăn
+
+- Gõ cả bữa: `200gr sữa chua, 100gr táo`. Đặt tên luôn: `sữa chua táo = 200gr sữa chua, 100gr táo`. Lần sau gõ `sữa chua táo`.
+- Kho tra cứu gồm toàn bộ bảng nguyên liệu và món ăn của Viện Dinh dưỡng. Tên miền Bắc được đổi sang miền Nam bằng bảng `DOI` trong `trich-so-lieu.js`.
+
 ## Phân tích calo từ hình
 
 - Mở trên claude.ai: dùng Claude.

@@ -165,6 +165,112 @@ xoai|Xoài chín|an_vat|ăn liền|đã bỏ vỏ, hạt|V|5055|
 kiwi|Kiwi|an_vat|ăn liền|đã bỏ vỏ, hạt|V|5056|
 dualuoi|Dưa lưới|an_vat|ăn liền|đã bỏ vỏ, hạt|V|5060|
 mangcut|Măng cụt|an_vat|ăn liền|đã bỏ vỏ, hạt|V|5061|
+gaolut|Gạo lứt|them|khô|chưa nấu|V|1005|
+baplu|Bắp nếp luộc|them|chín||V|1023|
+sandwich|Bánh mì sandwich ngọt|them|ăn liền||V|1032|
+migoi|Mì gói|them|khô|cả vắt, chưa nấu|V|1043|
+xoicam|Xôi nếp cẩm|them|chín||V|1024002|
+khoailangluoc|Khoai lang đã luộc|them|chín||V|2008002|
+khoaitayluoc|Khoai tây đã luộc|them|chín||V|2014002|
+khoaitay|Khoai tây|them|sống|đã gọt vỏ|V|2014|
+khoaimon|Khoai môn|them|sống|đã gọt vỏ|V|2010|
+banhtrang|Bánh tráng|them|khô||V|1010|
+suadaunanh|Sữa đậu nành|them|ăn liền||V|3032|
+hatdieu|Hạt điều|them|khô||V|3015|
+hanhnhan|Hạnh nhân rang|them|khô||V|3042011|
+occho|Óc chó rang|them|khô||V|3043011|
+macca|Hạt mắc ca rang|them|khô||V|3044011|
+decuoi|Hạt dẻ cười rang|them|khô||V|3046011|
+huongduong|Hạt hướng dương rang|them|khô||V|3041011|
+hatbi|Hạt bí rang|them|khô||V|3028|
+me|Mè rang|them|khô||V|3020011|
+cuidua|Cơm dừa già|them|ăn liền||V|3001|
+dauque|Đậu que|them|sống|đã nhặt|V|4029|
+daudua|Đậu đũa|them|sống|đã nhặt|V|4030|
+cantay|Cần tây|them|sống|đã nhặt|V|4018|
+tano|Tần ô (cải cúc)|them|sống|đã nhặt|V|4013|
+xalachxoong|Xà lách xoong|them|sống|đã nhặt|V|4014|
+rauday|Rau đay|them|sống|đã nhặt|V|4070|
+ngonsusu|Ngọn su su|them|sống|đã nhặt|V|4110|
+cucai|Củ cải trắng|them|sống|đã gọt vỏ|V|4021|
+cusan|Củ sắn (củ đậu)|them|sống|đã gọt vỏ|V|4023|
+bapnon|Bắp non|them|sống||V|4058|
+bapchuoi|Bắp chuối|them|sống||V|4043|
+diepca|Diếp cá|them|sống|đã nhặt|V|4071|
+ngori|Ngò rí|them|sống|đã nhặt|V|4081|
+ngogai|Ngò gai|them|sống|đã nhặt|V|4082|
+rauhung|Rau húng|them|sống|đã nhặt|V|4075|
+bongcaitrang|Bông cải trắng|them|sống|đã nhặt|V|4099|
+mangtay|Măng tây|them|sống|đã nhặt|V|4052|
+caithao|Cải thảo|them|sống|đã nhặt|V|4109|
+kimcham|Nấm kim châm|them|sống|nấm tươi|V|4133|
+otdo|Ớt chuông đỏ|them|sống|đã bỏ hạt|V|4061|
+caphao|Cà pháo muối|them|ăn liền||V|4113|
+duabapcai|Dưa bắp cải muối|them|ăn liền||V|4115|
+cukieu|Củ kiệu muối|them|ăn liền||V|4121|
+hanhmuoi|Hành muối|them|ăn liền||V|4120|
+raucau|Rau câu tươi|them|sống||V|4068|
+tuongot|Tương ớt|gia_vi|lỏng||V|13021|
+mayo|Sốt mayonnaise|gia_vi|lỏng||V|13023|
+dauhao|Dầu hào|gia_vi|lỏng||V|13027|
+mamtom|Mắm tôm|gia_vi|lỏng||V|13011|
+maggi|Nước tương Maggi|gia_vi|lỏng||V|13010|
+giam|Giấm|gia_vi|lỏng||V|13034|
+sate|Sa tế|gia_vi|lỏng||V|13054|
+mutat|Mù tạt|gia_vi|lỏng||V|13044|
+tuonghot|Tương nếp|gia_vi|lỏng||V|13020|
+matong|Mật ong|gia_vi|lỏng||V|12026|
+suadac|Sữa đặc|gia_vi|lỏng||V|10008|
+dauoliu|Dầu ô liu|dau|lỏng||V|6014|
+daume|Dầu mè|dau|lỏng||V|6012|
+bolat|Bơ lạt (bơ động vật)|them|ăn liền||V|6001|
+thanluoc|Thịt thăn heo đã luộc|them|chín||V|7085002|
+vailuoc|Thịt nạc vai đã luộc|them|chín||V|7083002|
+duigaluoc|Đùi gà đã luộc|them|chín|đã bỏ xương|V|7088002|
+canhgaluoc|Cánh gà đã luộc|them|chín|đã bỏ xương|V|7087002|
+bapbohap|Bắp bò đã hấp|them|chín||V|7094003|
+ucvit|Ức vịt đã luộc|them|chín||V|7113002|
+pate|Pate heo|them|chín||V|7063|
+dambong|Thịt nguội (dăm bông)|them|chín||V|7066|
+lapxuong|Lạp xưởng|them|khô||V|7071|
+chabong|Chà bông heo|them|khô||V|7074|
+khobo|Khô bò|them|khô||V|7075|
+xaxiu|Thịt xá xíu|them|chín||V|7142|
+xucxich|Xúc xích bò|them|chín||V|7143|
+chalon|Chả heo chiên|them|chín||V|7064|
+giobo|Giò bò|them|chín||V|7068|
+timheo|Tim heo|them|sống||V|7057|
+taiheo|Tai heo đã luộc|them|chín||V|7054002|
+huyet|Huyết heo đã luộc|them|chín||V|7059|
+ech|Thịt ếch|them|sống|đã bỏ xương|V|7080|
+mega|Mề gà|them|sống||V|7048|
+cahoi|Cá hồi|them|sống|đã bỏ xương|V|8011|
+basa|Cá basa|them|sống|đã bỏ xương|V|8092|
+dieuhong|Cá điêu hồng|them|sống|đã bỏ xương|V|8062|
+cangohop|Cá ngừ hộp|them|ăn liền||V|11022|
+cathuhop|Cá thu hộp|them|ăn liền||V|11015|
+chaca|Chả cá basa|them|chín||V|8064|
+tomkho|Tôm khô|them|khô||V|8053|
+khomuc|Khô mực|them|khô||V|8039|
+tomluoc|Tôm đã luộc|them|chín|đã bỏ vỏ|V|8051002|
+sodiep|Sò điệp đã luộc|them|chín|đã bỏ vỏ|V|8080002|
+ghe|Ghẹ|them|sống|đã bỏ vỏ|V|8035|
+cuabien|Cua biển|them|sống|đã bỏ vỏ|V|8033|
+luon|Lươn|them|sống|đã bỏ xương|V|8038|
+ocmongtay|Ốc móng tay đã luộc|them|chín|đã bỏ vỏ|V|8074002|
+phongtom|Bánh phồng tôm chiên|them|ăn liền||V|8055|
+longdo|Lòng đỏ trứng gà|them|sống||V|9002|
+longtrang|Lòng trắng trứng gà|them|sống||V|9003|
+trungvit|Trứng vịt|them|sống|đã bỏ vỏ|V|9004|
+scbeo|Sữa chua tách béo|them|ăn liền||V|10005|
+phomai|Phô mai|them|ăn liền||V|10009|
+coc|Trái cóc|them|ăn liền|đã bỏ vỏ, hạt|V|5043|
+taota|Táo ta|them|ăn liền|đã bỏ hạt|V|5050|
+nuoccam|Nước cam nguyên chất|them|ăn liền||V|14005|
+ngucoc|Bánh ngũ cốc cao năng lượng|them|ăn liền||V|12086|
+snackgao|Snack gạo mặn|them|ăn liền||V|12066|
+keolac|Kẹo đậu phộng|them|ăn liền||V|12020|
+banhbonglan|Bánh bông lan (theo gram)|them|ăn liền||V|12084|
 `.trim().split('\n').map(d => d.split('|'));
 
 const ra = [];
@@ -190,14 +296,42 @@ for (const [khoa, ten, loai, trangThai, ghiChu, ng, ma, maSo] of CHON) {
 
 const ngoai = doc('mon_an_ngoai.txt').map(([ma, kcal, ten, dv, khac]) => `  ${JSON.stringify([ten, dv, Number(kcal), khac, ma])},`);
 
+// ----- Phần còn lại của 2 bảng Viện Dinh dưỡng, dùng cho tìm kiếm và ghi món đã ăn -----
+// Viện dùng tên miền Bắc: đổi sang tên miền Nam để hiện, giữ tên gốc để tìm
+const DOI = [['bánh quẩy', 'giò cháo quẩy'], ['bánh mỳ', 'bánh mì'], ['mỳ chính', 'bột ngọt'], ['mỳ', 'mì'], ['bate', 'pate'], ['pa tê', 'pate'], ['patê', 'pate'], ['nem rán', 'chả giò'], ['nem chua rán', 'nem chua chiên'], ['bánh rán', 'bánh cam'], ['rán', 'chiên'], ['thịt chân giò', 'giò heo'], ['chân giò', 'giò heo'],
+  ['củ sắn dây', 'củ sắn dây'], ['bột sắn dây', 'bột sắn dây'], ['củ sắn', 'khoai mì'], ['sắn, củ', 'khoai mì'], ['lá sắn', 'lá khoai mì'], ['bột sắn', 'bột khoai mì'], ['trân châu sắn', 'trân châu'], ['xôi sắn', 'xôi khoai mì'], ['chè sắn', 'chè khoai mì'], ['sắn luộc', 'khoai mì luộc'], ['củ đậu', 'củ sắn'],
+  ['trứng vịt lộn', 'hột vịt lộn'], ['lợn', 'heo'], ['ngô bao tử', 'bắp non'], ['bỏng ngô', 'bắp rang'], ['ngô', 'bắp'], ['đậu phụ', 'đậu hũ'], ['tào phớ', 'tàu hũ nước đường'], ['đỗ tương', 'đậu nành'], ['đậu tương', 'đậu nành'], ['đỗ', 'đậu'], ['giá đậu', 'giá'], ['đậu cove', 'đậu que'], ['đậu cô ve', 'đậu que'], ['lạc', 'đậu phộng'], ['vừng', 'mè'], ['dứa', 'thơm'], ['nộm', 'gỏi'], ['dưa chuột', 'dưa leo'],
+  ['súp lơ', 'bông cải'], ['mướp đắng', 'khổ qua'], ['bí ngô', 'bí đỏ'], ['bí xanh', 'bí đao'], ['cá quả', 'cá lóc'], ['tiết', 'huyết'], ['bầu dục', 'cật'], ['dạ dày', 'bao tử'], ['ruốc', 'chà bông'], ['hồng xiêm', 'sa pô chê'], ['rau giền', 'rau dền'], ['rau rút', 'rau nhút'], ['rau mùi', 'ngò'], ['vằn thắn', 'hoành thánh'], ['chim câu', 'bồ câu'], ['cùi dừa', 'cơm dừa'], ['ngao', 'nghêu'], ['dọc mùng', 'bạc hà'], ['thìa là', 'thì là'], ['quả', 'trái'], ['bì', 'da'], ['miệng bát', 'đầy chén'], ['caramen', 'bánh flan'], ['hoa quả', 'trái cây'], ['muỗm, quéo', 'xoài quéo'], ['mộc nhĩ', 'nấm mèo'], ['chanh leo', 'chanh dây'], ['quẩy', 'giò cháo quẩy']];
+const GIU = /^(Bì bò|Bột ngô|Rau bì)/; // tên riêng, không đổi
+const hoa = s => s.charAt(0).toUpperCase() + s.slice(1);
+function nam(ten) {
+  if (GIU.test(ten)) return ten;
+  let s = ' ' + ten.normalize('NFC') + ' ';
+  const ra = [];
+  for (const [b, n] of DOI) s = s.replace(new RegExp(`(^|[\\s(,+/])(${b})(?=[\\s),+/])`, 'gi'), (_, t, x) => { ra.push(x === x.toLowerCase() ? n : hoa(n)); return `${t}\u0001${ra.length - 1}\u0002`; });
+  return hoa(s.replace(/\u0001(\d+)\u0002/g, (_, i) => ra[i]).trim().replace(/\s+/g, ' ').replace(/(\S+ \S+) \(\1\)/gi, '$1'));
+}
+const bo = s => s.replace(/\s+,/g, ',').replace(/,\s*/g, ' ').replace(/\s+/g, ' ').trim();
+const LONG = /^(nước|rượu|bia|dầu|coca|cốc tain|cô nhắc|sữa dê|mỡ heo nước)/i;
+const coMa = new Set(CHON.map(c => c[6])), coTen = new Set([...CHON.map(c => c[1].toLowerCase()), ...doc('mon_an_ngoai.txt').map(d => d[2].toLowerCase())]);
+const conNL = doc('nguyen_lieu_con_lai.txt').filter(([ma]) => !coMa.has(ma)).map(([ma, goc, kcal]) => {
+  let g = goc.normalize('NFC'), tt = '';
+  const m = g.match(/,?\s*(tươi|sống|raw|khô)\s*$/i);
+  if (m && !/^(hành|thịt trâu|mít)/i.test(g)) { tt = /khô/i.test(m[1]) ? 'khô' : 'sống'; g = g.slice(0, m.index); }
+  if (tt === 'sống' && /^(quả|dứa|dâu|dưa|chuối|hồng|mít|mơ|nho|nhót|quất|mắc|muỗm|nước|cùi)/i.test(goc)) tt = '';
+  const ten = bo(nam(g.replace(/^Quả (?!trứng)/, ''))).replace(/^Củ (cà rốt|su hào|cải)/, (_, x) => hoa(x));
+  return [hoa(ten) + (tt === 'khô' ? ' khô' : ''), Number(kcal), tt, bo(g).toLowerCase(), LONG.test(g) ? 1 : 0, ma];
+});
+const conMon = doc('mon_an_con_lai.txt').map(([ma, goc, kcal]) => [nam(goc).replace('Cơn hến', 'Cơm hến').replace('chân trâu', 'trân châu'), Number(kcal), goc.normalize('NFC').toLowerCase(), ma.replace(/^V/, 'VPF-000')]).filter(x => !coTen.has(x[0].toLowerCase()));
+
 const A = '/* TỰ SINH: bắt đầu, đừng sửa tay, chạy trich-so-lieu.js */';
 const B = '/* TỰ SINH: kết thúc */';
 const cu = fs.readFileSync(o('data.js'), 'utf8');
 const i = cu.indexOf(A), j = cu.indexOf(B);
 if (i < 0 || j < 0) throw new Error('data.js thiếu dấu mốc TỰ SINH');
-fs.writeFileSync(o('data.js'), cu.slice(0, i) + `${A}\nconst THUC_PHAM = {\n${ra.join('\n')}\n};\n// Món ăn ngoài, kcal cho 1 phần: [tên, đơn vị, kcal, tên gọi khác, mã]\nconst MON_NGOAI = [\n${ngoai.join('\n')}\n];\n` + cu.slice(j));
+fs.writeFileSync(o('data.js'), cu.slice(0, i) + `${A}\nconst THUC_PHAM = {\n${ra.join('\n')}\n};\n// Món ăn ngoài, kcal cho 1 phần: [tên, đơn vị, kcal, tên gọi khác, mã]\nconst MON_NGOAI = [\n${ngoai.join('\n')}\n];\n// Nguyên liệu còn lại của bảng Viện Dinh dưỡng: [tên, kcal/100g, trạng thái, tên gốc, là đồ lỏng, mã]\nconst KHO_NL = [\n${conNL.map(x => '  ' + JSON.stringify(x)).join(',\n')}\n];\n// Món ăn còn lại: [tên, kcal 1 phần, tên gốc, mã]\nconst KHO_MON = [\n${conMon.map(x => '  ' + JSON.stringify(x)).join(',\n')}\n];\n` + cu.slice(j));
 
-console.log(`Đã ghi ${ngoai.length} món ăn ngoài`);
+console.log(`Đã ghi ${ngoai.length} món ăn ngoài, ${conNL.length} nguyên liệu và ${conMon.length} món của phần còn lại`);
 console.log(`Đã ghi ${ra.length} thực phẩm vào data.js`);
 console.log(`\nkcal lệch hơn 15% so với 4×đạm + 9×béo + 4×bột đường: ${lech15.length}\n  ` + lech15.join('\n  '));
 console.log(`\nLệch hơn 20% giữa 2 nguồn: ${lech20.length}\n  ` + lech20.join('\n  '));

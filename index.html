@@ -161,7 +161,7 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
   <p class="loi" id="lai2" role="alert"></p>
   <button class="nut cam to1" id="phantich" hidden>Phân tích calo</button>
   <div id="dachon" hidden><b>Món đã ăn</b><ul class="kqai" id="dsai"></ul><p class="hd" style="padding:8px 0 12px"><b>Tổng</b><b id="tongai"></b></p><p class="loi" id="lluu" role="alert"></p><button class="nut cam to1" id="luuai">Lưu vào lịch</button></div>
-  <p class="ghi" id="ghiai"></p><button type="button" class="nut mo0" id="gokey" hidden>Gỡ key Gemini khỏi máy này</button></div>
+  <p class="ghi" id="ghiai"></p><button type="button" class="nut" id="linkkey" style="background:#F1EBFB" hidden>Copy link cài sẵn cho máy khác</button><button type="button" class="nut mo0" id="gokey" hidden>Gỡ key Gemini khỏi máy này</button></div>
 </dialog>
 
 <dialog id="dmt" style="--m:var(--xanh)" aria-labelledby="tmt"><header><h3 id="tmt">Mục tiêu calo của mình</h3><button class="dong" data-dong aria-label="Đóng">×</button></header><div class="than"><form id="finfo" class="gd" novalidate>
@@ -332,6 +332,11 @@ $('themngay').onclick = () => moThem(ngayXem);
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite', KHOA_KEY = 'angi-key-gemini';
 let anh = [], ketQua = [], anhNho = null, huy = null, sample = null, ai = null, coAnh = false, dangCho = !!window.claude;
 const docKey = () => { try { return localStorage.getItem(KHOA_KEY) || ''; } catch (e) { return ''; } };
+// Link cài sẵn: ...#key=XXX. Phần sau dấu # không gửi lên máy chủ; lưu xong thì xóa khỏi thanh địa chỉ.
+if (!window.claude && location.hash.startsWith('#key=')) {
+  const k = location.hash.slice(5); history.replaceState(null, '', location.pathname + location.search);
+  if (/^[\w.-]{20,200}$/.test(k)) try { localStorage.setItem(KHOA_KEY, k); bao('Đã bật chụp hình tính calo'); } catch (e) { bao('Máy này không lưu được key'); }
+}
 const batGemini = () => { ai = docKey() ? 'gemini' : null; coAnh = !!ai; };
 (async () => {
   if (!window.claude) batGemini();
@@ -358,6 +363,10 @@ $('fkey').onsubmit = async e => {
   } catch (x) { $('lkey').textContent = 'Không nối được tới Google hoặc máy không lưu được key. Thử lại nha.'; } finally { nut.disabled = false; nut.textContent = 'Lưu key'; }
 };
 const goKey = () => { try { localStorage.removeItem(KHOA_KEY); } catch (e) {} if (ai === 'gemini') { batGemini(); anh = []; veAnh(); } };
+$('linkkey').onclick = async () => {
+  const link = location.origin + location.pathname + '#key=' + docKey();
+  try { await navigator.clipboard.writeText(link); bao('Đã copy, chỉ gửi cho người yêu nha'); } catch (e) { $('lai2').textContent = 'Máy không cho copy tự động, thử mở bằng Safari hoặc Chrome nha'; }
+};
 $('gokey').onclick = () => { goKey(); bao('Đã gỡ key khỏi máy này'); };
 async function hoiAi(chu, hinh, signal) {
   const bang = Object.values(THUC_PHAM).map(t => `${t.ten} (${t.trangThai}): ${t.kcal}`).join('; '), ngoai = MON_NGOAI.map(([ten, dv, kcal]) => `${ten} (1 ${dv}): ${kcal}`).join('; ');
@@ -369,7 +378,7 @@ Chỉ trả JSON: {"mon":[{"ten":"tên món tiếng Việt ngắn gọn","gram":
   return ai === 'gemini' ? goiGemini(lenh, hinh, signal) : sample.json(lenh, { ...(hinh.length ? { images: hinh.map(a => a.blob) } : {}), signal, cache: false });
 }
 function veQuyen() {
-  $('chup').hidden = !(coAnh || (dangCho && window.claude)); $('batkey').hidden = !!window.claude || coAnh; $('gokey').hidden = ai !== 'gemini';
+  $('chup').hidden = !(coAnh || (dangCho && window.claude)); $('batkey').hidden = !!window.claude || coAnh; $('gokey').hidden = $('linkkey').hidden = ai !== 'gemini';
   $('phantich').hidden = !(ai && (anh.length || $('mota2').value.trim()));
   $('ghiai').textContent = ai === 'claude' ? 'Bấm Phân tích calo thì hình và chữ được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.'
     : ai === 'gemini' ? 'Bấm Phân tích calo thì hình và chữ được gửi cho Google Gemini để ước lượng. Google có thể dùng dữ liệu này để cải thiện dịch vụ, nên đừng chụp dính mặt người hay giấy tờ. Nhật ký chỉ lưu trên máy này.' : 'Nhật ký chỉ lưu trên máy này.';

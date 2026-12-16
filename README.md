@@ -17,6 +17,7 @@ Web app chọn món và ghi nhật ký calo, dùng trên điện thoại. HTML, 
 
 - Mở trên claude.ai: dùng Claude.
 - Mở ở nơi khác (GitHub Pages): bấm nút +, chọn "Bật chụp hình tính calo", dán key Gemini. Key chỉ lưu trong trình duyệt của máy đó. **Không đưa key vào repo.**
+- Máy khác: bấm "Copy link cài sẵn cho máy khác" rồi gửi riêng link đó. Link chứa key nên không đăng công khai.
 - Đổi model: hằng số `GEMINI` trong `index.html`.
 
 Lượng dầu, gram từng món và khẩu phần là ước lượng.

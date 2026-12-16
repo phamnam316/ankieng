@@ -197,10 +197,6 @@ const i = cu.indexOf(A), j = cu.indexOf(B);
 if (i < 0 || j < 0) throw new Error('data.js thiếu dấu mốc TỰ SINH');
 fs.writeFileSync(o('data.js'), cu.slice(0, i) + `${A}\nconst THUC_PHAM = {\n${ra.join('\n')}\n};\n// Món ăn ngoài, kcal cho 1 phần: [tên, đơn vị, kcal, tên gọi khác, mã]\nconst MON_NGOAI = [\n${ngoai.join('\n')}\n];\n` + cu.slice(j));
 
-// Bảng rút gọn cho máy chủ PHP dùng khi hỏi AI
-const bangAi = CHON.map(([, ten, , trangThai, , ng, ma]) => `${ten} (${trangThai}): ${(ng === 'V' ? VDD : USDA).get(ma).s[0]}`);
-fs.writeFileSync(o('may-chu/angi/bang-calo.txt'), `kcal trong 100g: ${bangAi.join('; ')}\nkcal của 1 phần ăn ngoài: ${doc('mon_an_ngoai.txt').map(([, kcal, ten, dv]) => `${ten} (1 ${dv}): ${kcal}`).join('; ')}\n`);
-
 console.log(`Đã ghi ${ngoai.length} món ăn ngoài`);
 console.log(`Đã ghi ${ra.length} thực phẩm vào data.js`);
 console.log(`\nkcal lệch hơn 15% so với 4×đạm + 9×béo + 4×bột đường: ${lech15.length}\n  ` + lech15.join('\n  '));

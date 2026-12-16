@@ -6,12 +6,12 @@
 <meta name="claude:search" content="Ứng dụng chọn món và nhật ký calo tiếng Việt cho điện thoại. Quay ngẫu nhiên 1 món hoặc combo 3 món theo mức calo, tìm món theo nguyên liệu, chụp hình hoặc gõ bữa ăn để ước lượng calo, xem lịch và biểu đồ tuần. Giao diện pastel loang màu với nhân vật đồ ăn mặt cười. Calorie tracker, food diary, recipe picker.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F1FF">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#2A2532;--nhat:#6C6477;--vien:#2a253214;--cam:radial-gradient(120% 160% at 50% 50%,#FFB15C,#FFCB94 60%,#FFE0BF);--xanh:radial-gradient(110% 120% at 70% 100%,#8FDDFF,#C9EFFF 55%,#E6F8FF);--dao:radial-gradient(110% 120% at 80% 90%,#FFBFA8,#FFD8C9 55%,#FFEDE4);--nang:radial-gradient(90% 110% at 60% 40%,#FFE2B0,#FFF0D6 60%,#FFF8EC);--tim:radial-gradient(90% 110% at 50% 60%,#DCCBFF,#EBDFFF 60%,#F7F1FF);--la:radial-gradient(90% 110% at 50% 70%,#B5F0C6,#D6F7DF 60%,#EFFCF2)}
 *{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
-body{font:400 16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{font:400 16px/1.5 Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 45% at 100% 5%,#CFF3FF,#0000),radial-gradient(60% 40% at 0 12%,#EEDDFF,#0000),radial-gradient(70% 40% at 0 60%,#FFF9D9,#0000),radial-gradient(80% 40% at 100% 85%,#FFE9D6,#0000),#FEFCFF}
 h1,h2,h3,b,strong{font-weight:600}h1{font-size:30px;line-height:1.15;letter-spacing:-.6px}h2{font-size:19px;line-height:1.3}h3{font-size:23px;line-height:1.2;letter-spacing:-.3px}
 button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px}button:disabled{cursor:default}
@@ -60,7 +60,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 .lich span::before{content:attr(data-d);display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#fffdfb}
 .lich .trong span{background:none}.lich .trong span::before{background:none}.lich [aria-pressed=true] span::before{background:var(--ink);color:#fff}.lich .nay{font-weight:600}.lich :disabled{opacity:.35}
 .mt{width:44px;border-radius:50%;background:#fff;font-size:20px;line-height:1}
-#bieudo{display:block;width:100%;margin-top:8px}#bieudo text{font:400 12.5px 'Be Vietnam Pro',sans-serif;fill:#6C6477}
+#bieudo{display:block;width:100%;margin-top:8px}#bieudo text{font:400 12.5px Montserrat,sans-serif;fill:#6C6477}
 /* Thanh dưới */
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:0 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
 nav div{pointer-events:auto;max-width:430px;margin:auto;display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;background:#fff;border-radius:30px;padding:6px;box-shadow:0 10px 34px #5b3fa626}
@@ -140,9 +140,9 @@ dialog header{background:var(--m);padding:22px 66px 18px 22px;position:relative}
 
 <nav aria-label="Các mục"><div id="nav">
  <button data-t="nay"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Hôm nay<i id="dem" hidden></i></button>
- <button data-t="quay"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 8 0 0 1-18 0zM9 8q-1.5-2 0-4M14 8q-1.5-2 0-4"/></svg>Quay món</button>
+ <button data-t="quay"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 8 0 0 1-18 0zM9 8q-1.5-2 0-4M14 8q-1.5-2 0-4"/></svg>Quay</button>
  <button class="cong" data-mo="them" aria-label="Ghi bữa ăn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
- <button data-t="tim"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Tìm món</button>
+ <button data-t="tim"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Tìm</button>
  <button data-t="lich"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Lịch</button>
 </div></nav>
 
@@ -288,7 +288,7 @@ const dsCua = k => (k === 'bua' ? luu.bua : anNgay(luu, k === 'hom' ? luu.ngay :
 const veDs = (id, k, trong) => { const d = dsCua(k); $(id).innerHTML = d.length ? `<ul class="ds">${d.map((m, i) => hang(m, i, k)).join('')}</ul>` : `<p class="chu" style="margin-top:4px">${trong}</p>`; };
 function veNay() {
   const g = luu.bua.reduce((t, m) => t + (m.gram || 0), 0), an = tongKcal(luu.daAn), r = luu.info && mucTieuNgay(luu.info);
-  veDs('bua', 'bua', 'Chưa chọn món nào. Qua Quay món hoặc Tìm món để chọn nha.');
+  veDs('bua', 'bua', 'Chưa chọn món nào. Qua mục Quay hoặc Tìm để chọn nha.');
   if (luu.bua.length) $('bua').innerHTML += `<p class="hd" style="padding:8px 0"><b>Tổng ${so(g)}g</b><b>${so(tongKcal(luu.bua))} kcal</b></p>${g < 400 ? '<p class="goi">Thêm rau hoặc canh cho no nha 🥬</p>' : ''}`;
   $('an').hidden = $('dem').hidden = !luu.bua.length; $('dem').textContent = luu.bua.length;
   veDs('hom', 'hom', 'Chưa ghi món nào.');

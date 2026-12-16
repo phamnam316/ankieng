@@ -9,6 +9,7 @@ const MODEL      = 'gemini-3.5-flash-lite';            // đổi ở đây nếu
 const TOI_DA_IP  = 40;    // lượt mỗi ngày cho 1 địa chỉ mạng
 const TOI_DA_CHUNG = 300; // lượt mỗi ngày cho tất cả
 const ANH_TOI_DA = 2000000; // byte mỗi ảnh
+const KHOA_DEM   = '<?php exit; ?>'; // đầu file đếm lượt, để mở trên web không thấy gì
 
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
@@ -47,16 +48,16 @@ if ($chu === '' && !$phan) tra(400, ['loi' => 'du_lieu_sai']);
 
 // ----- Giới hạn lượt mỗi ngày -----
 function demLuot(): bool {
-    $f = @fopen(__DIR__ . '/du-lieu/dem.json', 'c+');
+    $f = @fopen(__DIR__ . '/du-lieu/dem.php', 'c+');
     if (!$f || !flock($f, LOCK_EX)) return false;
     $hom = gmdate('Y-m-d');
-    $d = json_decode((string) stream_get_contents($f), true);
+    $d = json_decode(substr((string) stream_get_contents($f), strlen(KHOA_DEM)), true);
     if (!is_array($d) || ($d['ngay'] ?? '') !== $hom) $d = ['ngay' => $hom, 'muoi' => bin2hex(random_bytes(8)), 'tong' => 0, 'ip' => []];
     $ip = substr(hash('sha256', $d['muoi'] . ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 16);
     $duoc = $d['tong'] < TOI_DA_CHUNG && ($d['ip'][$ip] ?? 0) < TOI_DA_IP;
     if ($duoc) {
         $d['tong']++; $d['ip'][$ip] = ($d['ip'][$ip] ?? 0) + 1;
-        ftruncate($f, 0); rewind($f); fwrite($f, (string) json_encode($d)); fflush($f);
+        ftruncate($f, 0); rewind($f); fwrite($f, KHOA_DEM . json_encode($d)); fflush($f);
     }
     flock($f, LOCK_UN); fclose($f);
     return $duoc;

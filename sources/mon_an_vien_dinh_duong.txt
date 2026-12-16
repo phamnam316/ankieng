@@ -1,0 +1,101 @@
+VPF-000086|Rau muống luộc|78
+VPF-000084|Rau bắp cải luộc|58
+VPF-000063|Bí đỏ luộc|19
+VPF-000089|Su hào, cà rốt luộc|112
+VPF-000085|Rau giền luộc|74
+VPF-000077|Giá đỗ luộc|65
+VPF-000072|Đậu phụ luộc|190
+VPF-000179|Rau muống xào|177
+VPF-000178|Rau khoai lang xào tỏi|114
+VPF-000172|Rau bí xào tỏi|95
+VPF-000175|Rau cải ngọt xào|62
+VPF-000174|Rau cải chíp xào nấm|216
+VPF-000173|Rau cải bắp xào|72
+VPF-000155|Bí đỏ xào|66
+VPF-000180|Su hào xào|78
+VPF-000156|Bí xanh xào|55
+VPF-000125|Đậu phụ sốt cà chua|320
+VPF-000048|Đậu phụ kho nấm|194
+VPF-000211|Nộm rau muống|230
+VPF-000213|Salad rau củ|181
+VPF-000097|Thịt lợn thăn luộc|49
+VPF-000096|Thịt lợn nạc vai luộc|92
+VPF-000095|Thịt lợn ba chỉ luộc|117
+VPF-000094|Thịt gà luộc|577
+VPF-000092|Thịt bò bắp luộc|59
+VPF-000098|Thịt vịt luộc|1500
+VPF-000093|Thịt chân giò luộc|216
+VPF-000193|Thịt gà xào sả|241
+VPF-000185|Thịt bò xào hành tây, cà chua|281
+VPF-000189|Thịt bò xào nấm|182
+VPF-000188|Thịt bò xào măng|158
+VPF-000190|Thịt bò xào su su|203
+VPF-000187|Thịt bò xào lúc lắc|469
+VPF-000181|Sườn xào chua ngọt|289
+VPF-000169|Mướp đắng xào trứng|140
+VPF-000161|Gan xào giá|370
+VPF-000378|Trứng gà ta rán|81
+VPF-000375|Trứng gà công nghiệp luộc|67
+VPF-000146|Trứng đúc thịt rán|282
+SFF-112026|Set cánh, đùi gà chiên mắm|694.4
+VPF-000057|Thịt lợn ba chỉ kho trứng cút|473
+VPF-000056|Thịt lợn ba chỉ kho tàu|260
+VPF-000059|Thịt lợn thăn rim|139
+VPF-000049|Đậu phụ kho thịt|452
+VPF-000053|Thịt bò kho|421
+VPF-000075|Gà xé phay|496
+VPF-000376|Trứng gà ngải cứu|96
+VPF-000150|Thịt lợn ba chỉ rang cháy cạnh|798
+VPF-000100|Tôm biển hấp|189
+VPF-000080|Mực hấp|95
+VPF-000151|Tôm biển rang|247
+VPF-000144|Tôm sốt cà chua|105
+VPF-000167|Mực xào dứa|203
+VPF-000168|Mực xào thập cẩm|154
+VPF-000114|Cá rô phi rán|622
+VPF-000116|Cá thu rán|338
+VPF-000117|Cá thu rán sốt cà chua|511
+VPF-000112|Cá nục rán|156
+VPF-000044|Cá quả (Cá lóc) kho|54
+VPF-000043|Cá Nục kho|565
+VPF-000045|Cá thu kho|116
+VPF-000042|Cá Ngừ kho dứa|159
+SFF-213071|Ngao trắng hấp|226.2
+VPF-000021|Canh cá lóc (Các quả) nấu chua|294
+VPF-000019|Canh bí đao nấu sườn lợn|168
+VPF-000018|Canh bầu nấu tôm|88
+VPF-000020|Canh bí đỏ thịt nạt|176
+VPF-000025|Canh cải xanh thịt nạc|48
+VPF-000027|Canh đậu, thịt, cà chua|228
+VPF-000031|Canh khổ qua (mướp đắng) nhồi thịt|127
+VPF-000033|Canh rau ngót nấu thịt|114
+VPF-000035|Canh rau cua|60
+VPF-000026|Canh chân giò nấu măng|370
+VPF-000017|Cá chép nấu dưa|1525
+VPF-000029|Canh đu đủ xanh, thịt nạc|155
+VPF-000023|Canh cá rô đồng nấu rau cải|117
+VPF-000032|Canh mướp lạc|141
+VPF-000024|Canh cà tím nấu bung|408
+HAN-113047|Phở bò tái|441.7
+HAN-111022|Phở gà|445.3
+HAN-111011|Phở bò xào|576.3
+VPF-000219|Bún bò giò heo (Huế)|524
+HAN-112017|Bún bò Nam Bộ|457.7
+HAN-121048|Bún riêu|334.5
+HAN-121047|Bún cá|370.5
+VPF-000257|Miến gà|300
+VPF-000268|Mỳ xào thập cẩm|339
+VPF-000264|Mỳ thịt bò|422
+VPF-000261|Mỳ Quảng|453
+SFF-112020|Hủ tiếu Nam Vang|537.1
+VPF-000276|Phở cuốn|47
+HAN-113009|Bánh cuốn nhân thịt|476.8
+HAN-111027|Bánh bột lọc|449.3
+SFF-112004|Cơm rang thập cẩm|1088.2
+HAN-122065|Bánh mỳ giò chả|337.1
+HAN-113008|Cháo gà|587.4
+VPF-000248|Cháo thịt băm|272
+HAN-112050|Cháo sườn|332.9
+HAN-121038|Xôi đỗ xanh|603.4
+HAP-223033|Xôi lạc|733.1
+HAN-121025|Khoai lang luộc|393.3

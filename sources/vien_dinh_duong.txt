@@ -1,0 +1,156 @@
+7085|Thịt lợn, nạc thăn, tươi|Pork, lean meat, tenderloin, raw|118|23|2.9|0.04
+7083|Thịt lợn, nạc vai, tươi|Pork, lean meat, shoulder, raw|149|20.83|7.29|
+7018|Thịt lợn, nửa nạc, nửa mỡ, tươi|Pork, lean and fat meat, raw|260|16.5|21.5|
+7053|Sườn lợn, tươi|Pork, ribs, raw|187|17.9|12.8|
+7003|Thịt bò, loại I, tươi|Beef, meat, grade I, raw|118|21|3.8|
+7094|Thịt bò, bắp, sống||122|21.75|3.85|
+7089|Thịt gà công nghiệp, lườn, raw|Chicken, breast, raw|134|22.86|4.68|
+7088|Thịt gà công nghiệp, đùi, tươi|Chicken, thighs, raw|137|18|6.8|0.89
+7013|Thịt gà ta, tươi|Chicken, average meat, raw|199|20.3|13.1|
+7087|Thịt gà công nghiệp, cánh, tươi|Chicken, wing, raw|188|19.09|12.43|
+7028|Thịt vịt, tươi|Duck, average meat, raw|267|17.8|21.8|
+7048|Mề gà, tươi|Chicken, gizzard, raw|99|21.3|1.3|0.6
+7041|Gan lợn, tươi|Pork, liver, raw|116|18.8|3.6|2
+7069|Giò lụa, chín|Pork, minced lean meat and spices, steamed|205|16.9|15|1.8
+9012|Trứng gà công nghiệp||132|12.79|8.17|1.89
+9007|Trứng chim cút|Quail egg|157|12.78|10.47|2.89
+8011|Cá hồi, tươi|Fish, salmon, raw|136|22|5.3|
+8024|Cá rô phi, tươi|Fish, tilapia, raw|100|19.7|2.3|
+8022|Cá quả, tươi|Fish, snakehead fish, raw|97|18.2|2.7|
+8062|Cá điêu hồng|Red tilapia|111|17.1|3.3|3.11
+8026|Cá thu, tươi|Fish, mackerel, kingfish, raw|166|18.2|10.3|
+8092|Cá basa, tươi||119|15.2|5.94|
+8020|Cá nục, tươi|Fish, anchovy, raw|111|20.2|3.3|
+8019|Cá ngừ, tươi|Fish, tuna, raw|87|21|0.3|
+8051|Tôm biển, tươi|Shrimp, sea water, raw|82|17.6|0.9|0.9
+8040|Mực, tươi|Squid, fresh, raw|73|16.3|0.9|
+8066|Ngao biển trắng|Sea water clams|42|5.37|0.44|4.03
+8037|Hến, tươi|Clam, raw|45|4.5|0.7|5.1
+8034|Cua đồng, tươi|Crab, fresh water, raw|87|12.3|3.3|2
+8003|Cá chép, tươi|Fish, carp, raw|96|16|3.6|
+8029|Cá trắm cỏ, tươi|Fish, grass carp, raw|91|17|2.6|
+8053|Tôm biển, khô|Shrimp, sea water, dried|347|75.6|3.8|2.5
+3025|Đậu phụ, sống|Tofu, raw|97|10.9|5.4|1.1
+3017|Lạc hạt, khô|Peanut, dried|583|27.5|44.5|18
+3020011|Vừng rang|Sesame seed (stirred)|607|20.94|48.33|21.98
+4083|Rau muống,  tươi|Water spinach, raw|28|3.2|0.24|3.26
+4010|Cải bắp trắng, tươi|Cabbage, common, raw|36|1.8|0.09|6.91
+4100|Súp lơ xanh, tươi|Broccoli, raw|39|2.95|0.3|6.08
+4099|Súp lơ trắng, tươi|Cauliflower, raw|34|2.5|0.15|5.65
+4098|Quả su su, tươi|Chayote, raw|23|0.8|0.1|4.6
+4007|Củ cà rốt, tươi|Carrots, all variety, raw|44|1.5|0.17|9.03
+4108|Rau cải ngọt, tươi|Elongated mustard, raw|17|1.4|0.1|2.62
+4015|Cải thìa (cải trắng), tươi|Chinese cabbage, raw|24|1.4|0.14|4.26
+4127|Nấm hương, tươi|Mushroom, shiitake, raw|51|5.5|0.5|6.1
+4005|Quả cà chua, tươi|Tomato, raw|24|0.6|0.23|4.77
+4036|Giá đậu xanh, tươi|Mungobean sprouts, raw|52|5.5|0.13|7.17
+4054|Mướp, tươi|Gourd, sponge gourd, raw|18|0.9|0.14|3.36
+4129|Nấm rơm, tươi|Straw mushroom, raw|61|3.6|3.2|4.5
+4003|Quả bí ngô, tươi|Pumpkin squash, raw|29|0.3|0.07|6.83
+4009|Quả cà tím, tươi|Aubergine, raw|28|1||6
+4027|Dưa chuột, tươi|Cucumber, raw|18|0.8|0.09|3.61
+4128|Nấm mỡ (Nấm tây), tươi|Common mushroom, table mushroom, raw|37|4|0.3|4.5
+4090|Rau sà lách, tươi|Lettuce, garden asparagus, raw|18|1.5|0.27|2.43
+4039|Hành tây, tươi|Onion, common, garden, raw|45|1.8|0.11|9.29
+4096|Củ su hào, tươi|Kohlrabi, turnip cabbage, raw|44|2.8|0.07|7.93
+4052|Măng tây, tươi|Asparagus, white, raw|24|2.2|0.14|3.36
+4055|Mướp đắng, tươi|Balsam-pear,  Bitter gourd, raw|20|0.9||4.1
+4133|Nấm kim châm|Mushroom, small and tall, raw|44|2.66|0.29|7.81
+4002|Quả bí đao (bí xanh), tươi|Asgourd, winter melon, raw|16|0.6||3.4
+4086|Rau ngót, tươi|Sauropus, sp. Leaves, raw|45|5.3||5.9
+4080|Rau mồng tơi, tươi|Malabar, Ceylon spinach, raw|24|2||3.9
+4016|Cải xanh, tươi|Mustard greens,   raw|23|1.7|0.14|3.76
+4109|Rau cải thảo, tươi|Chinese cabbage, raw|14|0.9||2.57
+4001|Quả bầu, tươi|Calabash, Bottle gourd, raw|18|0.6|0.02|3.88
+4050|Măng chua, măng tre|Bamboo shoot, fermented, raw|28|1.4||5.5
+4116|Dưa cải bẹ|Mustard green, pickled with salt|25|1.8||4.5
+4026|Dọc mùng, tươi|Indian taro, stem, raw|13|0.4||2.8
+4125|Mộc nhĩ, khô|Jew's ear, Wood-ear, Tender variety, dried|332|10.6|0.2|72
+5015|Dứa tây, tươi|Pineapple, raw|40|0.5|0.07|9.23
+4063|Ớt xanh to, tươi|Peppers, green, raw|31|1.3|0.13|6.07
+4061|Ớt đỏ to, tươi|Peppers, red, raw|31|0.99|0.3|6.04
+4037|Hành củ, tươi|Onion, bulb, raw|29|1.3|0.28|5.22
+4038|Hành lá (hành hoa), tươi|Onion, leave, raw|26|1.3||5.2
+4103|Tỏi ta, tươi|Garlic bulbs, raw|126|6|0.35|24.65
+13003|Gừng tươi|Ginger root fresh|41|0.4|0.51|8.59
+4094|Rau thơm, tươi|Mint leaves, raw|30|2||5.4
+13015|Nước mắm loại I|Fish sauce liquid, grade I|28|7.1||
+13022|Xì dầu|Soybean sauce|55|6.3|0.04|7.46
+12014|Đường kính|Granulated sugar|397|||99.3
+5003|Chanh, tươi|Lemon, raw|29|0.9|0.14|5.96
+6010|Dầu đậu tương|Oil, soybean, salad or cooking|900||100|
+1004|Gạo, trắng, tẻ, xát máy, sống|Rice, white, polished, raw|346|7.9|1|76.3
+1020|Bún, tươi|Rice vermicelli, soft noodles, fresh|116|1.7|0.9|25.3
+1013|Bánh phở|Rice noodles, raw|146|3.2|0.9|31.2
+1022|Mỳ sợi, khô|Wheat noodle, dried|350|11|0.9|74.5
+2015|Miến dong, khô|Vermicelli from arrow root, raw|338|0.6|0.1|83.7
+1041|Bánh đa (đỏ, trắng)|Vietnamese style rice noodles (flat), raw|347|5.28||81.41
+1045|Sợi mỳ Quảng|Quang noodles|351.8|5.32|0.27|82.23
+1012|Bánh mỳ |Bread, French style|250|7.9|0.8|52.8
+1017|Bột gạo, gạo tẻ|Rice flour, white|360|6.6|0.4|82.6
+13046|Bột năng|Tapioca Starch/Tapioca Flour|343|0.7||85.1
+1010|Bánh đa nem|Vietnamese rice paper, raw|335|4|0.2|79.4
+2008|Khoai lang, tươi|Sweet potato, raw|124|0.8|0.2|29.8
+2014|Khoai tây, tươi|Potato, white, raw|96|2|0.07|21.93
+2010|Khoai môn, tươi|Taro, Indian taro, raw|113|1.5|0.2|26.4
+4072|Rau giền cơm, tươi|Amaranth, spineless, raw|27|3.4|0.31|2.69
+4076|Rau khoai lang, tươi|Sweet potato leaves, raw|28|2.6|0.21|3.99
+4066|Rau bí, tươi|Pumpkin leaves, raw|26|2.7|0.28|3.12
+4053|Măng tre, tươi|Bamboo shoots, raw|31|1.7|0.21|5.59
+4057|Ngải cứu, tươi|Mugwort, wormwood, raw|33|3.8||4.4
+7032|Chân giò lợn, tươi|Pork, leg , raw|230|15.7|18.6|
+4033|Đu đủ xanh, tươi|Papaya, unripe, raw|30|0.8||6.6
+8023|Cá rô đồng, tươi|Fish, climbing perch, raw|126|19.1|5.5|
+4088|Rau răm, tươi|Vietnamese mint, hot mint, raw|45|4.7||6.6
+1002|Gạo, trắng, nếp thường, sống|Rice, white, glutinous, raw|350|8.4|1.6|75.4
+3010|Đậu xanh (đậu tắt), hạt, khô|Mungo bean|346|23.4|2.4|57.8
+14006|Nước dừa non tươi|Water from immature coconut|21|0.4|0.1|4.7
+10035|Sữa chua, đặc, có đường|Yougurt, thick, with sugar, whole, white|65|3.3|3.7|4.66
+10036|Sữa chua, đặc, không đường|Yogurt, thick, without sugar, whole, white|61|3.3|3.7|3.6
+10031|Sữa chua, nước/uống, có đường|Yougurt, drink/liquid, with sugar, whole, white|62|3.47|3.25|4.66
+10001|Sữa bò tươi|Milk cow, fresh (Fluid)|74|3.9|4.4|4.8
+10015|Sữa, bò, tiệt trùng, có đường, toàn phần, trắng |Milk, cow, steralized, with sugar, whole, white|85|3.9|4.4|7.34
+10048|Sữa hộp Milo|Chocolate drink packaged |55|0.92|0.55|11.54
+12073|Kem ngô||199|3.2|8.4|27.6
+12077|Kem que Merino Cacao - Sô cô la||227|3.8|11|28.2
+12078|Kem đậu xanh||227|3.8|11|28.2
+15040|Caramen|Caramel cake|109|5.2|4.1|12.81
+15045|Chè bưởi|Sweets gruel with pomelo flavor|73|0.8|0.41|16.64
+15046|Chè chuối|Sweets gruel with banana|82|1.37|0.87|17.08
+15048|Chè đỗ đen|Sweets gruel with black bean|79|1.21|0.26|18.02
+15049|Chè đỗ đỏ|Sweets gruel with red bean|77|1.85|0.39|16.51
+15050|Chè đỗ xanh|Sweets gruel with mungbean|79|1.35|0.39|17.54
+15051|Chè hạt sen|Sweets gruel with lotus seed|75|1.25|0.13|17.12
+15055|Chè Thái|Sweets gruel, Thailand style|82|0.72|0.51|18.53
+5001|Bưởi, tươi|Pomelo, Pummelo; Shaddock, raw|33|0.2||8
+5002|Cam, tươi|Orange, raw|43|0.9|0.06|9.74
+5004|Chôm chôm, tươi|Rambutan, raw|77|1.5||17.7
+5006|Chuối tây, tươi|Banana, raw|66|0.9|0.3|15
+5007|Chuối tiêu, tươi|Banana, dwarf, raw|100|1.5|0.2|23
+5009|Dâu tây, tươi|Strawberry, raw|59|1.8|0.4|12.1
+5011|Dưa hấu, tươi|Watermelon, raw|18|1.2|0.2|2.8
+5016|Đào, tươi|Peach, raw|37|0.9|0.2|7.8
+5017|Đu đủ chín, tươi|Papaya ripe, raw|38|1|0.11|8.19
+5018|Gioi, tươi|Ohia; Malaya roseapple, raw|27|0.4||6.4
+5020|Hồng đỏ, tươi|Persimmon kaki soft type, ripe, raw|38|0.7|0.1|8.6
+5022|Hồng xiêm, tươi|Sapodilla, sapota ponderosa, raw|58|0.5|0.7|12.5
+5023|Lê, tươi|Pear, raw|48|0.7|0.2|10.8
+5024|Lựu, tươi|Pome granate, raw|79|0.6|0.15|18.85
+5025|Mãng cầu xiêm, tươi|Soursop, raw|58|1.8||12.6
+5027|Mận tím, tươi|Japanese plum, raw|23|0.6|0.2|4.6
+5028|Mít dai, tươi|Jackfruit, mature, raw|54|0.6|0.19|12.41
+5034|Na, tươi|Sugar apple, sweetsop, raw|69|1.6|0.2|15.1
+5035|Nhãn, tươi |Longan, raw|52|0.9||12
+5037|Nho ngọt, tươi|Grape, European, sweet, raw|71|0.4|0.11|16.99
+5040|Ổi, quả chín, tươi|Guava, common, raw|61|0.6|0.76|12.94
+5042|Quả bơ vỏ xanh, tươi|Avocado, Alligator Pear, raaw|103|1.9|9.4|2.8
+5044|Quả thanh long, tươi|Dragon's eyes fruit, raw|47|1.3||10.5
+5047|Quít, tươi|Tangerine; Orange; Mandarin, raw|40|0.8||9.2
+5048|Sầu riêng, tươi|Durian, raw|138|2.5|1.6|28.3
+5051|Táo tây, tươi|Apple, common, raw|50|0.5|0.09|11.71
+5052|Vải, tươi   |Litchi; lychee, raw|49|0.7|0.35|10.75
+5054|Vú sữa, tươi|Starapple, cainito, raw|51|1||11.7
+5055|Xoài chín, tươi|Mango, common, ripe, raw|69|0.6|0.3|15.9
+5056|Quả kiwi, tươi|Kiwifruit, Chinese gooseberry, raw|68|1.14|0.52|14.66
+5060|Dưa lưới|Cantaloupe|38|0.84|0.19|8.16
+5061|Măng cụt|Mangosteen|65|0.6|0.6|14.4

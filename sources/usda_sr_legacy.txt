@@ -1,0 +1,79 @@
+169757|Rice, white, long-grain, regular, unenriched, cooked without salt|130|2.69|0.28|28.17
+170496|Seaweed, wakame, raw|45|3.03|0.64|9.14
+172883|Soup, stock, beef, home-prepared|13|1.97|0.09|1.2
+172884|Soup, stock, chicken, home-prepared|36|2.52|1.2|3.53
+172885|Soup, stock, fish, home-prepared|16|2.26|0.81|0
+168249|Pork, fresh, loin, tenderloin, separable lean only, raw|109|20.95|2.17|0
+167845|Pork, fresh, shoulder, whole, separable lean only, raw|148|19.55|7.14|0
+167853|Pork, fresh, spareribs, separable lean and fat, raw|277|15.47|23.4|0
+173998|Beef, round, eye of round roast, boneless, separable lean only, trimmed to 0" fat, all grades, raw|121|23.37|3.04|0
+169441|Beef, shank crosscuts, separable lean only, trimmed to 1/4" fat, choice, raw|128|21.75|3.85|0
+171077|Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw|120|22.5|2.62|0
+173627|Chicken, broilers or fryers, dark meat, thigh, meat only, raw|121|19.66|4.12|0
+172390|Chicken, broilers or fryers, wing, meat and skin, raw|191|17.52|12.85|0
+172394|Chicken, roasting, meat and skin and giblets and neck, raw|213|17.09|15.46|0.09
+172410|Duck, domesticated, meat only, raw|135|18.28|5.95|0.94
+172408|Duck, domesticated, meat and skin, raw|404|11.49|39.34|0
+171456|Chicken, gizzard, all classes, raw|94|17.66|2.06|0
+167862|Pork, fresh, variety meats and by-products, liver, raw|134|21.39|3.65|2.47
+171287|Egg, whole, raw, fresh|143|12.56|9.51|0.72
+172191|Egg, quail, whole, fresh, raw|158|13.05|11.09|0.41
+173686|Fish, salmon, Atlantic, wild, raw|142|19.84|6.34|0
+175176|Fish, tilapia, raw|96|20.08|1.7|0
+173673|Fish, mackerel, spanish, raw|139|19.29|6.3|0
+175165|Fish, catfish, channel, farmed, raw|119|15.23|5.94|0
+175156|Fish, tuna, fresh, skipjack, raw|103|22|1.01|0
+175179|Crustaceans, shrimp, raw|85|20.1|0.51|0
+174223|Mollusks, squid, mixed species, raw|92|15.58|1.38|3.08
+174214|Mollusks, clam, mixed species, raw|86|14.67|0.96|3.57
+171952|Fish, carp, raw|127|17.83|5.6|0
+172476|Tofu, raw, regular, prepared with calcium sulfate|76|8.08|4.78|1.87
+172430|Peanuts, all types, raw|567|25.8|49.24|16.13
+170151|Seeds, sesame seeds, whole, roasted and toasted|565|16.96|48|25.74
+169301|Water convolvulus,raw|19|2.6|0.2|3.13
+169975|Cabbage, raw|25|1.28|0.1|5.8
+170379|Broccoli, raw|34|2.82|0.37|6.64
+169986|Cauliflower, raw|25|1.92|0.28|4.97
+170402|Chayote, fruit, raw|19|0.82|0.13|4.51
+170393|Carrots, raw|41|0.93|0.24|9.58
+170390|Cabbage, chinese (pak-choi), raw|13|1.5|0.2|2.18
+169242|Mushrooms, shiitake, raw|34|2.24|0.49|6.79
+170457|Tomatoes, red, ripe, raw, year round average|18|0.88|0.2|3.89
+169957|Mung beans, mature seeds, sprouted, raw|30|3.04|0.18|5.94
+168414|Gourd, dishcloth (towelgourd), raw|20|1.2|0.2|4.35
+168448|Pumpkin, raw|26|1|0.1|6.5
+169228|Eggplant, raw|25|0.98|0.18|5.88
+168409|Cucumber, with peel, raw|15|0.65|0.11|3.63
+169251|Mushrooms, white, raw|22|3.09|0.34|3.26
+169249|Lettuce, green leaf, raw|15|1.36|0.15|2.87
+170000|Onions, raw|40|1.1|0.1|9.34
+168424|Kohlrabi, raw|27|1.7|0.1|6.2
+168389|Asparagus, raw|20|2.2|0.12|3.88
+168393|Balsam-pear (bitter gourd), pods, raw|17|1|0.17|3.7
+169382|Mushrooms, enoki, raw|37|2.66|0.29|7.81
+170069|Waxgourd, (chinese preserving melon), raw|13|0.4|0.2|3
+170474|Vinespinach, (basella), raw|19|1.8|0.3|3.4
+169256|Mustard greens, raw|27|2.86|0.42|4.67
+169979|Cabbage, chinese (pe-tsai), raw|16|1.2|0.2|3.23
+169232|Gourd, white-flowered (calabash), raw|14|0.62|0.02|3.39
+170427|Peppers, sweet, green, raw|20|0.86|0.17|4.64
+170108|Peppers, sweet, red, raw|26|0.99|0.3|6.03
+170499|Shallots, raw|72|2.5|0.1|16.8
+170005|Onions, spring or scallions (includes tops and bulb), raw|32|1.83|0.19|7.34
+169230|Garlic, raw|149|6.36|0.5|33.06
+169231|Ginger root, raw|80|1.82|0.75|17.77
+174531|Sauce, fish, ready-to-serve|35|5.06|0.01|3.64
+174277|Soy sauce made from soy and wheat (shoyu)|53|8.14|0.57|4.93
+169655|Sugars, granulated|387|0|0|99.98
+167746|Lemons, raw, without peel|29|1.1|0.3|9.32
+171411|Oil, soybean, salad or cooking|884|0|100|0
+169756|Rice, white, long-grain, regular, raw, unenriched|365|7.13|0.66|79.95
+168914|Rice noodles, cooked|108|1.79|0.2|24.01
+172675|Bread, french or vienna (includes sourdough)|272|10.75|2.42|51.88
+169714|Rice flour, white, unenriched|366|5.95|1.42|80.13
+169717|Tapioca, pearl, dry|358|0.19|0.02|88.69
+168482|Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)|86|1.57|0.05|20.12
+170026|Potatoes, flesh and skin, raw|77|2.05|0.09|17.49
+169308|Taro, raw|112|1.5|0.2|26.46
+169124|Pineapple, raw, all varieties|50|0.54|0.12|13.12
+168573|Lemon grass (citronella), raw|99|1.82|0.49|25.31

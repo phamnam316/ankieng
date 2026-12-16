@@ -1,5 +1,5 @@
 // Toàn bộ phần tính toán. Không đụng tới giao diện nên test được bằng Node.
-const D = typeof module !== 'undefined' ? require('./data.js') : { THUC_PHAM, CACH, NHOM, MON, COM_TRANG };
+const D = typeof module !== 'undefined' ? require('./data.js') : { THUC_PHAM, CACH, NHOM, MON, LOAI_AN_VAT, AN_VAT };
 
 const MUC_CALO = [100, 150, 200, 250, 300, 400, 500, 600];
 const HE_SO = [0.75, 1.3];
@@ -27,18 +27,23 @@ function lamTron(khoa, gram) {
 
 const lechChoPhep = muc => Math.max(muc * 0.05, 10);
 
-// Chỉnh món về đúng mức calo. Trả về null nếu món không hợp với mức đó.
-function tinhMon(mon, muc) {
-  const heSo = muc / kcalGoc(mon);
-  if (heSo < HE_SO[0] || heSo > HE_SO[1]) return null;
+// Nhân gram cả món theo hệ số, làm tròn rồi tính lại calo
+function nhanMon(mon, heSo) {
   const dong = nguyenLieuGoc(mon).map(([khoa, g]) => {
     const gram = lamTron(khoa, g * heSo);
     return { khoa, gram, kcal: kcalCua(khoa, gram) };
   });
   const kcal = dong.reduce((t, d) => t + d.kcal, 0);
-  if (Math.abs(kcal - muc) > lechChoPhep(muc)) return null;
   const gram = dong.reduce((t, d) => t + (khongTinhGram(D.THUC_PHAM[d.khoa].loai) ? 0 : d.gram), 0);
-  return { id: mon.id, ten: mon.ten, nhom: mon.nhom, cach: mon.cach, muc, heSo, dong, kcal, gram };
+  return { id: mon.id, ten: mon.ten, nhom: mon.nhom, cach: mon.cach, heSo, dong, kcal, gram };
+}
+
+// Chỉnh món về đúng mức calo. Trả về null nếu món không hợp với mức đó.
+function tinhMon(mon, muc) {
+  const heSo = muc / kcalGoc(mon);
+  if (heSo < HE_SO[0] || heSo > HE_SO[1]) return null;
+  const m = nhanMon(mon, heSo);
+  return Math.abs(m.kcal - muc) <= lechChoPhep(muc) ? { ...m, muc } : null;
 }
 
 const monHopLe = (nhom, muc) => D.MON.filter(m => m.nhom === nhom).map(m => tinhMon(m, muc)).filter(Boolean);
@@ -48,6 +53,76 @@ function quay(nhom, muc, idVuaRoi) {
   const ds = monHopLe(nhom, muc).filter(m => m.id !== idVuaRoi);
   return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
 }
+
+// ----- Combo 3 món -----
+const MUC_COMBO = [300, 400, 500, 600, 700, 800];
+const GRAM_COMBO = [400, 700];
+const COM = { id: 'com', ten: 'Cơm trắng', nhom: 'bot', cach: 'com', nl: [['com', 130]] };
+
+// Nguyên liệu nặng nhất, để không ghép 2 món cùng nguyên liệu chính (bí đỏ xào + canh bí đỏ)
+const chinh = mon => mon.nl.filter(([k]) => !khongTinhGram(D.THUC_PHAM[k].loai)).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+
+// Ghép thử 1 bộ món. Trả về null nếu không đạt calo hoặc gram.
+function tinhCombo(bo, muc) {
+  if (new Set(bo.map(chinh)).size < bo.length) return null;
+  const heSo = muc / bo.reduce((t, m) => t + kcalGoc(m), 0);
+  if (heSo < HE_SO[0] || heSo > HE_SO[1]) return null;
+  const mon = bo.map(m => nhanMon(m, heSo));
+  const kcal = mon.reduce((t, m) => t + m.kcal, 0), gram = mon.reduce((t, m) => t + m.gram, 0);
+  if (Math.abs(kcal - muc) > muc * 0.05 || gram < GRAM_COMBO[0] || gram > GRAM_COMBO[1]) return null;
+  return { khoa: bo.map(m => m.id).join('-'), mon, kcal, gram, muc };
+}
+
+// Không cơm: 1 thịt/cá + 1 rau + 1 canh. Có cơm: cơm + 1 thịt/cá + 1 rau hoặc canh.
+function comboHopLe(coCom, muc, toiDa = Infinity) {
+  const nhom = (...n) => D.MON.filter(m => n.includes(m.nhom)), ra = [];
+  const b2 = coCom ? [COM] : nhom('canh'), b3 = coCom ? nhom('rau', 'canh') : nhom('rau');
+  for (const a of nhom('thit', 'ca')) for (const b of b3) for (const c of b2) {
+    const x = tinhCombo([a, b, c], muc);
+    if (x) ra.push(x);
+    if (ra.length >= toiDa) return ra;
+  }
+  return ra;
+}
+
+function quayCombo(coCom, muc, khoaVuaRoi) {
+  const ds = comboHopLe(coCom, muc).filter(x => x.khoa !== khoaVuaRoi);
+  return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
+}
+
+// ----- Tìm món theo nguyên liệu -----
+const thuong = s => s.normalize('NFC').toLowerCase().trim();
+const boDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+// Tên gọi khác của nguyên liệu
+const TEN_KHAC = { dauhu: 'đậu phụ tàu hũ', caloc: 'cá quả', ngao: 'ngao', thom: 'dứa khóm', khoqua: 'mướp đắng', dualeo: 'dưa chuột', lac: 'lạc', bongcaixanh: 'súp lơ', bidao: 'bí xanh', bido: 'bí ngô', mocnhi: 'nấm mèo', gioheo: 'chân giò', suon: 'thịt lợn', thanheo: 'lợn nạc', nacvai: 'lợn', bachi: 'lợn ba rọi', tom: 'tép', caithia: 'cải chíp', misoi: 'mì trứng', hutieu: 'hủ tíu' };
+const chuNL = k => { const t = D.THUC_PHAM[k]; return thuong(`${t.loai === 'thit' && !k.startsWith('trung') ? 'thịt ' : ''}${t.ten.replace(/[()]/g, '')} ${TEN_KHAC[k] || ''}`); };
+
+// Gõ có dấu thì so có dấu, gõ không dấu thì so không dấu. Mọi từ phải có trong cùng 1 tên.
+function khop(chu, tu) {
+  const khongDau = boDau(tu) === tu, c = (khongDau ? boDau(chu) : chu).split(/\s+/);
+  const tung = tu.split(/\s+/);
+  return tung.every((t, i) => c.some(x => (i === tung.length - 1 && t.length > 2 ? x.startsWith(t) : x === t)));
+}
+
+// '' -> tất cả. 'trứng, cà chua' -> món có đủ cả hai; không có món nào đủ thì trả về món có nhiều thứ nhất.
+function timMon(cau) {
+  const tu = cau.split(/[,+]/).map(thuong).filter(Boolean);
+  if (!tu.length) return { du: true, mon: D.MON };
+  const diem = D.MON.map(m => ({ m, d: tu.filter(t => khop(thuong(m.ten), t) || m.nl.some(([k]) => khop(chuNL(k), t))).length }));
+  const cao = Math.max(...diem.map(x => x.d));
+  return { du: cao === tu.length, mon: cao ? diem.filter(x => x.d === cao).map(x => x.m) : [] };
+}
+
+// Trái cây, sữa chua, kem, chè: khớp 1 trong các từ đang gõ là hiện
+function timAnVat(cau) {
+  const tu = cau.split(/[,+]/).map(thuong).filter(Boolean);
+  return D.AN_VAT.filter(a => {
+    const ten = thuong(D.THUC_PHAM[a.khoa].ten.replace(/[()]/g, ''));
+    return tu.some(t => khop(`${ten} ${a.khac}`, t) || khop(thuong(D.LOAI_AN_VAT[a.loai].ten.replace(',', '')), t) || khop('ăn vặt', t));
+  });
+}
+
+const mucCuaMon = mon => MUC_CALO.filter(m => tinhMon(mon, m));
 
 // Đọc số người dùng gõ, nhận cả dấu phẩy kiểu Việt Nam
 function docSo(x) {
@@ -88,94 +163,32 @@ const mucGoiY = con => MUC_CALO.filter(m => m <= con).pop() || null;
 // Ngày theo giờ trên máy. Không dùng toISOString vì ở Việt Nam sẽ lệch ngày trước 7h sáng.
 const ngayCua = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 
-// Sang ngày mới thì danh sách đã ăn bắt đầu lại, các phần khác giữ nguyên
-const sangNgay = (luu, ngay) => (luu.ngay === ngay ? luu : { ...luu, ngay, daAn: [] });
+// Món đã ăn của 1 ngày: hôm nay nằm ở daAn, ngày khác nằm ở lich
+const anNgay = (luu, ngay) => (ngay === luu.ngay ? luu.daAn : (luu.lich || {})[ngay] || []);
 
-// ===== Combo 3 món =====
-const MUC_COMBO = [400, 500, 600, 700, 800];
-const KIEU_COMBO = { khongBot: 'Không tinh bột', coCom: 'Có cơm' };
-const GRAM_COMBO = [400, 700];
-const coTinhBot = mon => mon.nl.some(([k]) => D.THUC_PHAM[k].loai === 'tinh_bot');
-
-// Các bộ 3 món gốc (chưa nhân hệ số) theo kiểu
-function boBaMon(kieu) {
-  const nhom = ns => D.MON.filter(m => ns.includes(m.nhom));
-  const ds = [];
-  if (kieu === 'khongBot') {
-    const sach = ms => ms.filter(m => !coTinhBot(m));
-    for (const a of sach(nhom(['rau']))) for (const b of sach(nhom(['canh']))) for (const c of sach(nhom(['thit', 'ca']))) ds.push([a, b, c]);
-  } else if (kieu === 'coCom') {
-    for (const b of nhom(['thit', 'ca'])) for (const c of nhom(['rau', 'canh'])) ds.push([D.COM_TRANG, b, c]);
-  }
-  return ds;
+// Sang ngày mới: cất danh sách hôm cũ vào lịch, hôm nay bắt đầu lại
+function sangNgay(luu, ngay) {
+  if (luu.ngay === ngay) return luu;
+  const lich = { ...luu.lich };
+  if (luu.daAn.length) lich[luu.ngay] = luu.daAn; else delete lich[luu.ngay];
+  const daAn = lich[ngay] || [];
+  delete lich[ngay];
+  return { ...luu, ngay, daAn, lich };
 }
 
-// Nhân cả combo theo 1 hệ số rồi làm tròn gram. Trả về null nếu không đạt điều kiện.
-function tinhCombo(baMon, muc, kieu) {
-  const heSo = muc / baMon.reduce((t, m) => t + kcalGoc(m), 0);
-  if (heSo < HE_SO[0] || heSo > HE_SO[1]) return null;
-  const mon = baMon.map(m => {
-    const dong = nguyenLieuGoc(m).map(([khoa, g]) => { const gram = lamTron(khoa, g * heSo); return { khoa, gram, kcal: kcalCua(khoa, gram) }; });
-    return { id: m.id, ten: m.ten, nhom: m.nhom, cach: m.cach, dong,
-      kcal: dong.reduce((t, d) => t + d.kcal, 0),
-      gram: dong.reduce((t, d) => t + (khongTinhGram(D.THUC_PHAM[d.khoa].loai) ? 0 : d.gram), 0) };
-  });
-  const kcal = mon.reduce((t, m) => t + m.kcal, 0), gram = mon.reduce((t, m) => t + m.gram, 0);
-  if (Math.abs(kcal - muc) > muc * 0.05) return null;
-  if (gram < GRAM_COMBO[0] || gram > GRAM_COMBO[1]) return null;
-  return { khoa: mon.map(m => m.id).join('-'), kieu, muc, heSo, mon, kcal, gram };
+// 7 ngày (thứ 2 đến chủ nhật) của tuần chứa ngày đó
+function tuanCua(ngay) {
+  const [y, m, d] = ngay.split('-').map(Number), thu = (new Date(y, m - 1, d).getDay() + 6) % 7;
+  return Array.from({ length: 7 }, (_, i) => ngayCua(new Date(y, m - 1, d - thu + i)));
 }
 
-const comboHopLe = (muc, kieu) => boBaMon(kieu).map(b => tinhCombo(b, muc, kieu)).filter(Boolean);
-
-// Random 1 combo, bỏ qua combo vừa rồi. Trả về null nếu không còn combo nào khác.
-function quayCombo(muc, kieu, khoaVuaRoi) {
-  const ds = comboHopLe(muc, kieu).filter(c => c.khoa !== khoaVuaRoi);
-  return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
-}
-
-// ===== Tự chọn nguyên liệu =====
-const boDau = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
-
-function timThucPham(q) {
-  const t = boDau(q);
-  if (!t) return [];
-  return Object.entries(D.THUC_PHAM).filter(([, f]) => boDau(f.ten).includes(t))
-    .map(([khoa, f]) => ({ khoa, ten: f.ten, trangThai: f.trangThai, kcal: f.kcal }));
-}
-
-const laDauGiaVi = khoa => ['dau', 'gia_vi'].includes(D.THUC_PHAM[khoa].loai);
-const gramMacDinh = khoa => (laDauGiaVi(khoa) ? 5 : 100);
-// Gram hợp lệ: số dương. Trống, 0, âm hay chữ đều trả về null.
-const docGram = x => { const g = docSo(x); return g > 0 ? g : null; };
-
-// ds: [{ khoa, gram }]
-function tinhTuChon(ds) {
-  const dong = ds.map(({ khoa, gram }) => ({ khoa, gram, kcal: kcalCua(khoa, gram) }));
-  return {
-    dong,
-    kcal: Math.round(ds.reduce((t, d) => t + d.gram * D.THUC_PHAM[d.khoa].kcal / 100, 0)),
-    gram: ds.reduce((t, d) => t + (khongTinhGram(D.THUC_PHAM[d.khoa].loai) ? 0 : d.gram), 0),
-  };
-}
-
-// Món có sẵn chứa tất cả nguyên liệu đang chọn (bỏ qua dầu và gia vị)
-function monCoNguyenLieu(khoas) {
-  const can = [...new Set(khoas)].filter(k => !laDauGiaVi(k));
-  if (!can.length) return [];
-  return D.MON.filter(m => can.every(k => m.nl.some(([x]) => x === k)));
-}
-
-// Công thức gốc của món (gram gốc, có dòng dầu), dạng giống món đã quay
-function congThucGoc(mon) {
-  const dong = nguyenLieuGoc(mon).map(([khoa, g]) => { const gram = lamTron(khoa, g); return { khoa, gram, kcal: kcalCua(khoa, gram) }; });
-  return { id: mon.id, ten: mon.ten, nhom: mon.nhom, cach: mon.cach, dong,
-    kcal: dong.reduce((t, d) => t + d.kcal, 0),
-    gram: dong.reduce((t, d) => t + (khongTinhGram(D.THUC_PHAM[d.khoa].loai) ? 0 : d.gram), 0) };
+// Dọn kết quả AI trả về: chỉ giữ món có tên và kcal hợp lý
+function donKetQua(kq) {
+  const ds = kq && Array.isArray(kq.mon) ? kq.mon : [];
+  return ds.slice(0, 20).map(m => ({ ten: String((m && m.ten) || '').trim().slice(0, 60), kcal: Math.round(Number(m && m.kcal)), gram: Math.round(Number(m && m.gram)) || 0 }))
+    .filter(m => m.ten && m.kcal >= 1 && m.kcal <= 5000).map(m => ({ ...m, gram: m.gram > 0 && m.gram <= 5000 ? m.gram : 0 }));
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay,
-    MUC_COMBO, KIEU_COMBO, GRAM_COMBO, coTinhBot, boBaMon, tinhCombo, comboHopLe, quayCombo,
-    boDau, timThucPham, laDauGiaVi, gramMacDinh, docGram, tinhTuChon, monCoNguyenLieu, congThucGoc };
+  module.exports = { MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, MUC_COMBO, GRAM_COMBO, chinh, comboHopLe, quayCombo, timMon, timAnVat, mucCuaMon, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay, anNgay, tuanCua, donKetQua };
 }

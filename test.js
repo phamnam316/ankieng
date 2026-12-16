@@ -98,6 +98,19 @@ test('Kết quả AI được dọn trước khi dùng', () => {
   assert.deepStrictEqual(C.donKetQua({ mon: [{ ten: ' Phở bò ', gram: 500, kcal: 450.4 }, { ten: '', kcal: 5 }, { ten: 'x', kcal: 'abc' }, { ten: 'y', kcal: 99999 }, null] }), [{ ten: 'Phở bò', kcal: 450, gram: 500 }]);
   assert.deepStrictEqual(C.donKetQua(null), []); assert.deepStrictEqual(C.donKetQua({ mon: 'x' }), []);
 });
+test('Ghi món đã ăn: chỉ nhập lượng, app tự tính calo', () => {
+  const { MON_NGOAI } = require('./data.js'), goc = new Map(fs.readFileSync(path.join(__dirname, 'sources/mon_an_ngoai.txt'), 'utf8').trim().split('\n').map(d => d.split('|')).map(d => [d[0], Number(d[1])]));
+  assert(MON_NGOAI.length >= 150); MON_NGOAI.forEach(([ten, dv, kcal, , ma]) => assert(ten && dv && kcal > 0 && goc.get(ma) === kcal, ten));
+  assert.deepStrictEqual(C.tachLuong('2 ly nước mía'), { so: 2, g: false, ten: 'nước mía' }); assert.deepStrictEqual(C.tachLuong('1,5kg xoài'), { so: 1500, g: true, ten: 'xoài' });
+  assert.strictEqual(C.tachLuong('7 up').ten, 'up'); assert.strictEqual(C.tachLuong('gà nướng').so, null);
+  const dau = q => C.timDaAn(q)[0], k = q => C.kcalDaAn(dau(q));
+  assert.strictEqual(k('2 ly nước mía'), 458); assert.strictEqual(k('coca'), 139); assert.strictEqual(dau('phở bò').ten.startsWith('Phở bò'), true);
+  const com = C.timDaAn('150g cơm trắng').find(x => x.dv[0].ten === 'g'); assert.strictEqual(C.kcalDaAn(com), 195);
+  assert.strictEqual(C.kcalDaAn(C.timDaAn('200g dưa hấu').find(x => x.ten === 'Dưa hấu')), 36);
+  ['trà sữa', 'tra sua', 'cơm tấm', 'bánh mì thịt', 'gà rán', 'cafe', 'bún thịt nướng', 'thịt kho', 'sữa chua', 'kem', 'nem rán', 'phở', 'hủ tiếu', 'trứng'].forEach(q => assert(C.timDaAn(q).length, 'không thấy ' + q));
+  assert.deepStrictEqual(C.timDaAn('xyzabc'), []); assert.deepStrictEqual(C.timDaAn('2'), []);
+  assert.strictEqual(C.kcalDaAn({ luong: NaN, chon: 0, dv: [{ ten: 'g', kcal1: 1 }] }), 0);
+});
 test('Mục tiêu ngày', () => {
   const f = (gioi, tuoi, kg, cm, vanDong, thamHut) => C.mucTieuNgay({ gioi, tuoi, kg, cm, vanDong, thamHut });
   let r = f('nu', 24, 50, 160, 'nhe', 'nhe'); gan(r.bmr, 1219); gan(r.duyTri, 1676); gan(r.mucTieu, 1509);

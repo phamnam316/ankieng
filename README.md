@@ -13,6 +13,6 @@ Web app chọn món và ghi nhật ký calo, dùng trên điện thoại. HTML, 
 | `calc.js` | Tính toán |
 | `sources/` | Số liệu gốc: Viện Dinh dưỡng (viendinhduong.vn), USDA SR Legacy |
 
-Phân tích calo từ hình chỉ chạy khi mở app dạng artifact trên claude.ai. Chạy ở nơi khác thì vẫn ghi được món kèm số kcal.
+Phân tích calo từ hình chỉ chạy khi mở app dạng artifact trên claude.ai. Chạy ở nơi khác thì vẫn ghi được món theo số phần hoặc gram, app tự tính kcal.
 
 Lượng dầu, gram từng món và khẩu phần là ước lượng.

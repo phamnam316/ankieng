@@ -1,5 +1,5 @@
 // Toàn bộ phần tính toán. Không đụng tới giao diện nên test được bằng Node.
-const D = typeof module !== 'undefined' ? require('./data.js') : { THUC_PHAM, CACH, NHOM, MON, LOAI_AN_VAT, AN_VAT };
+const D = typeof module !== 'undefined' ? require('./data.js') : { THUC_PHAM, CACH, NHOM, MON, LOAI_AN_VAT, AN_VAT, MON_NGOAI };
 
 const MUC_CALO = [100, 150, 200, 250, 300, 400, 500, 600];
 const HE_SO = [0.75, 1.3];
@@ -122,6 +122,47 @@ function timAnVat(cau) {
   });
 }
 
+// ----- Ghi món đã ăn: người dùng chỉ nhập lượng, app tự tính calo -----
+// Mỗi món có 1 hoặc nhiều đơn vị: { ten: 'phần', kcal1: kcal của 1 đơn vị, gram1 }
+let khoMon = null;
+function taoKhoMon() {
+  const ngoai = D.MON_NGOAI.map(([ten, dv, kcal, khac]) => ({ ten, tim: thuong(`${ten.replace(/[()]/g, '')} ${khac}`), dv: [{ ten: dv, kcal1: kcal, gram1: 0 }], luong: 1 }));
+  const nau = D.MON.map(m => {
+    const x = nhanMon(m, 1), dv = [{ ten: 'phần', kcal1: x.kcal, gram1: x.gram }];
+    // Món có nước dùng thì không quy ra gram được vì gram chỉ tính phần cái
+    if (!m.nl.some(([k]) => D.THUC_PHAM[k].loai === 'nuoc_dung')) dv.push({ ten: 'g', kcal1: x.kcal / x.gram, gram1: 1 });
+    return { ten: m.ten, tim: thuong(m.ten.replace(/[()]/g, '')), dv, luong: 1 };
+  });
+  const tho = Object.entries(D.THUC_PHAM).filter(([, t]) => !khongTinhGram(t.loai)).map(([k, t]) => {
+    const a = D.AN_VAT.find(x => x.khoa === k);
+    return { ten: t.ten, phu: t.loai === 'an_vat' || t.trangThai === 'chín' ? '' : `cân lúc ${t.trangThai}`, tim: chuNL(k) + ' ' + (a ? a.khac : ''), dv: [{ ten: 'g', kcal1: t.kcal / 100, gram1: 1 }], luong: a ? a.gram : 100 };
+  });
+  return [...ngoai, ...nau, ...tho];
+}
+
+// '2 ly nước mía' -> { so: 2, g: false, ten: 'nước mía' }; '150g cơm' -> { so: 150, g: true, ten: 'cơm' }
+function tachLuong(cau) {
+  const m = thuong(cau).match(/^(\d+(?:[.,]\d+)?)\s*(kg|gram|gr|g|tô|dĩa|đĩa|ly|cốc|cái|chén|bát|phần|suất|ổ|hộp|trái|quả|lon|chai|gói|cuốn|miếng|cây|viên|trứng)?(?=\s|$)\s*(.*)$/);
+  if (!m) return { so: null, g: false, ten: thuong(cau) };
+  const g = /^(kg|g|gr|gram)$/.test(m[2] || '');
+  return { so: docSo(m[1]) * (m[2] === 'kg' ? 1000 : 1), g, ten: m[3] };
+}
+
+function timDaAn(cau, toiDa = 8) {
+  const { so, g, ten } = tachLuong(cau);
+  if (!ten) return [];
+  khoMon = khoMon || taoKhoMon();
+  const khongDau = boDau(ten) === ten, dau = x => { const s = khongDau ? boDau(thuong(x.ten)) : thuong(x.ten); return s === ten ? 0 : s.startsWith(ten) ? 1 : s.includes(ten) ? 2 : 3; };
+  return khoMon.filter(x => khop(x.tim, ten)).map((x, i) => ({ x, i, d: dau(x) })).sort((a, b) => a.d - b.d || a.i - b.i).slice(0, toiDa).map(({ x }) => {
+    const iG = x.dv.findIndex(v => v.ten === 'g'), chon = g && iG >= 0 ? iG : 0;
+    const dung = so > 0 && g === (x.dv[chon].ten === 'g');
+    return { ...x, chon, luong: dung ? so : x.luong };
+  });
+}
+
+const luongDung = (luong, dv) => luong > 0 && luong <= (dv.ten === 'g' ? 3000 : 20);
+const kcalDaAn = m => (luongDung(m.luong, m.dv[m.chon]) ? Math.round(m.luong * m.dv[m.chon].kcal1) : 0);
+
 const mucCuaMon = mon => MUC_CALO.filter(m => tinhMon(mon, m));
 
 // Đọc số người dùng gõ, nhận cả dấu phẩy kiểu Việt Nam
@@ -190,5 +231,5 @@ function donKetQua(kq) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, MUC_COMBO, GRAM_COMBO, chinh, comboHopLe, quayCombo, timMon, timAnVat, mucCuaMon, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay, anNgay, tuanCua, donKetQua };
+  module.exports = { MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, MUC_COMBO, GRAM_COMBO, chinh, comboHopLe, quayCombo, timMon, timAnVat, mucCuaMon, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay, anNgay, tuanCua, donKetQua, tachLuong, timDaAn, luongDung, kcalDaAn };
 }

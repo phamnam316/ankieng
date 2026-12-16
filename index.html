@@ -81,7 +81,8 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
 .chup{display:grid;place-items:center;text-align:center;gap:2px;min-height:124px;border-radius:26px;background:var(--xanh);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;padding:14px}.chup small{font-weight:400;font-size:14px}.chup svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chup:focus-within{outline:3px solid #7A5AE0}.chup input{position:absolute;opacity:0;width:1px;height:1px}
 .anh{display:flex;gap:8px;flex-wrap:wrap}.anh button{position:relative;width:74px;height:74px;padding:0}.anh img{width:74px;height:74px;border-radius:18px;object-fit:cover}.anh i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#2a2532cc;color:#fff;font:400 16px/21px sans-serif}
-.kqai li{display:flex;gap:8px;align-items:center;padding:5px 0}.kqai .o{min-height:46px;padding:8px 12px}.kqai .ten{flex:1}
+.kqai li{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:2px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--vien)}.kqai .ten{font-weight:500;line-height:1.3}.kqai .ten small{display:block;font-size:13px;font-weight:400;color:var(--nhat)}.kqai .xoa{margin:0}.kqai .luong{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:6px}.kqai .luong .o{min-height:46px;padding:8px 12px;text-align:center;flex:0 0 76px}.kqai select.o{flex:0 0 auto;width:auto}.kqai .cong1{width:46px;height:46px;border-radius:50%;background:#F1EBFB;font-size:22px;line-height:1;flex:none}
+.goiymon{display:grid}.goiymon button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:50px;padding:7px 2px;border-bottom:1px solid var(--vien);line-height:1.3}.goiymon small{font-size:13px;color:var(--nhat);white-space:nowrap}.goiymon span small{display:block;white-space:normal}.goiymon:empty{display:none}a.chup{text-decoration:none}.than.gd{align-content:start}
 .bao{position:fixed;z-index:9;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:11px 20px;font-size:15px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}.bao.hien{opacity:1}
 .chan{text-align:center;font-size:13px;color:var(--nhat);margin-top:20px}
 @media(max-width:350px){h1{font-size:25px}.app{padding-left:12px;padding-right:12px}.truot{margin:0 -12px;padding:0 12px}.the{padding:14px}.day1 button{font-size:13.5px}.lich span{width:36px;height:36px}.lich span::before{width:28px;height:28px}.doi .lon{font-size:29px}.ngan{flex-basis:72px;width:72px}nav button{font-size:12px}.than{padding:14px}.nhom span{width:50px;height:50px}.doi svg{top:44px}}
@@ -109,7 +110,7 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
  </svg>
  <div id="nhacngay"></div>
  <div class="doi"><button class="the" id="kmt" style="background:var(--xanh)"></button><button class="the" id="kan" style="background:var(--dao)"></button></div>
- <div class="the" style="background:var(--nang)"><h2>Vừa ăn gì đó?</h2><p class="chu" style="margin:3px 0 12px">Chụp hình hoặc gõ tên món, Claude ước lượng calo rồi ghi vào lịch.</p><button class="nut to1" data-mo="them">Ghi bữa ăn</button></div>
+ <div class="the" style="background:var(--nang)"><h2>Vừa ăn gì đó?</h2><p class="chu" style="margin:3px 0 12px">Chụp hình hoặc gõ món và lượng đã ăn, app tự tính calo rồi ghi vào lịch.</p><button class="nut to1" data-mo="them">Ghi bữa ăn</button></div>
  <div class="the kinh"><h2>Bữa đang chọn</h2><div id="bua"></div>
   <form class="them" id="fcom" style="margin-top:10px"><input class="o ngan" id="gcom" inputmode="numeric" value="100" aria-label="Số gram cơm trắng"><span>g</span><button class="nut">Thêm cơm trắng</button></form>
   <p class="loi" id="lcom" hidden>Nhập số gram cơm từ 10 đến 1000</p>
@@ -149,17 +150,17 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
 <dialog id="to" class="to" aria-labelledby="tento"></dialog>
 
 <dialog id="dthem" style="--m:var(--xanh)" aria-labelledby="tthem"><header><h3 id="tthem">Ghi bữa ăn</h3><p class="so" id="nthem"></p><button class="dong" data-dong aria-label="Đóng">×</button></header>
- <div class="than"><div class="gd" id="nhapai">
+ <div class="than gd">
   <label>Ngày ăn<input class="o" type="date" id="dngay"></label>
-  <label class="chup"><input type="file" id="fanh" accept="image/*" multiple><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Chụp hoặc chọn hình</span><small>Tối đa 4 hình</small></label>
+  <label class="chup" id="chup"><input type="file" id="fanh" accept="image/*" multiple><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Chụp hoặc chọn hình</span><small>App tự nhận món và tính calo</small></label>
+  <a class="chup" id="chuplink" href="https://claude.ai/artifact/479LjMjMuDjM61zZnvqTKQ" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Chụp hình để tính calo</span><small>Mở bản trên Claude, cần đăng nhập</small></a>
   <div class="anh" id="dsanh"></div>
-  <label>Hoặc gõ món đã ăn<textarea class="o" id="mota2" rows="2" maxlength="600" placeholder="1 tô bún bò, 1 ly trà sữa size M"></textarea></label>
+  <label>Gõ món đã ăn<input class="o" id="mota2" maxlength="300" placeholder="2 ly nước mía, 150g cơm..." autocomplete="off"></label>
+  <div class="goiymon" id="goiymon"></div>
   <p class="loi" id="lai2" role="alert"></p>
-  <button class="nut cam to1" id="phantich">Phân tích calo</button>
-  <p class="ghi" id="ghiai">Hình và chữ bạn nhập được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.</p>
-  <div class="the" style="background:#F6F1FA;border-radius:24px"><b>Biết sẵn số calo</b><form class="them" id="fngoai" style="margin-top:8px"><input class="o" id="tngoai" placeholder="Tên món" aria-label="Tên món" maxlength="60"><input class="o ngan" id="kngoai" placeholder="kcal" inputmode="numeric" aria-label="Số kcal"><button class="nut" style="flex:none">Ghi</button></form><p class="loi" id="lngoai" hidden>Nhập tên món và số kcal từ 1 đến 5000</p></div>
- </div>
- <div id="kqai" hidden><p class="ghi">Claude ước lượng từ hình và mô tả, có thể lệch. Sửa lại tên hoặc kcal nếu cần.</p><ul class="kqai" id="dsai"></ul><p class="hd" style="padding:10px 0"><b>Tổng</b><b id="tongai"></b></p><p class="loi" id="lluu" role="alert"></p><div class="gd"><button class="nut cam to1" id="luuai">Lưu vào lịch</button><button class="nut mo0" id="lamlai">Nhập lại</button></div></div></div>
+  <button class="nut cam to1" id="phantich" hidden>Phân tích calo</button>
+  <div id="dachon" hidden><b>Món đã ăn</b><ul class="kqai" id="dsai"></ul><p class="hd" style="padding:8px 0 12px"><b>Tổng</b><b id="tongai"></b></p><p class="loi" id="lluu" role="alert"></p><button class="nut cam to1" id="luuai">Lưu vào lịch</button></div>
+  <p class="ghi" id="ghiai"></p></div>
 </dialog>
 
 <dialog id="dmt" style="--m:var(--xanh)" aria-labelledby="tmt"><header><h3 id="tmt">Mục tiêu calo của mình</h3><button class="dong" data-dong aria-label="Đóng">×</button></header><div class="than"><form id="finfo" class="gd" novalidate>
@@ -325,20 +326,33 @@ const doiThang = k => { const [y, m] = tachNgay(thangXem); thangXem = ngayCua(ne
 $('truoc').onclick = () => doiThang(-1); $('sau').onclick = () => doiThang(1);
 $('themngay').onclick = () => moThem(ngayXem);
 
-/* ---- Ghi bữa ăn: hình, chữ, hoặc số kcal ---- */
-let anh = [], ketQua = [], huy = null, sample = null, coAnh = false;
-(async () => { try { sample = window.claude && await window.claude.use('sample'); coAnh = !!sample && !!(await sample.limits()).images; } catch (e) { sample = null; } veQuyen(); })();
+/* ---- Ghi bữa ăn: chụp hình hoặc gõ món kèm lượng, app tự tính calo ---- */
+let anh = [], ketQua = [], anhNho = null, huy = null, sample = null, coAnh = false, dangCho = !!window.claude;
+(async () => { try { sample = window.claude ? await window.claude.use('sample') : null; coAnh = !!sample && !!(await sample.limits()).images; } catch (e) { sample = null; } dangCho = false; veQuyen(); })();
 function veQuyen() {
-  document.querySelector('.chup').hidden = !coAnh; $('mota2').parentNode.hidden = $('phantich').hidden = !sample;
-  $('ghiai').textContent = sample ? 'Hình và chữ bạn nhập được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.' : 'Phân tích bằng hình chỉ dùng được khi mở app bằng link trên Claude và đã đăng nhập. Ở đây bạn vẫn ghi được món kèm số calo.';
+  $('chup').hidden = !(coAnh || dangCho); $('chuplink').hidden = !!window.claude;
+  $('phantich').hidden = !(sample && (anh.length || $('mota2').value.trim()));
+  $('ghiai').textContent = sample ? 'Bấm Phân tích calo thì hình và chữ được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.' : 'Nhật ký chỉ lưu trên máy này.';
 }
 function moThem(n) {
-  dungNgay(); $('dngay').max = luu.ngay; $('dngay').value = n || luu.ngay; $('nthem').textContent = tenNgay($('dngay').value); $('lai2').textContent = ''; $('lngoai').hidden = true;
-  $('nhapai').hidden = false; $('kqai').hidden = true; veQuyen(); veAnh(); if (!$('dthem').open) $('dthem').showModal();
+  dungNgay(); $('dngay').max = luu.ngay; $('dngay').value = n || luu.ngay; $('nthem').textContent = tenNgay($('dngay').value); $('lai2').textContent = '';
+  veAnh(); veGoiY(); veAi(); if (!$('dthem').open) { $('dthem').showModal(); $('dthem').querySelector('.than').scrollTop = 0; }
 }
+// Gợi ý theo món đang gõ (phần sau dấu phẩy cuối)
+let goiY = [];
+const doanCuoi = () => $('mota2').value.split(/,(?!\d)/).pop().trim();
+function veGoiY() {
+  const q = doanCuoi(); goiY = q ? timDaAn(q, 6) : [];
+  $('goiymon').innerHTML = goiY.map((m, i) => `<button type="button" data-g="${i}"><span>${sach(m.ten)}${m.phu ? `<small>${m.phu}</small>` : ''}</span><small>${so(m.luong)}${m.dv[m.chon].ten === 'g' ? '' : ' '}${m.dv[m.chon].ten}, ${so(kcalDaAn(m))} kcal</small></button>`).join('')
+    || (q.length > 1 && tachLuong(q).ten ? `<p class="ghi">Chưa có món này trong danh sách. ${sample ? 'Bấm Phân tích calo để Claude tính giúp.' : 'Thử gõ tên ngắn hơn hoặc món gần giống, ví dụ bún, bánh mì, cơm.'}</p>` : '');
+  veQuyen();
+}
+$('mota2').oninput = veGoiY;
+$('goiymon').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; ketQua.push(goiY[+b.dataset.g]);
+  $('mota2').value = $('mota2').value.split(/,(?!\d)/).slice(0, -1).join(',').trim(); veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 const ngayGhi = () => { const n = $('dngay').value; return /^\d{4}-\d\d-\d\d$/.test(n) && n <= luu.ngay ? n : luu.ngay; };
 $('dngay').onchange = () => { $('dngay').value = ngayGhi(); $('nthem').textContent = tenNgay(ngayGhi()); };
-const veAnh = () => { $('dsanh').hidden = !anh.length; $('dsanh').innerHTML = anh.map((a, i) => `<button type="button" data-a="${i}" aria-label="Bỏ hình ${i + 1}"><img src="${a.nho}" alt=""><i>×</i></button>`).join(''); };
+const veAnh = () => { veQuyen(); $('dsanh').hidden = !anh.length; $('dsanh').innerHTML = anh.map((a, i) => `<button type="button" data-a="${i}" aria-label="Bỏ hình ${i + 1}"><img src="${a.nho}" alt=""><i>×</i></button>`).join(''); };
 async function thuNho(f) {
   const u = URL.createObjectURL(f);
   try { const im = new Image(); im.src = u; await im.decode();
@@ -359,22 +373,33 @@ Tách từng món đã ăn, ước lượng số gram thật sự ăn được r
 Nếu người dùng ghi rõ số lượng thì theo đúng số đó. Không có đồ ăn thì trả về danh sách rỗng. Không nhận xét về người hay cân nặng.
 Chỉ trả JSON: {"mon":[{"ten":"tên món tiếng Việt ngắn gọn","gram":số,"kcal":số}]}`, { ...(anh.length ? { images: anh.map(a => a.blob) } : {}), signal: day.signal, cache: false });
     if (day.signal.aborted) return;
-    ketQua = donKetQua(kq);
-    if (!ketQua.length) { $('lai2').textContent = 'Claude không nhận ra món nào. Thử hình rõ hơn hoặc gõ tên món nha.'; return; }
-    $('nhapai').hidden = true; $('kqai').hidden = false; veAi();
+    const ds = donKetQua(kq);
+    if (!ds.length) { $('lai2').textContent = 'Claude không nhận ra món nào. Thử hình rõ hơn hoặc gõ tên món nha.'; return; }
+    ketQua.push(...ds.map(m => ({ ten: m.ten, ai: true, chon: 0, ...(m.gram ? { luong: m.gram, dv: [{ ten: 'g', kcal1: m.kcal / m.gram, gram1: 1 }] } : { luong: 1, dv: [{ ten: 'phần', kcal1: m.kcal, gram1: 0 }] }) })));
+    if (anh[0]) anhNho = anh[0].nho; anh = []; $('mota2').value = ''; veAnh(); veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   } catch (x) { if (day.signal.aborted) return;
-    $('lai2').textContent = x && x.code === 'rate_limited' ? 'Đang dùng hơi nhiều, đợi một lát rồi thử lại nha.' : x && x.code === 'not_granted' ? 'Bạn chưa cho phép app hỏi Claude. Bấm lại rồi chọn cho phép, hoặc tự nhập số calo bên dưới.' : 'Chưa phân tích được. Thử lại, hoặc tự nhập số calo bên dưới.';
+    $('lai2').textContent = x && x.code === 'rate_limited' ? 'Đang dùng hơi nhiều, đợi một lát rồi thử lại nha.' : x && x.code === 'not_granted' ? 'Bạn chưa cho phép app hỏi Claude. Bấm lại rồi chọn cho phép, hoặc chọn món trong danh sách gợi ý.' : 'Chưa phân tích được. Thử lại, hoặc chọn món trong danh sách gợi ý.';
   } finally { nut.disabled = false; nut.textContent = 'Phân tích calo'; }
 };
-const tongAi = () => { $('tongai').textContent = so(ketQua.reduce((t, m) => t + (m.kcal > 0 ? m.kcal : 0), 0)) + ' kcal'; };
-function veAi() { $('lluu').textContent = ''; $('dsai').innerHTML = ketQua.map((m, i) => `<li><input class="o ten" data-i="${i}" data-f="ten" value="${sach(m.ten)}" maxlength="60" aria-label="Tên món ${i + 1}"><input class="o ngan" data-i="${i}" data-f="kcal" value="${m.kcal}" inputmode="numeric" aria-label="Kcal món ${i + 1}"><button class="xoa" data-x="${i}" aria-label="Bỏ món ${i + 1}">×</button></li>`).join(''); tongAi(); }
-$('dsai').oninput = e => { const m = ketQua[e.target.dataset.i]; if (e.target.dataset.f === 'ten') m.ten = e.target.value; else { m.kcal = Math.round(docSo(e.target.value)); tongAi(); } };
-$('dsai').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { ketQua.splice(+b.dataset.x, 1); veAi(); if (!ketQua.length) $('lamlai').click(); } };
-$('lamlai').onclick = () => { $('nhapai').hidden = false; $('kqai').hidden = true; };
-function ghiNgay(ds) { const n = ngayGhi(); dungNgay(); datNgay(n, [...anNgay(luu, n), ...ds]); ngayXem = n; thangXem = n.slice(0, 7); anh = []; ketQua = []; $('mota2').value = ''; $('dthem').close(); ve(); bao(n === luu.ngay ? 'Đã ghi vào hôm nay' : `Đã ghi vào ${tenNgay(n)}`); }
-$('luuai').onclick = () => { if (ketQua.some(m => !m.ten.trim() || !(m.kcal >= 1 && m.kcal <= 5000))) { $('lluu').textContent = 'Món nào cũng cần tên và số kcal từ 1 đến 5000'; return; }
-  ghiNgay(ketQua.map((m, i) => ({ ten: m.ten.trim(), kcal: m.kcal, gram: m.gram, ai: true, ...(i === 0 && anh[0] ? { anh: anh[0].nho } : {}) }))); };
-$('fngoai').onsubmit = e => { e.preventDefault(); const ten = $('tngoai').value.trim(), k = Math.round(docSo($('kngoai').value)), ok = ten && k >= 1 && k <= 5000; $('lngoai').hidden = !!ok; if (ok) { e.target.reset(); ghiNgay([{ ten, kcal: k }]); } };
+const tongAi = () => { $('tongai').textContent = so(ketQua.reduce((t, m) => t + kcalDaAn(m), 0)) + ' kcal'; };
+const buocCua = m => (m.dv[m.chon].ten === 'g' ? 10 : 0.5);
+function veAi() {
+  $('dachon').hidden = !ketQua.length; $('lluu').textContent = '';
+  $('dsai').innerHTML = ketQua.map((m, i) => `<li data-i="${i}"><span class="ten">${sach(m.ten)}${m.ai || m.phu ? `<small>${m.ai ? 'Claude ước lượng, sửa lượng nếu chưa đúng' : m.phu}</small>` : ''}</span><b class="k1">${so(kcalDaAn(m))} kcal</b><button type="button" class="xoa" data-x aria-label="Bỏ ${sach(m.ten)}">×</button>
+    <span class="luong"><button type="button" class="cong1" data-b="-1" aria-label="Bớt">−</button><input class="o" value="${String(m.luong).replace('.', ',')}" inputmode="decimal" aria-label="Lượng ${sach(m.ten)}"><button type="button" class="cong1" data-b="1" aria-label="Thêm">+</button>${m.dv.length > 1 ? `<select class="o" aria-label="Đơn vị">${m.dv.map((v, k) => `<option value="${k}" ${k === m.chon ? 'selected' : ''}>${v.ten}</option>`).join('')}</select>` : `<span>${m.dv[0].ten}</span>`}</span></li>`).join('');
+  tongAi();
+}
+const suaDong = li => { const m = ketQua[+li.dataset.i]; li.querySelector('.k1').textContent = so(kcalDaAn(m)) + ' kcal'; tongAi(); };
+$('dsai').addEventListener('input', e => { const li = e.target.closest('li'); if (!li || e.target.tagName !== 'INPUT') return; ketQua[+li.dataset.i].luong = docSo(e.target.value); suaDong(li); });
+$('dsai').addEventListener('change', e => { const li = e.target.closest('li'); if (!li || e.target.tagName !== 'SELECT') return; const m = ketQua[+li.dataset.i], cu = m.dv[m.chon], moi1 = m.dv[+e.target.value];
+  // Đổi đơn vị thì giữ nguyên lượng đồ ăn
+  m.luong = moi1.ten === 'g' ? Math.round((m.luong || 1) * cu.gram1) : Math.round((m.luong || 1) * cu.gram1 / moi1.gram1 * 10) / 10 || 1; m.chon = +e.target.value; veAi(); });
+$('dsai').onclick = e => { const b = e.target.closest('button'), li = e.target.closest('li'); if (!b) return; const i = +li.dataset.i, m = ketQua[i];
+  if ('x' in b.dataset) { ketQua.splice(i, 1); return veAi(); }
+  const s = buocCua(m); m.luong = Math.max(s, Math.round(((m.luong || 0) + s * +b.dataset.b) * 100) / 100); li.querySelector('input').value = String(m.luong).replace('.', ','); suaDong(li); };
+function ghiNgay(ds) { const n = ngayGhi(); dungNgay(); datNgay(n, [...anNgay(luu, n), ...ds]); ngayXem = n; thangXem = n.slice(0, 7); anh = []; ketQua = []; anhNho = null; $('mota2').value = ''; $('dthem').close(); ve(); bao(n === luu.ngay ? 'Đã ghi vào hôm nay' : `Đã ghi vào ${tenNgay(n)}`); }
+$('luuai').onclick = () => { const sai = ketQua.find(m => !luongDung(m.luong, m.dv[m.chon])); if (sai) { $('lluu').textContent = `Xem lại lượng của ${sai.ten} nha`; return; }
+  ghiNgay(ketQua.map((m, i) => { const v = m.dv[m.chon]; return { ten: v.ten === 'g' || m.luong === 1 ? m.ten : `${m.ten} (${String(m.luong).replace('.', ',')} ${v.ten})`, kcal: kcalDaAn(m), gram: Math.round(m.luong * v.gram1), ...(m.ai ? { ai: true } : {}), ...(i === ketQua.findIndex(x => x.ai) && anhNho ? { anh: anhNho } : {}) }; })); };
 $('dthem').addEventListener('close', () => { if (huy) huy.abort(); });
 
 /* ---- Mục tiêu ---- */

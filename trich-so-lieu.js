@@ -5,6 +5,7 @@
 //   Lấy từ https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham
 // sources/mon_an_vien_dinh_duong.txt : mã|tên món|kcal cả phần, dùng để đối chiếu món có thật (calo của app không lấy từ đây)
 //   Lấy từ https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an
+// sources/mon_an_ngoai.txt : mã|kcal 1 phần|tên trong app|đơn vị|tên gọi khác, cùng nguồn với danh mục món
 // sources/usda_sr_legacy.txt  : fdc_id|tên|kcal|đạm|béo|bột đường
 //   Lấy từ FoodData_Central_sr_legacy_food_csv_2018-04.zip (food.csv + food_nutrient.csv)
 //
@@ -187,13 +188,16 @@ for (const [khoa, ten, loai, trangThai, ghiChu, ng, ma, maSo] of CHON) {
   }
 }
 
+const ngoai = doc('mon_an_ngoai.txt').map(([ma, kcal, ten, dv, khac]) => `  ${JSON.stringify([ten, dv, Number(kcal), khac, ma])},`);
+
 const A = '/* TỰ SINH: bắt đầu, đừng sửa tay, chạy trich-so-lieu.js */';
 const B = '/* TỰ SINH: kết thúc */';
 const cu = fs.readFileSync(o('data.js'), 'utf8');
 const i = cu.indexOf(A), j = cu.indexOf(B);
 if (i < 0 || j < 0) throw new Error('data.js thiếu dấu mốc TỰ SINH');
-fs.writeFileSync(o('data.js'), cu.slice(0, i) + `${A}\nconst THUC_PHAM = {\n${ra.join('\n')}\n};\n` + cu.slice(j));
+fs.writeFileSync(o('data.js'), cu.slice(0, i) + `${A}\nconst THUC_PHAM = {\n${ra.join('\n')}\n};\n// Món ăn ngoài, kcal cho 1 phần: [tên, đơn vị, kcal, tên gọi khác, mã]\nconst MON_NGOAI = [\n${ngoai.join('\n')}\n];\n` + cu.slice(j));
 
+console.log(`Đã ghi ${ngoai.length} món ăn ngoài`);
 console.log(`Đã ghi ${ra.length} thực phẩm vào data.js`);
 console.log(`\nkcal lệch hơn 15% so với 4×đạm + 9×béo + 4×bột đường: ${lech15.length}\n  ` + lech15.join('\n  '));
 console.log(`\nLệch hơn 20% giữa 2 nguồn: ${lech20.length}\n  ` + lech20.join('\n  '));

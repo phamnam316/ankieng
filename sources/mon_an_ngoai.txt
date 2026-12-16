@@ -1,0 +1,151 @@
+VPF-000006|258|Cơm trắng chén đầy|chén|
+VPF-000001|189|Cơm trắng chén lưng|chén|
+VPF-000013|616|Cơm sườn|dĩa|cơm tấm
+SFF-121033|1140.4|Cơm gà|dĩa|
+HAN-121018|930.8|Cơm chiên thập cẩm (tiệm)|dĩa|cơm rang
+HAN-121017|753.4|Cơm chiên dưa bò|dĩa|cơm rang
+VPF-000008|291|Cơm hến|tô|
+VPF-000002|336|Cơm nắm|phần|
+HAN-123006|595.9|Cơm bình dân|phần|cơm bụi cơm phần văn phòng
+HAN-113058|588|Xôi xéo|phần|
+VPF-000355|478|Xôi giò|phần|xôi chả lụa
+VPF-000353|588|Xôi gà|phần|
+VPF-000354|483|Xôi gấc|phần|
+VPF-000357|657|Xôi lạp xưởng|phần|xôi mặn
+VPF-000361|697|Xôi trứng ốp la|phần|
+VPF-000348|341|Xôi khúc|phần|bánh khúc
+VPF-000270|291|Phở bò chín|tô|
+HAN-111001|825.6|Phở bò sốt vang|tô|
+HAN-113063|648.9|Phở chiên|dĩa|
+VPF-000267|656|Mì vịt tiềm|tô|
+VPF-000266|373|Mì hoành thánh|tô|vằn thắn sủi cảo
+VPF-000263|509|Mì Ý thịt bò|dĩa|spaghetti bò bằm
+VPF-000262|340|Mì Ý hải sản|dĩa|spaghetti
+SFF-211092|703.5|Mì trộn|tô|
+HAN-111033|519.3|Miến ngan|tô|
+SFF-113010|338.2|Miến lươn nước|tô|
+VPF-000256|461|Hủ tiếu xào hải sản|dĩa|
+VPF-000255|454|Hủ tiếu nước|tô|
+VPF-000216|547|Bánh canh thịt heo|tô|
+VPF-000215|337|Bánh canh gà|tô|
+SFF-112012|590|Bánh canh ghẹ|tô|bánh canh cua
+HAP-213025|420.6|Bánh đa cua|tô|
+HAN-113016|1230.6|Bún chả|phần|
+HAN-112055|1194.9|Bún đậu mắm tôm|phần|
+HAP-213042|615.3|Bún nem nướng|tô|bún thịt nướng
+VPF-000231|920|Bún chả giò|tô|bún nem
+VPF-000222|635|Bún chả cá|tô|
+HAN-113024|534.5|Bún thang|tô|
+SFF-213019|471.8|Bún mắm|tô|
+HAN-111023|501|Bún ốc|tô|
+VPF-000229|669|Bún giả cầy|tô|
+VPF-000236|402|Bún vịt|tô|
+VPF-000251|296|Cháo vịt|tô|
+VPF-000244|278|Cháo lòng|tô|
+VPF-000245|298|Cháo lươn|tô|
+VPF-000249|214|Cháo tim|tô|
+VPF-000254|145|Súp cua bắp|chén|súp ngô cua
+VPF-000252|80|Súp hải sản|chén|
+VPF-000253|77|Súp nấm gà|chén|
+VPF-000283|1388|Lẩu gà|nồi|
+VPF-000284|666|Lẩu hải sản|nồi|
+VPF-000285|2605|Lẩu thập cẩm|nồi|
+VPF-000307|558|Bánh mì thập cẩm|ổ|bánh mì thịt
+VPF-000306|391|Bánh mì chả|ổ|
+VPF-000309|428|Bánh mì ốp la|phần|trứng
+VPF-000310|361|Bánh mì pate|ổ|
+HAN-113029|351.5|Bánh mì pate trứng|ổ|
+HAN-113030|358.6|Bánh mì gà quay|ổ|
+SFF-211072|702.7|Bánh mì chảo|phần|
+HAN-113035|527.7|Bánh mì sốt vang|phần|bò kho
+HAN-123021|125|Bánh mì không|ổ|
+VPF-000336|306|Bánh xèo|cái|
+HAP-211054|451.1|Bánh bèo|phần|
+HAN-122030|325.5|Bánh giò|cái|
+VPF-000290|204|Bánh chưng|miếng|bánh tét
+VPF-000287|409|Bánh bao nhân thịt|cái|
+HAN-123041|199.6|Bánh tiêu|cái|
+HAN-121050|100.4|Giò cháo quẩy|cái|quẩy
+VPF-000331|196|Bánh gối|cái|
+HAN-121045|436.7|Bánh tráng trộn|phần|
+SFF-121051|314|Bánh tráng nướng|cái|
+SFF-122069|184.5|Bò bía|phần|
+HAN-122051|177.1|Bánh chuối|cái|
+VPF-000313|117|Bánh bông lan|cái|
+HAP-221001|227.3|Bánh su kem|phần|
+VPF-000314|140|Bánh Chocopie|cái|
+VPF-000327|130|Bánh quy|phần|
+VPF-000324|706|Bánh trung thu nướng thập cẩm|cái|
+SFF-123048|284.5|Bánh crepe ngọt|cái|
+SFF-123047|299.8|Bánh crepe mặn|cái|
+VPF-000133|102|Chả giò|cuốn|nem rán
+HAN-121058|413.2|Chả giò (phần 4 cuốn)|phần|nem rán
+HAN-113070|287.2|Đùi gà rán|cái|gà rán
+VPF-000120|205|Cánh gà rán|cái|gà rán
+HAN-113074|216.1|Khoai tây chiên|phần|
+HAN-123026|376.8|Khoai lang chiên|phần|
+HAN-121082|333.2|Xúc xích chiên (5 cái)|phần|
+HAP-223001|278|Cá viên chiên|phần|
+HAP-223003|227|Bò viên chiên|phần|
+HAN-122055|227.4|Thịt xiên nướng|phần|
+HAN-113109|128.2|Chân gà nướng|phần|
+VPF-000105|242|Gà nướng|phần|
+VPF-000102|428|Bò nướng|phần|
+VPF-000107|473|Heo quay|phần|thịt quay
+VPF-000141|846|Thịt xá xíu|phần|
+HAN-123002|118.2|Hột vịt lộn|trứng|trứng vịt lộn
+HAN-122025|286.4|Bắp luộc|trái|ngô
+SFF-123051|400.6|Bắp nướng|trái|ngô
+SFF-221022|758.7|Bắp xào tép|phần|ngô
+SFF-111021|416.5|Gỏi khô bò|dĩa|nộm bò khô
+VPF-000204|105|Gỏi xoài|dĩa|
+VPF-000203|615|Gỏi ngó sen|dĩa|
+HAN-122010|360.7|Xoài dầm|phần|xoài lắc
+VPF-000015|54|Sushi|miếng|
+SFF-113071|451.7|Hamburger gà|cái|burger
+SFF-113072|308.9|Hamburger bò|cái|burger
+SFF-112009|537.4|Burger tôm|cái|hamburger
+SFF-113102|638.1|Pizza gà phô mai cỡ S|cái|
+SFF-113100|935.9|Pizza hải sản cỡ M|cái|
+SFF-113101|1111.9|Pizza bò cỡ M|cái|
+SFF-112034|1890.9|Pizza thập cẩm cỡ L|cái|
+SFF-121077|262.2|Bắp rang bơ|phần|bỏng ngô
+VPF-000343|35|Snack gói nhỏ|gói|bim bim
+VPF-000346|233|Sô cô la thanh|thanh|socola chocolate
+VPF-000341|27|Kẹo sô cô la|viên|socola
+VPF-000458|363|Hạt điều|phần|
+VPF-000457|180|Hạt dẻ cười|phần|
+VPF-000459|131|Hạt hướng dương|phần|
+SFF-112042|424.5|Sữa tươi trân châu|ly|trà sữa đường đen
+SFF-112039|271.4|Sữa chua trân châu|ly|
+SFF-112041|437.4|Sữa chua nếp cẩm|ly|
+VPF-000462|134|Cà phê sữa đá|ly|cafe bạc xỉu
+VPF-000461|75|Cà phê sữa gói 3 trong 1|gói|cafe
+SFF-211037|183.6|Cà phê dừa|ly|cafe
+SFF-113060|228.8|Cà phê trứng|ly|cafe
+VPF-000477|139|Coca Cola|lon|coke nước ngọt
+VPF-000482|133|Pepsi|lon|nước ngọt
+VPF-000483|132|7 Up|lon|seven up nước ngọt sprite
+VPF-000484|180|Bò húc|lon|redbull nước tăng lực
+VPF-000485|112|Trà bí đao|lon|
+VPF-000460|142|Bia|lon|
+HAN-123033|228.9|Nước mía|ly|
+VPF-000464|112|Nước cam vắt|ly|cam ép
+VPF-000465|64|Nước chanh|ly|đá chanh
+SFF-123029|66|Nước chanh dây|ly|chanh leo
+VPF-000466|46|Nước dừa|ly|
+HAN-121010|85.1|Nước ép dưa hấu|ly|
+HAP-221012|177.6|Nước ép thơm|ly|dứa
+VPF-000467|72|Nước ép ổi|ly|
+VPF-000469|47|Nước rau má|ly|
+VPF-000470|196|Sinh tố bơ|ly|
+VPF-000476|105|Sinh tố xoài|ly|
+VPF-000471|126|Sinh tố dưa hấu|ly|
+SFF-121003|593.2|Chè thập cẩm|ly|
+SFF-111036|145.5|Chè khúc bạch|chén|
+HAN-113039|83.8|Tàu hũ nước đường|chén|tào phớ
+SFF-113025|233.2|Trái cây dầm|ly|hoa quả dầm trái cây tô
+HAN-113085|180|Kem ốc quế vani|cây|
+HAN-113086|195.2|Kem ốc quế ca cao|cây|socola
+HAN-113080|137.2|Kem sầu riêng|phần|
+HAN-113084|139.2|Kem sữa dừa|phần|

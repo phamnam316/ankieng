@@ -91,6 +91,11 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
 .chan{text-align:center;font-size:13px;color:var(--nhat);margin-top:20px}
 @media(max-width:350px){h1{font-size:25px}.app{padding-left:12px;padding-right:12px}.truot{margin:0 -12px;padding:0 12px}.the{padding:14px}.day1 button{font-size:13.5px}.lich span{width:36px;height:36px}.lich span::before{width:28px;height:28px}.doi .lon{font-size:29px}.ngan{flex-basis:72px;width:72px}nav button{font-size:12px}.than{padding:14px}.nhom span{width:50px;height:50px}.doi svg{top:44px}}
 .net{fill:none;stroke:#2A2532;stroke-width:3.2;stroke-linecap:round}
+/* Hình trong lịch */
+.hinhngay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.hinhngay:empty{display:none}.hinhngay button{padding:0;border-radius:22px;overflow:hidden;aspect-ratio:1}.hinhngay img{display:block;width:100%;height:100%;object-fit:cover}
+.lich .cohinh span::before{background:linear-gradient(#2a253255,#2a253255),var(--h) center/cover;color:#fff;font-weight:600}
+#khungngay{scroll-margin-top:14px}
+#dhinh{width:calc(100% - 24px);max-width:520px;background:#fff}#dhinh header,#dhinh footer{flex:none}#dhinh img{display:block;width:100%;flex:0 1 auto;min-height:0;object-fit:contain;background:#F6F1FA}#dhinh footer{display:flex;gap:8px;padding:14px}#dhinh footer .nut{flex:1;padding-left:8px;padding-right:8px}
 /* Chuyển động */
 button{transition:transform .16s cubic-bezier(.3,1.6,.5,1)}button:active{transform:scale(.95)}
 .man:not([hidden]){animation:hien .22s ease-out}@keyframes hien{from{opacity:0}}
@@ -154,7 +159,7 @@ button{transition:transform .16s cubic-bezier(.3,1.6,.5,1)}button:active{transfo
 <section class="man" id="t-lich" hidden><h1>Lịch ăn uống</h1>
  <div class="the" style="background:var(--nang)"><h2>Calo trong tuần</h2><p class="chu" id="tbtuan"></p><svg id="bieudo" viewBox="0 0 320 176" role="img" aria-labelledby="tbtuan"></svg></div>
  <div class="the kinh"><div class="hd" style="margin-bottom:10px"><button class="mt" id="truoc" aria-label="Tháng trước">‹</button><h2 id="thang"></h2><button class="mt" id="sau" aria-label="Tháng sau">›</button></div><div class="lich" id="lich"></div></div>
- <div class="the kinh"><div class="hd"><h2 id="tenngay"></h2><b id="tongngay"></b></div><div id="dsngay"></div><button class="nut cam to1" id="themngay" style="margin-top:12px">Ghi bữa ăn cho ngày này</button></div>
+ <div class="the kinh" id="khungngay"><div class="hd"><h2 id="tenngay"></h2><b id="tongngay"></b></div><div class="hinhngay" id="hinhngay"></div><div id="dsngay"></div><button class="nut cam to1" id="themngay" style="margin-top:12px">Ghi bữa ăn cho ngày này</button></div>
 </section>
 <p class="chan">Calo chỉ là ước tính. Nguồn: Viện Dinh dưỡng (viendinhduong.vn), USDA FoodData Central</p>
 </div>
@@ -172,10 +177,10 @@ button{transition:transform .16s cubic-bezier(.3,1.6,.5,1)}button:active{transfo
 <dialog id="dthem" style="--m:var(--xanh)" aria-labelledby="tthem"><header><h3 id="tthem">Ghi bữa ăn</h3><p class="so" id="nthem"></p><button class="dong" data-dong aria-label="Đóng">×</button></header>
  <div class="than gd">
   <label>Ngày ăn<input class="o" type="date" id="dngay"></label>
-  <label class="chup" id="chup"><input type="file" id="fanh" accept="image/*" multiple><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Chụp hoặc chọn hình</span><small>App tự nhận món và tính calo</small></label>
-  <div id="batkey" hidden><button type="button" class="chup" id="mokey" style="width:100%"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Bật chụp hình tính calo</span><small>Dán key Gemini 1 lần trên máy này</small></button>
+  <label class="chup" id="chup"><input type="file" id="fanh" accept="image/*" multiple><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Chụp hoặc chọn hình</span><small id="chuchup"></small></label>
+  <div id="batkey" hidden><button type="button" class="nut to1" id="mokey" style="background:#F1EBFB;line-height:1.3"><span>Bật tính calo từ hình</span><small style="display:block;font-weight:400;font-size:13px">Dán key Gemini 1 lần trên máy này</small></button>
    <form class="gd" id="fkey" hidden style="margin-top:12px"><p class="ghi">Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, bấm Create API key rồi copy. Key chỉ lưu trên máy này.</p><label>Key Gemini<input class="o" id="okey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="loi" id="lkey" role="alert"></p><button class="nut cam to1" id="luukey">Lưu key</button></form></div>
-  <div class="anh" id="dsanh"></div>
+  <div id="oanh" hidden><div class="anh" id="dsanh"></div><p class="ghi" id="ghianh" role="status" style="margin-top:8px"></p></div>
   <div><label for="mota2">Gõ món đã ăn</label><div class="nhan"><textarea class="o" id="mota2" rows="2" maxlength="600" placeholder="70gr trứng, 100gr rau sống, 20ml tương ớt" autocomplete="off" enterkeyhint="send"></textarea><button type="button" class="gui" id="gui" aria-label="Tính calo"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div><div class="truot rieng" id="riengthem"></div></div>
   <div class="goiymon" id="goiymon"></div>
   <p class="loi" id="lai2" role="alert"></p>
@@ -192,6 +197,7 @@ button{transition:transform .16s cubic-bezier(.3,1.6,.5,1)}button:active{transfo
     <p class="loi" id="linfo" role="alert"></p>
     <p class="goi" id="nhacinfo" hidden></p><button class="nut cam to1">Tính mục tiêu</button>
    </form><p class="ghi" style="margin-top:12px">Phần này tùy chọn, không nhập vẫn dùng app bình thường. Đang mang thai, cho con bú hoặc có bệnh nền thì hỏi bác sĩ trước khi giảm cân nha.</p><button type="button" class="nut mo0 to1" id="xoahet" style="margin-top:8px;font-size:15px">Xóa hết dữ liệu trong app</button></div></dialog>
+<dialog id="dhinh" style="--m:var(--nang)" aria-labelledby="thinh"><header><h3 id="thinh"></h3><p class="so" id="sohinh"></p><button class="dong" data-dong aria-label="Đóng">×</button></header><img id="hinhto" alt="Hình bữa ăn"><footer><button class="nut" id="hinhtruoc">‹ Trước</button><button class="nut" id="xoahinh">Xóa hình</button><button class="nut" id="hinhsau">Sau ›</button></footer></dialog>
 <dialog id="may" aria-label="Đang quay món"></dialog>
 <div id="phao" aria-hidden="true"></div>
 <div class="bao" id="bao" role="status"></div>
@@ -392,15 +398,37 @@ function veNay() {
   $('nhacngay').innerHTML = con !== null && con < 0 ? `<p class="goi">Hôm nay vượt ${so(-con)} kcal, không sao nha</p>` : '';
 }
 
+/* ---- Hình bữa ăn: lưu trong IndexedDB của máy. Ô "nho" là hình thu nhỏ kèm ngày, ô "to" là hình lớn chỉ mở khi xem ---- */
+let dsHinh = [], xemHinh = null, henXoa = 0;
+const moKho = () => (moKho.p ??= new Promise((ok, loi) => { const r = indexedDB.open('quay-mon-hinh', 1); r.onupgradeneeded = () => { r.result.createObjectStore('nho', { keyPath: 'id' }); r.result.createObjectStore('to', { keyPath: 'id' }); }; r.onsuccess = () => ok(r.result); r.onerror = () => loi(r.error); }).catch(e => { moKho.p = null; throw e; }));
+async function khoHinh(viec, che = 'readwrite') { const db = await moKho(); return new Promise((ok, loi) => { const g = db.transaction(['nho', 'to'], che), kq = viec(g.objectStore('nho'), g.objectStore('to')); g.oncomplete = () => ok(kq && kq.result); g.onerror = g.onabort = () => loi(g.error); }); }
+const hinhCua = n => dsHinh.filter(h => h.ngay === n);
+const themHinh = async (h, to) => { await khoHinh((a, b) => { a.put(h); b.put({ id: h.id, to }); }); dsHinh.push(h); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); };
+const boHinh = async id => { await khoHinh((a, b) => { a.delete(id); b.delete(id); }); dsHinh = dsHinh.filter(h => h.id !== id); };
+const doiNgayHinh = async (id, ngay) => { const h = dsHinh.find(x => x.id === id); if (!h || h.ngay === ngay) return; await khoHinh(a => { a.put({ ...h, ngay }); }); h.ngay = ngay; };
+(async () => { try { dsHinh = (await khoHinh(a => a.getAll(), 'readonly')).filter(h => /^data:image\/jpeg;base64,[\w+/=]+$/.test(h.nho)).sort((a, b) => a.luc - b.luc); veLich(); } catch (e) {} })();
+async function moHinh(id) {
+  const h = dsHinh.find(x => x.id === id); if (!h) return; xemHinh = id; clearTimeout(henXoa); henXoa = 0; $('xoahinh').textContent = 'Xóa hình';
+  const ds = hinhCua(h.ngay), i = ds.indexOf(h); $('thinh').textContent = tenNgay(h.ngay); $('sohinh').textContent = `Hình ${i + 1} trên ${ds.length}`; $('hinhtruoc').hidden = $('hinhsau').hidden = ds.length < 2;
+  $('hinhto').src = h.nho; if (!$('dhinh').open) $('dhinh').showModal();
+  try { const r = await khoHinh((a, b) => b.get(id), 'readonly'); if (r && xemHinh === id) $('hinhto').src = r.to; } catch (e) {}
+}
+const keHinh = k => { const h = dsHinh.find(x => x.id === xemHinh); if (!h) return; const ds = hinhCua(h.ngay); moHinh(ds[(ds.indexOf(h) + k + ds.length) % ds.length].id); };
+$('hinhtruoc').onclick = () => keHinh(-1); $('hinhsau').onclick = () => keHinh(1);
+$('hinhngay').onclick = e => { const b = e.target.closest('[data-h]'); if (b) moHinh(b.dataset.h); };
+$('xoahinh').onclick = async () => { if (!henXoa) { $('xoahinh').textContent = 'Bấm lại để xóa'; henXoa = setTimeout(() => { henXoa = 0; $('xoahinh').textContent = 'Xóa hình'; }, 3000); return; }
+  clearTimeout(henXoa); henXoa = 0; try { await boHinh(xemHinh); $('dhinh').close(); veLich(); bao('Đã xóa hình'); } catch (e) { $('xoahinh').textContent = 'Chưa xóa được'; } };
+
 /* ---- Lịch ---- */
 const tachNgay = n => n.split('-').map(Number);
 const tenNgay = n => { const [y, m, d] = tachNgay(n); return n === luu.ngay ? 'Hôm nay' : `${['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][new Date(y, m - 1, d).getDay()]}, ${d}/${m}`; };
 function veLich() {
   const [y, m] = tachNgay(thangXem), mt = mucTieu(), dich = mt ? mt.mucTieu : 2000, dau0 = (new Date(y, m - 1, 1).getDay() + 6) % 7, so1 = new Date(y, m, 0).getDate();
   $('thang').textContent = `Tháng ${m}, ${y}`; $('sau').disabled = thangXem >= luu.ngay.slice(0, 7); $('sau').style.opacity = $('sau').disabled ? .35 : 1;
-  $('lich').innerHTML = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(x => `<i>${x}</i>`).join('') + '<b></b>'.repeat(dau0) + Array.from({ length: so1 }, (_, i) => { const n = ngayCua(new Date(y, m - 1, i + 1)), k = tongKcal(anNgay(luu, n));
-    return `<button data-ngay="${n}" class="${k ? '' : 'trong'} ${n === luu.ngay ? 'nay' : ''}" aria-pressed="${n === ngayXem}" aria-label="Ngày ${i + 1}, ${k ? so(k) + ' kcal' : 'chưa ghi'}" ${n > luu.ngay ? 'disabled' : ''}><span data-d="${i + 1}" style="--p:${Math.min(100, k / dich * 100)}%"></span></button>`; }).join('');
+  $('lich').innerHTML = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(x => `<i>${x}</i>`).join('') + '<b></b>'.repeat(dau0) + Array.from({ length: so1 }, (_, i) => { const n = ngayCua(new Date(y, m - 1, i + 1)), k = tongKcal(anNgay(luu, n)), h = hinhCua(n);
+    return `<button data-ngay="${n}" class="${h.length ? 'cohinh' : k ? '' : 'trong'} ${n === luu.ngay ? 'nay' : ''}" aria-pressed="${n === ngayXem}" aria-label="Ngày ${i + 1}, ${k ? so(k) + ' kcal' : 'chưa ghi'}${h.length ? `, ${h.length} hình` : ''}" ${n > luu.ngay ? 'disabled' : ''}><span data-d="${i + 1}" style="--p:${Math.min(100, k / dich * 100)}%${h.length ? `;--h:url(${h[h.length - 1].nho})` : ''}"></span></button>`; }).join('');
   $('tenngay').textContent = tenNgay(ngayXem); const t = tongKcal(anNgay(luu, ngayXem)); $('tongngay').textContent = t ? so(t) + ' kcal' : '';
+  $('hinhngay').innerHTML = hinhCua(ngayXem).map((h, i) => `<button data-h="${sach(h.id)}" aria-label="Xem hình ${i + 1}"><img src="${h.nho}" alt=""></button>`).join('');
   veDs('dsngay', 'ngay', 'Ngày này chưa ghi món nào.');
   const tuan = tuanCua(ngayXem), v = tuan.map(n => tongKcal(anNgay(luu, n))), co = v.map((k, i) => [i, k]).filter(x => x[1]);
   $('tbtuan').textContent = co.length ? `Trung bình ${so(Math.round(co.reduce((a, x) => a + x[1], 0) / co.length))} kcal mỗi ngày có ghi` : 'Ghi bữa ăn để thấy biểu đồ ở đây nha';
@@ -413,7 +441,7 @@ function veLich() {
     + (nhan ? `<rect x="${nx - 42}" y="${ny - 14}" width="84" height="25" rx="12.5" fill="#fff"/><text x="${nx}" y="${ny + 3}" text-anchor="middle" style="fill:#2A2532;font-weight:600">${nhan}</text>` : '')
     + tuan.map((n, i) => `<text x="${X(i)}" y="166" text-anchor="middle" ${i === chon ? 'style="fill:#2A2532;font-weight:600"' : ''}>${i < 6 ? 'T' + (i + 2) : 'CN'}</text>`).join('');
 }
-$('lich').onclick = e => { const b = e.target.closest('[data-ngay]'); if (b && !b.disabled) { ngayXem = b.dataset.ngay; veLich(); } };
+$('lich').onclick = e => { const b = e.target.closest('[data-ngay]'); if (b && !b.disabled) { ngayXem = b.dataset.ngay; veLich(); if (hinhCua(ngayXem).length || anNgay(luu, ngayXem).length) $('khungngay').scrollIntoView({ block: 'start', behavior: itDong() ? 'auto' : 'smooth' }); } };
 const doiThang = k => { const [y, m] = tachNgay(thangXem); thangXem = ngayCua(new Date(y, m - 1 + k, 1)).slice(0, 7); veLich(); };
 $('truoc').onclick = () => doiThang(-1); $('sau').onclick = () => doiThang(1);
 $('themngay').onclick = () => moThem(ngayXem);
@@ -421,7 +449,7 @@ $('themngay').onclick = () => moThem(ngayXem);
 /* ---- Ghi bữa ăn: chụp hình hoặc gõ món kèm lượng, app tự tính calo ---- */
 // AI: mở trên claude.ai thì dùng Claude, mở nơi khác thì dùng Gemini với key người dùng tự dán (chỉ lưu trên máy, KHÔNG ghi key vào code)
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite', KHOA_KEY = 'angi-key-gemini';
-let anh = [], ketQua = [], anhNho = null, huy = null, sample = null, ai = null, coAnh = false, dangCho = !!window.claude;
+let anh = [], ketQua = [], huy = null, sample = null, ai = null, coAnh = false, dangCho = !!window.claude;
 const docKey = () => { try { return localStorage.getItem(KHOA_KEY) || ''; } catch (e) { return ''; } };
 // Link cài sẵn: ...#key=XXX. Phần sau dấu # không gửi lên máy chủ; lưu xong thì xóa khỏi thanh địa chỉ.
 if (!window.claude && location.hash.startsWith('#key=')) {
@@ -453,7 +481,7 @@ $('fkey').onsubmit = async e => {
     localStorage.setItem(KHOA_KEY, k); $('okey').value = ''; $('fkey').hidden = true; batGemini(); veGoiY(); bao('Đã bật chụp hình');
   } catch (x) { $('lkey').textContent = 'Không nối được tới Google hoặc máy không lưu được key. Thử lại nha.'; } finally { nut.disabled = false; nut.textContent = 'Lưu key'; }
 };
-const goKey = () => { try { localStorage.removeItem(KHOA_KEY); } catch (e) {} if (ai === 'gemini') { batGemini(); anh = []; veAnh(); } };
+const goKey = () => { try { localStorage.removeItem(KHOA_KEY); } catch (e) {} if (ai === 'gemini') { batGemini(); veAnh(); } };
 $('linkkey').onclick = async () => {
   const link = location.origin + location.pathname + '#key=' + docKey();
   try { await navigator.clipboard.writeText(link); bao('Đã copy, chỉ gửi cho người yêu nha'); } catch (e) { $('lai2').textContent = 'Máy không cho copy tự động, thử mở bằng Safari hoặc Chrome nha'; }
@@ -469,8 +497,8 @@ Chỉ trả JSON: {"mon":[{"ten":"tên món tiếng Việt ngắn gọn","gram":
   return ai === 'gemini' ? goiGemini(lenh, hinh, signal) : sample.json(lenh, { ...(hinh.length ? { images: hinh.map(a => a.blob) } : {}), signal, cache: false });
 }
 function veQuyen() {
-  $('chup').hidden = !(coAnh || (dangCho && window.claude)); $('batkey').hidden = !!window.claude || coAnh; $('gokey').hidden = $('linkkey').hidden = $('ghilink').hidden = ai !== 'gemini';
-  $('phantich').hidden = !(ai && anh.length);
+  $('chuchup').textContent = coAnh ? 'Lưu vào lịch và tính calo' : 'Lưu vào lịch để xem lại'; $('batkey').hidden = !!window.claude || coAnh; $('gokey').hidden = $('linkkey').hidden = $('ghilink').hidden = ai !== 'gemini';
+  $('phantich').hidden = !(coAnh && anh.some(a => !a.xong));
   $('ghiai').textContent = ai === 'claude' ? 'Hình, và món nào app chưa biết, được gửi cho Claude để ước lượng. Nhật ký chỉ lưu trên máy này.'
     : ai === 'gemini' ? 'Hình, và món nào app chưa biết, được gửi cho Google Gemini để ước lượng. Google có thể dùng dữ liệu này để cải thiện dịch vụ, nên đừng chụp dính mặt người hay giấy tờ. Nhật ký chỉ lưu trên máy này.' : 'Nhật ký chỉ lưu trên máy này.';
 }
@@ -522,28 +550,31 @@ async function guiCau() {
 }
 $('fnhanh').onsubmit = e => { e.preventDefault(); const c = $('nhanh').value.trim(); if (!c) return; $('nhanh').value = ''; $('nhanh').blur(); moThem(); $('mota2').value = c; guiCau(); };
 const ngayGhi = () => { const n = $('dngay').value; return /^\d{4}-\d\d-\d\d$/.test(n) && n <= luu.ngay ? n : luu.ngay; };
-$('dngay').onchange = () => { $('dngay').value = ngayGhi(); $('nthem').textContent = tenNgay(ngayGhi()); };
-const veAnh = () => { veQuyen(); $('dsanh').hidden = !anh.length; $('dsanh').innerHTML = anh.map((a, i) => `<button type="button" data-a="${i}" aria-label="Bỏ hình ${i + 1}"><img src="${a.nho}" alt=""><i>×</i></button>`).join(''); };
+$('dngay').onchange = () => { $('dngay').value = ngayGhi(); $('nthem').textContent = tenNgay(ngayGhi()); chuyenNgay(); };
+async function chuyenNgay() { const n = ngayGhi(); try { for (const a of anh) if (a.id) await doiNgayHinh(a.id, n); } catch (e) { $('lai2').textContent = 'Chưa chuyển được hình qua ngày này, thử lại nha'; } veAnh(); veLich(); }
+const veAnh = () => { veQuyen(); $('oanh').hidden = !anh.length; $('ghianh').textContent = anh.every(a => a.id) ? `Hình đã lưu vào lịch, ${tenNgay(ngayGhi())}. Bấm × để bỏ.` : 'Máy này không lưu được hình vào lịch, có thể đang ở chế độ ẩn danh hoặc hết chỗ.'; $('dsanh').innerHTML = anh.map((a, i) => `<button type="button" data-a="${i}" aria-label="Bỏ hình ${i + 1}"><img src="${a.nho}" alt=""><i>×</i></button>`).join(''); };
 async function thuNho(f) {
   const u = URL.createObjectURL(f);
   try { const im = new Image(); im.src = u; await im.decode();
     const ve1 = (canh, vuong) => { const c = document.createElement('canvas'), w = im.naturalWidth, h = im.naturalHeight, x = c.getContext('2d'); if (vuong) { const s = Math.min(w, h); c.width = c.height = canh; x.drawImage(im, (w - s) / 2, (h - s) / 2, s, s, 0, 0, canh, canh); } else { const t = Math.min(1, canh / Math.max(w, h)); c.width = Math.round(w * t); c.height = Math.round(h * t); x.drawImage(im, 0, 0, c.width, c.height); } return c; };
-    return { blob: await new Promise(r => ve1(1280).toBlob(r, 'image/jpeg', .82)), nho: ve1(112, true).toDataURL('image/jpeg', .6) };
+    return { blob: await new Promise(r => ve1(1280).toBlob(r, 'image/jpeg', .82)), nho: ve1(400, true).toDataURL('image/jpeg', .7), to: ve1(1080).toDataURL('image/jpeg', .78) };
   } finally { URL.revokeObjectURL(u); }
 }
 $('fanh').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; $('lai2').textContent = fs.length + anh.length > 4 ? 'Chỉ lấy 4 hình đầu nha' : '';
-  for (const f of fs.slice(0, 4 - anh.length)) try { anh.push(await thuNho(f)); } catch (x) { $('lai2').textContent = 'Có hình không mở được, thử hình khác nha'; } veAnh(); };
-$('dsanh').onclick = e => { const b = e.target.closest('[data-a]'); if (b) { anh.splice(+b.dataset.a, 1); veAnh(); } };
+  for (const f of fs.slice(0, 4 - anh.length)) try { const a = await thuNho(f), h = { id: 'h' + Date.now() + Math.random().toString(36).slice(2, 7), ngay: ngayGhi(), luc: Date.now(), nho: a.nho };
+    try { await themHinh(h, a.to); a.id = h.id; ngayXem = h.ngay; thangXem = h.ngay.slice(0, 7); } catch (x) {} delete a.to;
+    if ($('dthem').open) anh.push(a); } catch (x) { $('lai2').textContent = 'Có hình không mở được, thử hình khác nha'; } chuyenNgay(); };
+$('dsanh').onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = anh[+b.dataset.a]; try { if (a.id) await boHinh(a.id); anh = anh.filter(x => x !== a); } catch (x) { $('lai2').textContent = 'Chưa bỏ được hình, thử lại nha'; } veAnh(); veLich(); };
 $('phantich').onclick = async () => {
   const chu = $('mota2').value.trim(); if (!chu && !anh.length) { $('lai2').textContent = 'Chụp hình hoặc gõ món đã ăn trước nha'; return; }
-  const nut = $('phantich'); nut.disabled = true; nut.textContent = 'Đang xem bữa ăn...'; $('lai2').textContent = ''; huy = new AbortController(); const day = huy;
+  const hinh = anh.filter(a => !a.xong), nut = $('phantich'); nut.disabled = true; nut.textContent = 'Đang xem bữa ăn...'; $('lai2').textContent = ''; huy = new AbortController(); const day = huy;
   try {
-    const kq = await hoiAi(chu, anh, day.signal);
+    const kq = await hoiAi(chu, hinh, day.signal);
     if (day.signal.aborted) return;
     const ds = donKetQua(kq);
     if (!ds.length) { $('lai2').textContent = 'AI không nhận ra món nào. Thử hình rõ hơn hoặc gõ tên món nha.'; return; }
     ketQua.push(...thanhMonAi(ds));
-    if (anh[0]) anhNho = anh[0].nho; anh = []; $('mota2').value = ''; veAnh(); veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    hinh.forEach(a => { a.xong = true; }); $('mota2').value = ''; veAnh(); veGoiY(); veAi(); $('dachon').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   } catch (x) { if (day.signal.aborted) return;
     $('lai2').textContent = loiAi(x);
   } finally { nut.disabled = false; nut.textContent = 'Phân tích hình'; }
@@ -564,10 +595,10 @@ $('dsai').addEventListener('change', e => { const li = e.target.closest('li'); i
 $('dsai').onclick = e => { const b = e.target.closest('button'), li = e.target.closest('li'); if (!b) return; const i = +li.dataset.i, m = ketQua[i];
   if ('x' in b.dataset) { ketQua.splice(i, 1); return veAi(); }
   const s = buocCua(m); m.luong = Math.max(s, Math.round(((m.luong || 0) + s * +b.dataset.b) * 100) / 100); li.querySelector('input').value = String(m.luong).replace('.', ','); suaDong(li); };
-function ghiNgay(ds) { const n = ngayGhi(); dungNgay(); datNgay(n, [...anNgay(luu, n), ...ds]); ngayXem = n; thangXem = n.slice(0, 7); anh = []; ketQua = []; anhNho = null; $('mota2').value = ''; $('dthem').close(); ve(); bao(n === luu.ngay ? 'Đã ghi vào hôm nay' : `Đã ghi vào ${tenNgay(n)}`); }
+function ghiNgay(ds) { const n = ngayGhi(); dungNgay(); datNgay(n, [...anNgay(luu, n), ...ds]); ngayXem = n; thangXem = n.slice(0, 7); anh = []; ketQua = []; $('mota2').value = ''; $('dthem').close(); ve(); bao(n === luu.ngay ? 'Đã ghi vào hôm nay' : `Đã ghi vào ${tenNgay(n)}`); }
 $('luuai').onclick = () => { const sai = ketQua.find(m => !luongDung(m.luong, m.dv[m.chon])); if (sai) { $('lluu').textContent = `Xem lại lượng của ${sai.ten} nha`; return; }
-  ghiNgay(ketQua.map((m, i) => { const v = m.dv[m.chon]; return { ten: /^(g|ml)$/.test(v.ten) || (m.luong === 1 && m.chon === 0) ? m.ten : `${m.ten} (${String(m.luong).replace('.', ',')} ${v.ten})`, kcal: kcalDaAn(m), gram: Math.round(m.luong * v.gram1), ...(m.ai ? { ai: true } : {}), ...(i === ketQua.findIndex(x => x.ai) && anhNho ? { anh: anhNho } : {}) }; })); };
-$('dthem').addEventListener('close', () => { if (huy) huy.abort(); ketQua = []; anh = []; anhNho = null; $('mota2').value = ''; $('tenmon').value = ''; });
+  ghiNgay(ketQua.map(m => { const v = m.dv[m.chon]; return { ten: /^(g|ml)$/.test(v.ten) || (m.luong === 1 && m.chon === 0) ? m.ten : `${m.ten} (${String(m.luong).replace('.', ',')} ${v.ten})`, kcal: kcalDaAn(m), gram: Math.round(m.luong * v.gram1), ...(m.ai ? { ai: true } : {}) }; })); };
+$('dthem').addEventListener('close', () => { if (huy) huy.abort(); if (anh.some(a => a.id)) bao('Hình đã lưu trong Lịch'); ketQua = []; anh = []; $('mota2').value = ''; $('tenmon').value = ''; });
 
 /* ---- Mục tiêu ---- */
 function veNut() {
@@ -587,7 +618,7 @@ $('finfo').onsubmit = e => { e.preventDefault(); const t = kiemTraThongTin({ tuo
 /* ---- Chung ---- */
 document.addEventListener('click', e => { const x = e.target.closest('[data-ds]'), mo = e.target.closest('[data-mo]');
   if (mo) return moThem(tab === 'lich' ? ngayXem : null);
-  if (e.target.closest('[data-dong]') || e.target === $('dthem') || e.target === $('dmt')) return e.target.closest('dialog').close();
+  if (e.target.closest('[data-dong]') || e.target === $('dthem') || e.target === $('dhinh') || e.target === $('dmt')) return e.target.closest('dialog').close();
   if (!x) return; const k = x.dataset.ds, ds = dsCua(k);
   if (x.dataset.xem) return moTo({ kieu: 'xem', m: ds[+x.dataset.xem] });
   const con = ds.filter((_, i) => i !== +x.dataset.i); if (k === 'bua') luu.bua = con; else datNgay(k === 'hom' ? luu.ngay : ngayXem, con); ve(); });
@@ -598,9 +629,9 @@ $('fcom').onsubmit = e => { e.preventDefault(); const g = docSo($('gcom').value)
 $('quaquay').onclick = () => doiTab('quay');
 let cho = 0, luc = 0;
 const CHU_XOA = $('xoahet').textContent;
-$('xoahet').onclick = () => { if (!cho) { luc = Date.now(); $('xoahet').textContent = 'Bấm lần nữa để xóa thật, gồm cả lịch và key'; cho = setTimeout(() => { cho = 0; $('xoahet').textContent = CHU_XOA; }, 4000); return; }
+$('xoahet').onclick = () => { if (!cho) { luc = Date.now(); $('xoahet').textContent = 'Bấm lần nữa để xóa thật, gồm cả lịch, hình và key'; cho = setTimeout(() => { cho = 0; $('xoahet').textContent = CHU_XOA; }, 4000); return; }
   if (Date.now() - luc < 700) return; // bấm đúp lỡ tay thì không tính là xác nhận
-  clearTimeout(cho); cho = 0; $('xoahet').textContent = CHU_XOA; $('dmt').close(); luu = moi(); goKey(); $('finfo').reset(); nhapInfo = { gioi: 'nu', thamHut: '0' }; ve(); bao('Đã xóa hết dữ liệu'); };
+  clearTimeout(cho); cho = 0; $('xoahet').textContent = CHU_XOA; $('dmt').close(); luu = moi(); goKey(); dsHinh = []; khoHinh((a, b) => { a.clear(); b.clear(); }).catch(() => bao('Chưa xóa được hình, thử lại nha')); $('finfo').reset(); nhapInfo = { gioi: 'nu', thamHut: '0' }; ve(); bao('Đã xóa hết dữ liệu'); };
 function ve() { ghi(); veRieng(); veChon(); veNay(); veLich(); }
 function doiTab(t) { tab = t; ['nay', 'quay', 'tim', 'lich'].forEach(k => { $('t-' + k).hidden = k !== t; });
   document.querySelectorAll('[data-t]').forEach(b => (b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); veChon(); scrollTo(0, 0); }

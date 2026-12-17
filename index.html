@@ -44,6 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 .rieng{margin-top:10px!important}.rieng:empty{display:none}.rieng button{background:#fff;line-height:1.25;border:1px solid var(--vien)}.rieng small{color:var(--nhat);font-weight:400;font-size:13px}
 .dat{background:#F6F1FA;border-radius:24px;padding:15px;margin:4px 0 12px}.dat .nhan{margin-top:8px}.dat .nut{flex:none}
 .ql summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--nhat)}
+#muc{display:grid;grid-template-columns:repeat(6,1fr);border-radius:28px}#muc button{min-width:0;padding:0}
 /* Quay */
 .khung{position:relative;height:204px;border-radius:32px;background:var(--mau);overflow:hidden;padding:20px 22px}
 .khung .lon{display:block;font-size:68px;font-weight:500;line-height:1;letter-spacing:-3px}.khung p{max-width:150px;line-height:1.35;font-size:15px}
@@ -51,7 +52,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 @keyframes lac{20%{transform:rotate(-10deg)}45%{transform:rotate(9deg) translateY(-10px)}72%{transform:rotate(-5deg)}}
 .nhom{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nhom button{font-size:13px;line-height:1.3;padding:0;white-space:nowrap;color:var(--nhat)}
 .nhom span{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 5px;border-radius:22px;background:#ffffffb8;font-size:26px}
-.nhom [aria-pressed=true]{color:var(--ink);font-weight:600}.nhom [aria-pressed=true] span{background:var(--m)}.nhom :disabled{opacity:.35}
+.nhom [aria-pressed=true]{color:var(--ink);font-weight:600}.nhom [aria-pressed=true] span{background:var(--m)}.nhom .mo1{opacity:.5}
 /* Tìm */
 .truot{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.truot::-webkit-scrollbar{display:none}
 .truot button{flex:none;background:#ffffffb8;border-radius:99px;padding:0 16px;font-size:14px;font-weight:500}.truot [aria-pressed=true]{background:var(--cam)}
@@ -183,12 +184,12 @@ dialog header,dialog footer{flex:none}dialog header{background:var(--m);padding:
 <script src="calc.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const MAU = { rau: 'var(--la)', thit: 'var(--dao)', ca: 'var(--xanh)', canh: 'var(--nang)', bot: 'var(--tim)', vat: 'var(--nang)' };
+const MAU = { rau: 'var(--la)', thit: 'var(--dao)', ca: 'var(--xanh)', canh: 'var(--nang)', bot: 'var(--tim)', com: 'var(--nang)', banh: 'var(--dao)', vat: 'var(--nang)', ngot: 'var(--tim)', uong: 'var(--xanh)' };
 const KHOA = 'quay-mon', so = n => n.toLocaleString('vi-VN');
 const sach = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const homNay = () => ngayCua(new Date());
 const moi = () => ({ ngay: homNay(), info: null, bua: [], daAn: [], lich: {}, rieng: [] });
-let luu = moi(), tab = 'nay', kieuQuay = 'mon', muc = 200, nhom = 'rau', vuaRoi = null, cmuc = 500, coCom = false, comboCu = null, dangXem = null, nhapInfo = { gioi: 'nu', thamHut: '0' }, ngayXem = homNay(), thangXem = ngayXem.slice(0, 7);
+let luu = moi(), tab = 'nay', kieuQuay = 'mon', muc = 200, nhom = 'rau', ganDay = [], cmuc = 500, coCom = false, comboCu = null, dangXem = null, nhapInfo = { gioi: 'nu', thamHut: '0' }, ngayXem = homNay(), thangXem = ngayXem.slice(0, 7);
 try { luu = { ...luu, ...JSON.parse(localStorage.getItem(KHOA)) }; } catch (e) {}
 if (luu.info) nhapInfo = { gioi: luu.info.gioi, thamHut: luu.info.thamHut };
 const ghi = () => { try { localStorage.setItem(KHOA, JSON.stringify(luu)); } catch (e) { bao('Máy không lưu được dữ liệu, kiểm tra bộ nhớ trình duyệt nha'); } };
@@ -207,11 +208,11 @@ function veChon() {
   document.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === kieuQuay));
   $('q-mon').hidden = kieuQuay !== 'mon'; $('q-combo').hidden = kieuQuay !== 'combo';
   if (kieuQuay === 'mon') {
-    const mt = mucTieu(), co = Object.fromEntries(Object.keys(NHOM).map(n => [n, monHopLe(n, muc).length]));
+    const mt = mucTieu(), co = Object.fromEntries(Object.keys(NHOM).map(n => [n, dsQuay(n, muc).length]));
     if (nhom && !co[nhom]) nhom = null;
     $('muc').innerHTML = nutMuc(MUC_CALO, muc, () => true, mt ? mucGoiY(conLai(mt.mucTieu, luu.daAn)) : null);
-    $('nhom').innerHTML = Object.entries(NHOM).map(([k, n]) => `<button data-n="${k}" style="--m:${MAU[k]}" aria-pressed="${k === nhom}" ${co[k] ? '' : 'disabled'}><span>${n.hinh}</span>${n.ten}</button>`).join('');
-    veKhung(muc, nhom ? `kcal cho 1 món ${NHOM[nhom].ten.toLowerCase()}` : 'kcal, chọn nhóm món bên dưới nha', MAU[nhom] || MAU.vat); $('quay').disabled = !nhom;
+    $('nhom').innerHTML = Object.entries(NHOM).map(([k, n]) => `<button data-n="${k}" style="--m:${MAU[k]}" aria-pressed="${k === nhom}" ${co[k] ? '' : 'class="mo1"'}><span>${n.hinh}</span>${n.ten}</button>`).join('');
+    veKhung(muc, nhom ? `kcal, ${co[nhom]} món ${NHOM[nhom].ten.toLowerCase()}` : 'kcal, chọn nhóm món bên dưới nha', MAU[nhom] || MAU.vat); $('quay').disabled = !nhom;
   } else {
     const ok = coCombo(coCom, cmuc); $('cmuc').innerHTML = nutMuc(MUC_COMBO, cmuc, m => coCombo(coCom, m));
     document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.c === '1') === coCom));
@@ -224,13 +225,15 @@ function lac() { $('khung').classList.remove('lac'); void $('khung').offsetWidth
 const dongNL = ds => '<ul class="nl">' + ds.map(d => { const t = THUC_PHAM[d.khoa];
   return `<li><span>${t.ten}<small>${[t.trangThai, t.ghiChu].filter(Boolean).join(', ')}</small></span><i>${d.gram}g</i><i>${d.kcal} kcal</i></li>`; }).join('') + '</ul>';
 const cachNau = m => `<p class="ghi"><b>${CACH[m.cach].ten}.</b> ${CACH[m.cach].huongDan}</p>`;
-const layMon = m => ({ ten: m.ten, kcal: m.kcal, gram: m.gram, dong: m.dong });
-const dau = (ten, kcal, gram, mau) => { $('to').style.setProperty('--m', mau); return `<header><h3 id="tento">${sach(ten)}</h3><p class="so"><b>${so(kcal)}</b> kcal, ${so(gram)}g đồ ăn</p><button class="dong" data-v="dong" aria-label="Đóng">×</button></header>`; };
+const layMon = m => ({ ten: m.ten, kcal: m.kcal, ...(m.gram ? { gram: m.gram } : {}), ...(m.dong ? { dong: m.dong } : {}) });
+const dau = (ten, kcal, gram, mau, phan) => { $('to').style.setProperty('--m', mau); return `<header><h3 id="tento">${sach(ten)}</h3><p class="so"><b>${so(kcal)}</b> kcal, ${phan || so(gram) + 'g đồ ăn'}</p><button class="dong" data-v="dong" aria-label="Đóng">×</button></header>`; };
 const AN_LUON = '<button class="nut ca" data-v="an">Ăn luôn, ghi vào hôm nay</button>';
 let giu = []; // id món đang giữ trong combo
 function veTo() {
   const x = dangXem; let h;
   if (x.kieu === 'mon') h = dau(x.m.ten, x.m.kcal, x.m.gram, MAU[x.m.nhom]) + `<div class="than">${cachNau(x.m)}${dongNL(x.m.dong)}</div><footer><button class="nut" data-v="lai">Quay lại</button><button class="nut cam" data-v="lay">Chọn món này</button>${AN_LUON}</footer>`;
+  if (x.kieu === 'phan') { const m = x.m, p = m.gram ? `phần ${m.gram}g` : `1 ${m.dv}`;
+    h = dau(m.ten, m.kcal, 0, MAU[m.nhom], p) + `<div class="than"><p class="ghi">Calo tính cho ${p}, theo bảng Viện Dinh dưỡng. Ăn nhiều hay ít hơn thì ghi ở mục Vừa ăn gì đó nha.</p></div><footer class="${x.tim ? 'mot' : ''}">${x.tim ? '' : '<button class="nut" data-v="lai">Quay lại</button>'}<button class="nut cam" data-v="lay">Chọn món này</button>${AN_LUON}</footer>`; }
   if (x.kieu === 'combo') h = dau('Combo 3 món', x.c.kcal, x.c.gram, MAU.bot) + `<div class="than">${x.c.mon.map(m => `<details class="phan" style="--m:${MAU[m.nhom]}"><summary><span>${m.id === 'com' ? '🍚' : NHOM[m.nhom].hinh}</span><b>${m.ten}<small>${m.gram}g, ${m.kcal} kcal</small></b>${m.id === 'com' ? '' : `<button type="button" class="giu" data-giu="${m.id}" aria-label="Giữ ${m.ten}" aria-pressed="${giu.includes(m.id)}">${giu.includes(m.id) ? 'Đang giữ' : 'Giữ'}</button>`}</summary>${cachNau(m)}${dongNL(m.dong)}</details>`).join('')}<p class="ghi">Bấm vào món để xem cách nấu. Bấm Giữ món bạn thích rồi Quay lại để đổi món kia.</p></div><footer><button class="nut" data-v="lai">Quay lại</button><button class="nut cam" data-v="lay">Chọn combo này</button>${AN_LUON}</footer>`;
   if (x.kieu === 'tim') { const m = x.m = tinhMon(x.goc, x.muc);
     h = dau(m.ten, m.kcal, m.gram, MAU[m.nhom]) + `<div class="than"><div class="day1" style="margin-bottom:12px" role="group" aria-label="Mức calo">${nutMuc(mucCuaMon(x.goc), x.muc, () => true)}</div>${cachNau(m)}${dongNL(m.dong)}</div><footer class="mot"><button class="nut cam" data-v="lay">Chọn món này</button>${AN_LUON}</footer>`; }
@@ -240,12 +243,13 @@ function veTo() {
   $('to').innerHTML = h;
 }
 const moTo = x => { dangXem = x; veTo(); if (!$('to').open) $('to').showModal(); };
+const nho = (...id) => { ganDay = [...ganDay, ...id].slice(-40); }; // món vừa ra thì chưa ra lại ngay
 function quayMon() {
-  const m = quay(nhom, muc, vuaRoi);
+  const m = quayMoi(nhom, muc, ganDay);
   if (!m) return bao('Mức này chỉ có 1 món thôi nha');
-  vuaRoi = m.id; return { kieu: 'mon', m };
+  nho(m.id); return { kieu: m.dong ? 'mon' : 'phan', m };
 }
-function quayBo() { const c = quayCombo(coCom, cmuc, comboCu, giu); if (!c) return bao(giu.length ? 'Hết món để đổi, bỏ giữ 1 món nha' : 'Mức này chỉ có 1 combo thôi nha'); comboCu = c.khoa; return { kieu: 'combo', c }; }
+function quayBo() { const c = quayCombo(coCom, cmuc, comboCu, giu, ganDay); if (!c) return bao(giu.length ? 'Hết món để đổi, bỏ giữ 1 món nha' : 'Mức này chỉ có 1 combo thôi nha'); comboCu = c.khoa; nho(...c.mon.map(m => m.id)); return { kieu: 'combo', c }; }
 const bamQuay = f => () => { const x = f(); if (!x) return; lac(); setTimeout(() => moTo(x), matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 430); };
 $('quay').onclick = bamQuay(quayMon);
 $('cquay').onclick = () => { giu = []; bamQuay(quayBo)(); };
@@ -284,17 +288,20 @@ function veTim() {
   const coTen = new Set([...av.map(a => THUC_PHAM[a.khoa].ten), ...r.mon.map(m => m.ten)]);
   traCuu = tu.length ? tu.flatMap(t => timDaAn(t, 40, luu.rieng)).filter((x, i, ds) => !coTen.has(x.ten) && ds.findIndex(y => y.ten === x.ten) === i).slice(0, 60) : [];
   if (traCuu.length && !r.du && tu.length === 1) r.du = true;
-  const tong = av.length + r.mon.length + traCuu.length;
+  const phan = tu.length ? [] : monPhan().filter(m => !coTen.has(m.ten)); // chưa gõ gì thì bày ra hết
+  const tong = av.length + r.mon.length + traCuu.length + phan.length;
   $('sokq').textContent = !tong ? 'Chưa có món nào. Thử gõ nguyên liệu khác, ví dụ trứng, đậu hũ, cá thu.' : r.du || !r.mon.length ? `${tong} món` : `Không món nào có đủ, đây là ${tong} món gần nhất`;
   $('dskq').innerHTML = av.map(a => `<button data-av="${a.khoa}" data-g="${a.gram}" style="--m:${MAU.vat}"><span>${LOAI_AN_VAT[a.loai].hinh}</span><div>${THUC_PHAM[a.khoa].ten}<small>${THUC_PHAM[a.khoa].kcal} kcal/100g</small></div></button>`).join('')
     + r.mon.map(m => { const l = mucCuaMon(m); return `<button data-id="${m.id}" style="--m:${MAU[m.nhom]}"><span>${NHOM[m.nhom].hinh}</span><div>${m.ten}<small>${l.length > 1 ? l[0] + ' đến ' + l[l.length - 1] : l[0]} kcal</small></div></button>`; }).join('')
-    + traCuu.map((x, i) => { const v = x.dv[0], g = v.ten === 'g'; return `<button data-tc="${i}" style="--m:#fff"><span>${g ? '🥣' : '🍽️'}</span><div>${sach(x.ten)}<small>${so(Math.round(v.kcal1 * (g ? 100 : 1)))} kcal/${g ? '100g' : v.ten}</small></div></button>`; }).join('');
+    + traCuu.map((x, i) => { const v = x.dv[0], g = v.ten === 'g'; return `<button data-tc="${i}" style="--m:#fff"><span>${g ? '🥣' : '🍽️'}</span><div>${sach(x.ten)}<small>${so(Math.round(v.kcal1 * (g ? 100 : 1)))} kcal/${g ? '100g' : v.ten}</small></div></button>`; }).join('')
+    + phan.map(m => `<button data-ph="${m.id}" style="--m:${MAU[m.nhom]}"><span>${NHOM[m.nhom].hinh}</span><div>${sach(m.ten)}<small>${so(m.kcal)} kcal/${m.gram ? m.gram + 'g' : m.dv}</small></div></button>`).join('');
 }
 $('tu').oninput = veTim;
 $('nlnhanh').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.nl, ds = tachTu(), i = ds.findIndex(x => x.toLowerCase() === n.toLowerCase());
   if (i < 0) ds.push(n); else ds.splice(i, 1); $('tu').value = ds.join(', '); veTim(); };
 $('dskq').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tc) { moThem(); ketQua.push({ ...traCuu[+b.dataset.tc] }); veAi(); return; }
+  if (b.dataset.ph) return moTo({ kieu: 'phan', tim: true, m: monPhan().find(m => m.id === b.dataset.ph) });
   if (b.dataset.av) return moTo({ kieu: 'vat', khoa: b.dataset.av, gram: +b.dataset.g });
   const goc = MON[b.dataset.id], g = kcalGoc(goc); moTo({ kieu: 'tim', goc, muc: mucCuaMon(goc).reduce((x, y) => (Math.abs(y - g) < Math.abs(x - g) ? y : x)) }); };
 
@@ -306,7 +313,7 @@ const veDs = (id, k, trong) => { const d = dsCua(k); $(id).innerHTML = d.length 
 function veNay() {
   const g = luu.bua.reduce((t, m) => t + (m.gram || 0), 0), an = tongKcal(luu.daAn), r = luu.info && mucTieuNgay(luu.info);
   veDs('bua', 'bua', '');
-  if (luu.bua.length) $('bua').innerHTML += `<p class="hd" style="padding:8px 0"><b>Tổng ${so(g)}g</b><b>${so(tongKcal(luu.bua))} kcal</b></p>${g < 400 ? '<p class="goi">Thêm rau hoặc canh cho no nha 🥬</p>' : ''}`;
+  if (luu.bua.length) $('bua').innerHTML += `<p class="hd" style="padding:8px 0"><b>Tổng${g ? ` ${so(g)}g` : ''}</b><b>${so(tongKcal(luu.bua))} kcal</b></p>${g < 400 && luu.bua.every(m => m.gram) ? '<p class="goi">Thêm rau hoặc canh cho no nha 🥬</p>' : ''}`;
   $('dem').hidden = $('thebua').hidden = !luu.bua.length; $('choquay').hidden = !!luu.bua.length; $('fcom').hidden = luu.bua.some(m => m.ten === 'Cơm trắng'); $('dem').textContent = luu.bua.length;
   veDs('hom', 'hom', 'Chưa ghi món nào.');
   const con = r && r.mucTieu ? conLai(r.mucTieu, luu.daAn) : null, ti = con === null ? 0 : Math.min(1, an / r.mucTieu), cung = Math.PI * 60;
@@ -531,7 +538,7 @@ function doiTab(t) { tab = t; ['nay', 'quay', 'tim', 'lich'].forEach(k => { $('t
 $('nav').onclick = e => { const b = e.target.closest('[data-t]'); if (b) doiTab(b.dataset.t); };
 $('kieuquay').onclick = e => { const b = e.target.closest('button'); if (b) { kieuQuay = b.dataset.q; veChon(); } };
 $('muc').onclick = e => { const b = e.target.closest('button'); if (b) { muc = +b.dataset.m; veChon(); } };
-$('nhom').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { nhom = b.dataset.n; veChon(); } };
+$('nhom').onclick = e => { const b = e.target.closest('button'); if (!b) return; nhom = b.dataset.n; if (!dsQuay(nhom, muc).length) { muc = MUC_CALO.filter(m => dsQuay(nhom, m).length).reduce((x, y) => (Math.abs(y - muc) < Math.abs(x - muc) ? y : x)); bao(`Đã chuyển qua ${muc} kcal cho có món nha`); } veChon(); };
 $('cmuc').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { cmuc = +b.dataset.m; veChon(); } };
 $('ckieu').onclick = e => { const b = e.target.closest('button'); if (b) { coCom = b.dataset.c === '1'; veChon(); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { dungNgay(); ve(); } });

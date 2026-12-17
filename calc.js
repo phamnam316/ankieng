@@ -1,7 +1,7 @@
 // Toàn bộ phần tính toán. Không đụng tới giao diện nên test được bằng Node.
 const D = typeof module !== 'undefined' ? require('./data.js') : { THUC_PHAM, CACH, NHOM, MON, LOAI_AN_VAT, AN_VAT, MON_NGOAI, KHO_NL, KHO_MON };
 
-const MUC_CALO = [100, 150, 200, 250, 300, 400, 500, 600];
+const MUC_CALO = [100, 150, 200, 250, 300, 400, 500, 600, 700, 800, 1000];
 const HE_SO = [0.75, 1.3];
 const VAN_DONG = { it: 1.2, nhe: 1.375, vua: 1.55, nhieu: 1.725 };
 const THAM_HUT = { 0: 0, nhe: 0.10, vua: 0.15 };
@@ -17,7 +17,8 @@ function nguyenLieuGoc(mon) {
   return dau > 0 ? [...mon.nl, ['dauan', dau]] : mon.nl;
 }
 
-const kcalGoc = mon => nguyenLieuGoc(mon).reduce((t, [k, g]) => t + g * D.THUC_PHAM[k].kcal / 100, 0);
+const nhoKcal = new Map();
+const kcalGoc = mon => { if (!nhoKcal.has(mon)) nhoKcal.set(mon, nguyenLieuGoc(mon).reduce((t, [k, g]) => t + g * D.THUC_PHAM[k].kcal / 100, 0)); return nhoKcal.get(mon); };
 
 function lamTron(khoa, gram) {
   const t = D.THUC_PHAM[khoa];
@@ -54,13 +55,51 @@ function quay(nhom, muc, idVuaRoi) {
   return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
 }
 
+// ----- Món tính theo phần (bảng món ăn của Viện) để quay chung với món nấu -----
+// Không biết gram nên không chia nhỏ, chỉ xếp vào mức calo gần nhất và luôn hiện đúng số của Viện.
+// Không đem ra quay: phần cho nhiều người, đồ nêm, rượu bia, tên lạ hoặc trùng với món khác
+const KHONG_QUAY = /lẩu|rượu|^bia|bò húc|hành củ|kiệu|củ sắn|cá ngừ sống|heo mẹt|cơm trắng|bình dân|cơm bụi|hộp|cuốn bỗng|bánh đa(?! cua)|bánh tẻ|bánh cốm|cốm làng|nhộng|trạch|bao tử luộc|tiệt trùng|thanh trùng|sữa bột|đặc có đường|váng sữa|trà neste|vitamin|vfresh|3 trong 1|monte|set |dồi|phá lấu|huyết luộc|mì chờ|mì trọn|bánh gối chiên|bánh cam (mè|ngọt|mật|mặn|đường)|bánh dày|trứng cút luộc|chiếc dài|khoanh cắt|bánh mì (cay|que 1|không|vuông|ngọt)|bánh bỏng|bánh (gio|khoai|bắp$)|củ (từ|dong)|cá (diếc|chày|trôi|trắm|mè|bống|trạch)|dê tái|phô mai chiên|lòng heo luộc|lưỡi heo|đuôi heo|giò xào|quẩy (đùi|đường|chiên|nóng)|xiên giò|nem tai|nem thính|trâu|sủi dìn|bánh (trôi tàu|đúc tàu)|bún (ngâm|đậu mẹt|gánh)|riêu gánh|ngoắc|chao dầu|thịt mông|xôi chảo|bắp chiên$|cá tẩm|tần|ngải cứu|cỡ l|cỡ m|bánh bèo 2|sụn|nấu đông|mắc mật|mì que$|giá bể|bánh (tiêu|chocopie|quy|sữa|quế|gấu|gạo|đậu xanh|trứng custas|kem xốp)|kẹo|snack|vải$|cháo (khoái|dinh dưỡng)|bê |thịt bê|dừa dầm|nếp$|kho$/i;
+const LOAI_PHAN = [
+  ['uong', /^(trà|nước|sinh tố|cà phê|coca|pepsi|7 up|sữa (tươi trân châu|bắp|milo|chua uống)|sữa chua trân châu)/i],
+  ['ngot', /^(chè|kem|sữa chua|thạch|tàu hũ|bánh (flan|trôi|chay|bông lan|su kem|crepe|kem|chuối|dẻo|nướng trứng|trung thu|xu xê|gai|cốm)|nha đam|trái cây|xoài dầm|trái cóc|sô cô la)/i],
+  ['com', /^(cơm|xôi)/i],
+  ['bot', /^(phở(?! (chiên phồng|cuốn))|bún|miến|mì|hủ tiếu|bánh canh|bánh đa cua|cháo|súp)/i],
+  ['banh', /^(bánh(?! (tráng (trộn|nướng)))|phở (chiên phồng|cuốn)|hamburger|burger|pizza|chả giò|bò bía|giò cháo quẩy$)/i],
+  ['canh', /^canh/i],
+  ['rau', /^(gỏi (xoài|rau|ngó|hoa)|salad|rau|đậu hũ(?!.*thịt)|củ cải|khoai tây xào)/i],
+  ['vat', /(^(bánh tráng|khoai|bắp|hạt|đậu phộng|đậu nành|nem chua|phô mai|pho mai|cá viên|bò viên|tôm viên|mực viên|xúc xích|thịt bò khô|mực khô|phồng tôm|sushi|trứng chén|hột vịt|chân gà|ốc|nghêu|sò|hàu|gỏi khô|nem lụi|cơm cháy|kẹo)|nem nướng \()/i],
+  ['ca', /^(cá |tôm|mực|lươn|ghẹ|cua|chả (cá|mực|rươi))/i],
+  ['thit', /^(thịt|sườn|gà|vịt|bò|heo|chả|trứng|cánh|đùi|chim|bồ câu|ếch|tim|gan|lòng|nem|giò|bì)/i],
+];
+const gonTen = s => boDau(s.toLowerCase()).replace(/^thit (?=(bo|ga|vit|ech) )/, '').replace(/\(.*?\)|binh dan|pate/g, x => (x === 'pate' ? x : '')).replace(/\s+/g, ' ').trim();
+let dsPhan = null;
+function monPhan() {
+  if (dsPhan) return dsPhan;
+  const co = new Set(D.MON.map(m => gonTen(m.ten))), maCo = new Set(D.MON.map(m => m.ma)), ra = [];
+  const them = (ten, dv, kcal, ma, nhom, khoa, gram) => { const g = gonTen(ten); if (co.has(g) || (ma && maCo.has(ma)) || kcal < 30 || kcal > 1250) return; co.add(g); ra.push({ id: 'p' + ra.length, ten, dv, kcal: Math.round(kcal), nhom, ...(khoa ? { khoa, gram } : {}), muc: MUC_CALO.reduce((a, b) => (Math.abs(b - kcal) < Math.abs(a - kcal) ? b : a)) }); };
+  for (const a of D.AN_VAT) them(D.THUC_PHAM[a.khoa].ten, 'phần', kcalCua(a.khoa, a.gram), '', ['suatuoi', 'suaduong', 'scuong', 'milo'].includes(a.khoa) ? 'uong' : 'ngot', a.khoa, a.gram);
+  for (const [ten, dv, kcal, ma] of [...D.MON_NGOAI.map(x => [x[0], x[1], x[2], x[4]]), ...D.KHO_MON.map(x => [x[0], 'phần', x[1], x[3]])]) {
+    if (KHONG_QUAY.test(ten)) continue;
+    const l = LOAI_PHAN.find(x => x[1].test(ten)); if (l) them(ten, dv, kcal, ma, l[0]);
+  }
+  return (dsPhan = ra);
+}
+const dsQuay = (nhom, muc) => [...monHopLe(nhom, muc), ...monPhan().filter(m => m.nhom === nhom && m.muc === muc)];
+// ganDay: id các món vừa ra. Tránh hết các món đó, hết món mới thì mới lặp lại món cũ nhất.
+function quayMoi(nhom, muc, ganDay = []) {
+  const ds = dsQuay(nhom, muc), moi = ds.filter(m => !ganDay.includes(m.id));
+  if (moi.length) return moi[Math.floor(Math.random() * moi.length)];
+  return ds.length > 1 ? ds.reduce((a, b) => (ganDay.lastIndexOf(b.id) < ganDay.lastIndexOf(a.id) ? b : a)) : null;
+}
+
 // ----- Combo 3 món -----
 const MUC_COMBO = [300, 400, 500, 600, 700, 800];
 const GRAM_COMBO = [400, 700];
 const COM = { id: 'com', ten: 'Cơm trắng', nhom: 'bot', cach: 'com', nl: [['com', 130]] };
 
 // Nguyên liệu nặng nhất, để không ghép 2 món cùng nguyên liệu chính (bí đỏ xào + canh bí đỏ)
-const chinh = mon => mon.nl.filter(([k]) => !khongTinhGram(D.THUC_PHAM[k].loai)).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+const nhoChinh = new Map();
+const chinh = mon => { if (!nhoChinh.has(mon)) nhoChinh.set(mon, mon.nl.filter(([k]) => !khongTinhGram(D.THUC_PHAM[k].loai)).reduce((a, b) => (b[1] > a[1] ? b : a))[0]); return nhoChinh.get(mon); };
 
 // Ghép thử 1 bộ món. Trả về null nếu không đạt calo hoặc gram.
 function tinhCombo(bo, muc) {
@@ -86,7 +125,14 @@ function comboHopLe(coCom, muc, toiDa = Infinity) {
 }
 
 // giu: id các món muốn giữ lại, chỉ quay món còn lại
-function quayCombo(coCom, muc, khoaVuaRoi, giu = []) {
+// ganDay: id các món vừa ra, tránh lặp lại. Bốc thử trước cho nhanh, không được mới dò hết.
+function quayCombo(coCom, muc, khoaVuaRoi, giu = [], ganDay = []) {
+  const nhom = (...n) => { const l = D.MON.filter(m => n.includes(m.nhom)), g = l.filter(m => giu.includes(m.id)); return g.length ? g : l; }, boc = l => l[Math.floor(Math.random() * l.length)];
+  const a = nhom('thit', 'ca'), b = coCom ? nhom('rau', 'canh') : nhom('rau'), c = coCom ? [COM] : nhom('canh');
+  for (let i = 0; i < 3000; i++) {
+    const bo = [boc(a), boc(b), boc(c)]; if (i < 2000 && bo.some(m => ganDay.includes(m.id) && !giu.includes(m.id))) continue;
+    const x = tinhCombo(bo, muc); if (x && x.khoa !== khoaVuaRoi && giu.every(id => x.mon.some(m => m.id === id))) return x;
+  }
   const ds = comboHopLe(coCom, muc).filter(x => x.khoa !== khoaVuaRoi && giu.every(id => x.mon.some(m => m.id === id)));
   return ds.length ? ds[Math.floor(Math.random() * ds.length)] : null;
 }
@@ -296,5 +342,5 @@ function donKetQua(kq) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, MUC_COMBO, GRAM_COMBO, chinh, comboHopLe, quayCombo, timMon, timAnVat, mucCuaMon, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay, anNgay, tuanCua, donKetQua, tachLuong, timDaAn, tachTen, tinhCau, taoMonRieng, luongDung, kcalDaAn };
+  module.exports = { monPhan, dsQuay, quayMoi, MUC_CALO, HE_SO, nguyenLieuGoc, kcalGoc, kcalCua, khongTinhGram, lechChoPhep, tinhMon, monHopLe, quay, MUC_COMBO, GRAM_COMBO, chinh, comboHopLe, quayCombo, timMon, timAnVat, mucCuaMon, docSo, kiemTraThongTin, mucTieuNgay, tongKcal, conLai, mucGoiY, ngayCua, sangNgay, anNgay, tuanCua, donKetQua, tachLuong, timDaAn, tachTen, tinhCau, taoMonRieng, luongDung, kcalDaAn };
 }

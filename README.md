@@ -13,6 +13,11 @@ Web app chọn món và ghi nhật ký calo, dùng trên điện thoại. HTML, 
 | `calc.js` | Tính toán |
 | `sources/` | Số liệu gốc: Viện Dinh dưỡng (viendinhduong.vn), USDA SR Legacy |
 
+## Danh sách quay
+
+- Món nấu có công thức: thêm dòng vào `MON` trong `data.js`.
+- Món ăn ngoài tính theo phần: lấy tự động từ bảng của Viện. Xếp nhóm bằng `LOAI_PHAN`, bỏ món bằng `KHONG_QUAY` trong `calc.js`.
+
 ## Ghi món đã ăn
 
 - Gõ cả bữa: `200gr sữa chua, 100gr táo`. Đặt tên luôn: `sữa chua táo = 200gr sữa chua, 100gr táo`. Lần sau gõ `sữa chua táo`.

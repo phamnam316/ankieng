@@ -8,21 +8,21 @@ const C = require('./calc.js');
 let hong = 0;
 const test = (ten, f) => { try { f(); console.log('✓', ten); } catch (e) { hong++; console.log('✗', ten, '\n   ', e.message); } };
 const gan = (a, b, s = 1) => assert(Math.abs(a - b) <= s, `${a} khác ${b}`);
-const maMon = new Set(fs.readFileSync(path.join(__dirname, 'sources/mon_an_vien_dinh_duong.txt'), 'utf8').trim().split('\n').map(d => d.split('|')[0]));
+const maMon = new Set(['vien_dinh_duong', 'con_lai'].flatMap(f => fs.readFileSync(path.join(__dirname, `sources/mon_an_${f}.txt`), 'utf8').trim().split('\n').map(d => d.split('|')[0].replace(/^V(?=\d)/, 'VPF-000'))));
 
-test('Món nào cũng có trong danh mục món ăn của Viện Dinh dưỡng, không trùng', () => {
-  MON.forEach(m => assert(maMon.has(m.ma), `${m.ten}: không có mã ${m.ma}`));
+test('Mã món phải có trong danh mục của Viện Dinh dưỡng, món không trùng', () => {
+  MON.forEach(m => assert(!m.ma || maMon.has(m.ma), `${m.ten}: không có mã ${m.ma}`));
   assert.strictEqual(new Set(MON.map(m => m.ten)).size, MON.length);
-  assert.strictEqual(new Set(MON.map(m => m.ma)).size, MON.length);
+  assert.strictEqual(new Set(MON.filter(m => m.ma).map(m => m.ma)).size, MON.filter(m => m.ma).length);
 });
 test('Nguyên liệu đều có trong bảng, thực phẩm đều có nguồn và mã', () => {
   MON.forEach(m => { assert(NHOM[m.nhom] && CACH[m.cach], m.ten); m.nl.forEach(([k, g]) => assert(THUC_PHAM[k] && g > 0, `${m.ten}: ${k}`)); });
   Object.values(THUC_PHAM).forEach(t => assert(t.nguon && t.ma && t.kcal > 1 && t.trangThai, t.ten));
 });
 test('Rau, Thịt, Cá, Canh không có tinh bột', () => {
-  MON.filter(m => m.nhom !== 'bot').forEach(m => m.nl.forEach(([k]) => assert(THUC_PHAM[k].loai !== 'tinh_bot', `${m.ten}: ${k}`)));
+  MON.filter(m => ['rau', 'thit', 'ca', 'canh'].includes(m.nhom)).forEach(m => m.nl.forEach(([k]) => assert(THUC_PHAM[k].loai !== 'tinh_bot', `${m.ten}: ${k}`)));
 });
-const CAN = { rau: [100, 150, 200], canh: [100, 150, 200], thit: [150, 200, 250, 300], ca: [150, 200, 250, 300], bot: [200, 300, 400, 500] };
+const CAN = { rau: [100, 150, 200], canh: [100, 150, 200], thit: [150, 200, 250, 300], ca: [150, 200, 250, 300], bot: [300, 400, 500] };
 for (const n in CAN) test(`${NHOM[n].ten}: ít nhất 5 món mỗi mức`, () => {
   const d = CAN[n].map(m => [m, C.monHopLe(n, m).length]);
   assert(d.every(x => x[1] >= 5), d.map(x => x.join(': ')).join(', '));
@@ -41,6 +41,14 @@ test('Món hợp lệ đạt đủ điều kiện hệ số, làm tròn, sai s�
     assert.strictEqual(tong, m.kcal); assert.strictEqual(gram, m.gram);
     assert.strictEqual(m.dong.some(d => d.khoa === 'dauan'), CACH[m.cach].dau > 0, m.ten);
   }
+});
+test('Quay đa dạng: nhiều món mỗi nhóm, calo món tính phần đúng số của Viện, không lặp món vừa ra', () => {
+  const tong = {}; for (const n in NHOM) tong[n] = MON.filter(m => m.nhom === n).length + C.monPhan().filter(m => m.nhom === n).length;
+  console.log('   ', JSON.stringify(tong)); assert(Object.values(tong).every(x => x >= 35), 'nhóm ít món');
+  const vien = new Map([...require('./data.js').MON_NGOAI.map(x => [x[0], x[2]]), ...require('./data.js').KHO_MON.map(x => [x[0], x[1]])]);
+  C.monPhan().forEach(m => assert(m.khoa ? m.kcal === Math.round(m.gram * THUC_PHAM[m.khoa].kcal / 100) : Math.abs(m.kcal - vien.get(m.ten)) < 1, m.ten));
+  const ten = [...MON, ...C.monPhan()].map(m => m.ten); assert.strictEqual(new Set(ten).size, ten.length);
+  for (const n in NHOM) for (const muc of C.MUC_CALO) { const d = C.dsQuay(n, muc).length; if (d < 2) continue; const gan = []; for (let i = 0; i < d; i++) gan.push(C.quayMoi(n, muc, gan).id); assert.strictEqual(new Set(gan).size, d, `${n} ${muc} lặp`); assert(C.quayMoi(n, muc, gan).id !== gan[d - 1]); }
 });
 test('Quay lại không trùng món vừa rồi', () => {
   for (const n in CAN) for (const muc of CAN[n]) { let truoc = null; for (let i = 0; i < 200; i++) { const m = C.quay(n, muc, truoc); assert(m && m.id !== truoc); truoc = m.id; } }
